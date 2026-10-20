@@ -1,0 +1,19 @@
+Attach: 12.5 s   IP UE: 10.45.0.2
+KPI                       Fase 2        E2
+DL TCP (Mbit/s)            16.81      16.0   (92 % del pico 18.3)
+UL TCP (Mbit/s)             8.94         —
+DL UDP @20M (Mbit/s)       17.11         —   pérdida 13.7 %
+RTT medio (ms)              31.9      29.0   min/max 22.053/123.411, 50/50 recibidos
+
+CPU durante DL 60 s (% uso por núcleo):
+   all: media   7.6  máx   9.2  s>90%: 0/56
+     0: media   3.3  máx   6.1  s>90%: 0/56
+     1: media   3.3  máx   5.9  s>90%: 0/56
+     2: media   6.5  máx  11.3  s>90%: 0/56
+     3: media   3.9  máx  12.0  s>90%: 0/56
+     4: media  12.1  máx  17.2  s>90%: 0/56
+     5: media   4.7  máx  10.1  s>90%: 0/56
+     6: media  12.7  máx  16.2  s>90%: 0/56
+     7: media  14.2  máx  19.0  s>90%: 0/56
+Avisos RT en enb_stdout.txt: 0
+Avisos RT en ue_stdout.txt: 0
