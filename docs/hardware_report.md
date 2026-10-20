@@ -25,7 +25,7 @@ Generado con `scripts/check_hw.sh` el 2026-10-19. La salida completa está en `d
 
 ## Riesgos y acciones
 
-1. **Ubuntu 24.04 en lugar de 22.04:** GCC 13 hace fallar a srsRAN 23.11 por `-Werror` (avisos de array-bounds). Se quitará `-Werror` de `CMakeLists.txt` y se anotará en la bitácora, como en el E2.
+1. **Ubuntu 24.04 en lugar de 22.04:** GCC 13 hace fallar a srsRAN 23.11 por `-Werror` (avisos de array-bounds). No hace falta editar `CMakeLists.txt`: srsRAN 23.11 trae la opción `ENABLE_WERROR` (línea 101), así que se compila con `cmake -DENABLE_WERROR=OFF`. Queda anotado en la bitácora.
 2. **Kernel 7.0 (muy reciente):** no se esperan problemas, porque SCTP y los netns son estables, pero si algo falla se anota.
 3. **Governor `powersave`:** puede causar *late*/*underflow* en la emulación en tiempo real. Recomendación: usar `performance` durante las corridas (ver abajo).
 4. **Prioridad RT:** ejecutar srsenb/srsue con `sudo` (como en la nota oficial) o dar `CAP_SYS_NICE` a los binarios. Se decide en la Fase 1.
