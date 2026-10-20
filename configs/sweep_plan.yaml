@@ -1,0 +1,20 @@
+# Plan del barrido (Fase 4, plan B aprobado): ~17 h en tiempo real + validación en la Fase 6.
+grid:
+  offset_db: [0, 2, 4, 6]        # dB reales (gen_rr.py convierte a pasos de 0,5 dB)
+  hys_db: [0, 1, 2, 3]
+  ttt_ms: [128, 256, 480, 640]
+speeds_kmh: [3, 30, 60]
+trajectory:
+  crossings: 3                   # C1->C2 (intra), C2->C3 (S1), C3->C1 (S1)
+  window_m: {3: 50, 30: 150, 60: 500}
+  transit_kmh: 60
+  isd_m: 1000
+  sigma_db: 6
+  dcorr_m: 50
+  rho_site: 0.5
+  fading: none
+# Semillas comunes (CRN): todas las combinaciones de una velocidad usan la misma trayectoria.
+seeds_train: {3: 11, 30: 12, 60: 13}
+seeds_validation: [1001, 1002, 1003, 1004, 1005]   # nunca vistas en el entrenamiento (Fase 6)
+default_config: {offset_db: 3, hys_db: 0, ttt_ms: 480}   # valor real por defecto de srsRAN (a3_offset=6 -> 3 dB)
+prb: 25

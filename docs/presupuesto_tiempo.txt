@@ -1,0 +1,25 @@
+Referencia sin optimizar (1 km por borde, sin tránsito rápido, 1 semilla, 2 bordes):
+  3 km/h: 2433 s/corrida -> 43.3 h
+  30 km/h: 273 s/corrida -> 4.9 h
+  60 km/h: 153 s/corrida -> 2.7 h
+
+== A: 1 noche (~10 h) — 2 bordes por corrida, 1 semilla común por velocidad
+ v km/h  ventana  bordes  semillas  s/corrida  corridas  horas  bordes/combo
+      3     ±50m       2         1        336        64   5.97             2
+     30    ±150m       2         1        156        64   2.77             2
+     60    ±500m       2         1        153        64   2.72             2
+  TOTAL                                                  11.46
+
+== B: 1 noche larga — 3 bordes (intra + 2 S1), 1 semilla
+ v km/h  ventana  bordes  semillas  s/corrida  corridas  horas  bordes/combo
+      3     ±50m       3         1        510        64   9.06             3
+     30    ±150m       3         1        234        64   4.16             3
+     60    ±500m       3         1        213        64   3.79             3
+  TOTAL                                                  17.01
+
+== C: 2 noches (~25 h) — 3 bordes, 2 semillas en 30/60 km/h, 1 en peatón
+ v km/h  ventana  bordes  semillas  s/corrida  corridas  horas  bordes/combo
+      3     ±50m       3         1        510        64   9.06             3
+     30    ±150m       3         2        234       128   8.32             6
+     60    ±500m       3         2        213       128   7.57             6
+  TOTAL                                                  24.95

@@ -93,7 +93,7 @@ stop_broker() {  # por PID (pkill -f podría coincidir con otras líneas de coma
 }
 
 start_broker() {  # start_broker <cells> <gains_db> [args extra]
-  python3 "$ROOT/broker/handover_broker.py" --cells "$1" --gains-db "$2" "${@:3}" > "$RUN/broker.txt" 2>&1 &
+  python3 "$ROOT/broker/handover_broker.py" --cells="$1" --gains-db="$2" "${@:3}" > "$RUN/broker.txt" 2>&1 &
   echo $! > "$BROKER_PIDFILE"
   local i
   for i in $(seq 1 40); do grep -q "broker listo" "$RUN/broker.txt" && return 0; sleep 0.25; done
