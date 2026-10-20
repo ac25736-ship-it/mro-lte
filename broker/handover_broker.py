@@ -8,7 +8,7 @@ las ganancias por celda se controlan por XML-RPC.
   UL: UE (REQ <- tx_port) --+--> * g_i (+ ruido) --> REP sink -> celda_i rx_port
 
 g_i es una ganancia de amplitud (dB/20), la misma en DL y UL (reciprocidad).
-El ruido AWGN es opcional: solo existe si se arranca con --noise-db (cuesta CPU); se suma una vez en DL y por celda en UL.
+Ruido DL opcional (--noise-db, fastnoise): emula la interferencia de vecinas a plena carga; solo DL.
 
 Puertos (tx, rx) por celda: --cells "2101:2100,2201:2200,2301:2300"; UE: tx 2001, rx 2000.
 
@@ -17,6 +17,7 @@ XML-RPC (por defecto 127.0.0.1:8090):
   set_gain_db(i, g)           -> True     (i base 0)
   get_gains_db()              -> [..]
   set_noise_db(n)             -> True     (potencia de ruido en dB respecto a amplitud 1; None/-inf = apagado)
+  set_state([g..], n)         -> True     (ganancias + ruido en una sola llamada)
   get_noise_db()              -> n | None
   stats()                     -> {"n_cells":.., "uptime_s":..}
 """
@@ -49,10 +50,11 @@ class Broker(gr.top_block):
         ue_src = zeromq.req_source(c, 1, f"tcp://localhost:{ue_tx}", timeout_ms, False, -1)
         ue_sink = zeromq.rep_sink(c, 1, f"tcp://*:{ue_rx}", timeout_ms, False, -1)
         dl_add = blocks.add_vcc(1)
-        # El ruido solo se instancia si se pide al arrancar (--noise-db): generar gaussianas a 5,76 Msps
-        # por rama cuesta >1 núcleo aunque la amplitud sea 0. Sin ruido, set_noise_db() no está disponible.
+        # Ruido DL opcional (--noise-db): emula la interferencia de vecinas a plena carga (lo controla
+        # play_trajectory.py según la celda servidora real). fastnoise_source_c (tabla precalculada) cuesta ~3 %
+        # de un núcleo; noise_source_c exacto costaba ~19 % por instancia. Solo DL (el UL queda sin interferencia).
         self.with_noise = noise_db is not None
-        self.noise_dl, self.noise_ul = None, []
+        self.noise_dl = None
 
         self.mul_dl, self.mul_ul = [], []
         for i, (tx, rx) in enumerate(cells):
@@ -62,23 +64,16 @@ class Broker(gr.top_block):
             mdl = blocks.multiply_const_cc(g)
             mul = blocks.multiply_const_cc(g)
             self.connect(src, mdl, (dl_add, i))
-            self.connect(ue_src, mul)
-            if self.with_noise:
-                nul = analog.noise_source_c(analog.GR_GAUSSIAN, db2amp(noise_db), seed + 1 + i)
-                ul_add = blocks.add_vcc(1)
-                self.connect(mul, (ul_add, 0))
-                self.connect(nul, (ul_add, 1))
-                self.connect(ul_add, sink)
-                self.noise_ul.append(nul)
-            else:
-                self.connect(mul, sink)
+            self.connect(ue_src, mul, sink)
             self.mul_dl.append(mdl)
             self.mul_ul.append(mul)
         if self.with_noise:
-            self.noise_dl = analog.noise_source_c(analog.GR_GAUSSIAN, db2amp(noise_db), seed)
+            # amplitud fija 1 y nivel con multiply_const: fastnoise.set_amplitude() regenera la tabla (~137 ms)
+            self.noise_src = analog.fastnoise_source_c(analog.GR_GAUSSIAN, 1.0, seed, 2 ** 22)
+            self.noise_dl = blocks.multiply_const_cc(db2amp(noise_db))
             dl_noise_add = blocks.add_vcc(1)
             self.connect(dl_add, (dl_noise_add, 0))
-            self.connect(self.noise_dl, (dl_noise_add, 1))
+            self.connect(self.noise_src, self.noise_dl, (dl_noise_add, 1))
             self.connect(dl_noise_add, ue_sink)
         else:
             self.connect(dl_add, ue_sink)
@@ -108,15 +103,19 @@ class Broker(gr.top_block):
         if not self.with_noise:
             raise RuntimeError("broker iniciado sin --noise-db: el ruido no está instanciado")
         n = None if n is None or (isinstance(n, float) and math.isinf(n)) else float(n)
-        a = db2amp(n)
-        self.noise_dl.set_amplitude(a)
-        for nul in self.noise_ul:
-            nul.set_amplitude(a)
+        self.noise_dl.set_k(db2amp(n))
         self._noise_db = n
         return True
 
     def get_noise_db(self):
         return self._noise_db
+
+    def set_state(self, gains, noise_db=None):
+        """Ganancias y (si hay ruido) nivel de ruido en una sola llamada."""
+        self.set_gains_db(gains)
+        if noise_db is not None and self.with_noise:
+            self.set_noise_db(noise_db)
+        return True
 
     def stats(self):
         return {"n_cells": self.n, "uptime_s": time.time() - self.t0}
@@ -142,7 +141,7 @@ def main():
     tb = Broker(cells, ue_tx, ue_rx, gains, a.noise_db, a.seed, a.timeout_ms)
     host, port = a.xmlrpc.rsplit(":", 1)
     srv = SimpleXMLRPCServer((host, int(port)), logRequests=False, allow_none=True)
-    for f in ("set_gains_db", "set_gain_db", "get_gains_db", "set_noise_db", "get_noise_db", "stats"):
+    for f in ("set_gains_db", "set_gain_db", "get_gains_db", "set_noise_db", "get_noise_db", "set_state", "stats"):
         srv.register_function(getattr(tb, f), f)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
 

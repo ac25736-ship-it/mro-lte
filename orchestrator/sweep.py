@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Fase 5 — Barrido automatizado, reanudable y limpio.
+
+Para cada (velocidad, offset, hys, TTT, semilla) lanza scripts/run_traj.sh en runs/<plan>/<id>/.
+- Reanudable: si runs/<plan>/<id>/done.flag existe, la corrida se salta.
+- Limpio: run_traj.sh mata srsENB/srsUE/broker y recrea el netns antes de cada corrida; si una corrida
+  supera su tiempo máximo, se mata y se ejecuta scripts/cleanup.sh.
+- Reintentos: hasta --retries veces si termina con failed.flag (p. ej. si no hubo attach).
+- Orden: intercalado por velocidad, para que un corte a mitad de la noche deje datos de las 3 velocidades.
+
+Uso (lanzar como root una sola vez, idealmente en tmux, porque dura horas):
+  sudo .venv/bin/python orchestrator/sweep.py --plan full            # 192 corridas (plan B)
+  sudo .venv/bin/python orchestrator/sweep.py --plan mini            # 4 combinaciones x 3 velocidades
+  .venv/bin/python orchestrator/sweep.py --plan full --dry-run       # lista y tiempo estimado
+"""
+import argparse
+import itertools
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "orchestrator"))
+from trajectory import TrajParams, build  # noqa: E402
+
+OVERHEAD_S = 30.0
+MINI_COMBOS = [(0, 0, 128), (2, 1, 256), (3, 0, 480), (6, 3, 640)]  # agresiva, intermedia, por defecto, conservadora
+
+
+def run_id(v, o, h, t, s):
+    return f"v{v:02d}_o{o}_h{h}_t{t}_s{s}"
+
+
+def runs_for(plan_name, plan):
+    speeds = plan["speeds_kmh"]
+    if plan_name == "mini":
+        combos = MINI_COMBOS
+    else:
+        g = plan["grid"]
+        combos = list(itertools.product(g["offset_db"], g["hys_db"], g["ttt_ms"]))
+    per_speed = {v: [(v, o, h, t, plan["seeds_train"][v]) for (o, h, t) in combos] for v in speeds}
+    # intercalar velocidades
+    out = []
+    for i in range(max(len(x) for x in per_speed.values())):
+        for v in speeds:
+            if i < len(per_speed[v]):
+                out.append(per_speed[v][i])
+    return out
+
+
+def est_duration(v, plan, cache={}):
+    if v not in cache:
+        tr = plan["trajectory"]
+        _, meta = build(TrajParams(speed_kmh=v, seed=0, crossings=tr["crossings"][v], window_m=tr["window_m"][v],
+                                   transit_kmh=tr["transit_kmh"], isd_m=tr["isd_m"], sigma_db=tr["sigma_db"],
+                                   dcorr_m=tr["dcorr_m"], rho_site=tr["rho_site"]))
+        cache[v] = meta["duration_s"] + OVERHEAD_S
+    return cache[v]
+
+
+def launch(rdir: Path, v, o, h, t, s, plan, timeout_s):
+    tr = plan["trajectory"]
+    env = {"SPEED": str(v), "SEED": str(s), "OFFSET_DB": str(o), "HYS_DB": str(h), "TTT_MS": str(t),
+           "CROSSINGS": str(tr["crossings"][v]), "WINDOW_M": str(tr["window_m"][v]), "FADING": tr.get("fading", "none"),
+           "PRB": str(plan.get("prb", 25)), "RUN": str(rdir),
+           "INTERF": str(plan.get("interference", {}).get("mode", "ue")),
+           "QOUT_DB": str(plan.get("interference", {}).get("qout_db", -8))}
+    cmd = ["bash", str(ROOT / "scripts/run_traj.sh")]
+    if os.geteuid() != 0:
+        cmd = ["sudo", "-n", "env", *[f"{k}={x}" for k, x in env.items()]] + cmd
+        full_env = None
+    else:
+        full_env = {**os.environ, **env}
+    try:
+        subprocess.run(cmd, env=full_env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=timeout_s)
+    except subprocess.TimeoutExpired:
+        (rdir / "failed.flag").write_text(f"timeout {timeout_s:.0f} s\n")
+        cleanup = ["bash", str(ROOT / "scripts/cleanup.sh")]
+        subprocess.run(cleanup if os.geteuid() == 0 else ["sudo", "-n"] + cleanup,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--plan", choices=["mini", "full"], required=True)
+    ap.add_argument("--config", type=Path, default=ROOT / "configs/sweep_plan.yaml")
+    ap.add_argument("--retries", type=int, default=2)
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--only-speed", type=int, default=None)
+    a = ap.parse_args()
+
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # para que corra el finally (chown) con kill
+    plan = yaml.safe_load(a.config.read_text())
+    plan["trajectory"]["window_m"] = {int(k): v for k, v in plan["trajectory"]["window_m"].items()}
+    cr = plan["trajectory"]["crossings"]
+    plan["trajectory"]["crossings"] = {int(k): v for k, v in cr.items()} if isinstance(cr, dict) else \
+        {v: cr for v in plan["speeds_kmh"]}
+    plan["seeds_train"] = {int(k): v for k, v in plan["seeds_train"].items()}
+    base = ROOT / "runs" / ("mini" if a.plan == "mini" else "sweep")
+    todo = [r for r in runs_for(a.plan, plan) if a.only_speed in (None, r[0])]
+    pending = [r for r in todo if not (base / run_id(*r) / "done.flag").exists()]
+    eta = sum(est_duration(r[0], plan) for r in pending)
+    print(f"[{datetime.now():%F %T}] plan={a.plan}: {len(todo)} corridas, {len(todo) - len(pending)} ya hechas, "
+          f"{len(pending)} pendientes, ~{eta / 3600:.1f} h (fin estimado {datetime.now() + timedelta(seconds=eta):%a %H:%M})",
+          flush=True)
+    if a.dry_run:
+        for r in pending:
+            print("  ", run_id(*r))
+        return
+
+    base.mkdir(parents=True, exist_ok=True)
+    try:
+        log = open(base / "sweep_log.jsonl", "a")
+        t_start = time.time()
+        for n, r in enumerate(pending, 1):
+            rid = run_id(*r)
+            rdir = base / rid
+            dur = est_duration(r[0], plan)
+            for attempt in range(1, a.retries + 2):
+                t0 = time.time()
+                launch(rdir, *r, plan, timeout_s=dur + 240)
+                ok = (rdir / "done.flag").exists()
+                reason = None if ok else ((rdir / "failed.flag").read_text().strip() if (rdir / "failed.flag").exists() else "?")
+                log.write(json.dumps({"ts": datetime.now().isoformat(timespec="seconds"), "run": rid, "attempt": attempt,
+                                      "ok": ok, "reason": reason, "elapsed_s": round(time.time() - t0, 1)}) + "\n")
+                log.flush()
+                if ok:
+                    break
+                time.sleep(5)
+            left = sum(est_duration(x[0], plan) for x in pending[n:])
+            print(f"[{datetime.now():%F %T}] {n}/{len(pending)} {rid}: {'OK' if ok else 'FALLÓ (' + str(reason) + ')'}"
+                  f"  ({time.time() - t0:.0f} s; quedan ~{left / 3600:.1f} h)", flush=True)
+    finally:  # devolver la propiedad aunque se interrumpa
+        sudo_user = os.environ.get("SUDO_USER")
+        if os.geteuid() == 0 and sudo_user:
+            subprocess.run(["chown", "-R", f"{sudo_user}:{sudo_user}", str(base)])
+    print(f"[{datetime.now():%F %T}] fin del plan {a.plan} en {(time.time() - t_start) / 3600:.2f} h", flush=True)
+
+
+if __name__ == "__main__":
+    main()

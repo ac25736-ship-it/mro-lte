@@ -1,0 +1,65 @@
+diff --git a/srsue/hdr/phy/phy_common.h b/srsue/hdr/phy/phy_common.h
+index bcfd81c..54a224d 100644
+--- a/srsue/hdr/phy/phy_common.h
++++ b/srsue/hdr/phy/phy_common.h
+@@ -333,6 +333,7 @@ private:
+   std::array<float, SRSRAN_MAX_CARRIERS> avg_snr_db      = {};
+   std::array<float, SRSRAN_MAX_CARRIERS> avg_noise       = {};
+   std::array<float, SRSRAN_MAX_CARRIERS> avg_rsrp_neigh  = {};
++  std::array<float, SRSRAN_MAX_CARRIERS> avg_sinr_full_db = {}; // mro-lte: SINR con vecinas a plena carga
+ 
+   srsran_cfr_cfg_t cfr_config = {};
+ 
+diff --git a/srsue/src/phy/phy_common.cc b/srsue/src/phy/phy_common.cc
+index 88f2907..76858f2 100644
+--- a/srsue/src/phy/phy_common.cc
++++ b/srsue/src/phy/phy_common.cc
+@@ -669,6 +669,7 @@ void phy_common::reset_measurements(uint32_t cc_idx)
+   avg_snr_db[cc_idx]     = NAN;
+   avg_noise[cc_idx]      = NAN;
+   avg_rsrp_neigh[cc_idx] = NAN;
++  avg_sinr_full_db[cc_idx] = NAN;
+ }
+ 
+ void phy_common::update_measurements(uint32_t                     cc_idx,
+@@ -760,6 +761,18 @@ void phy_common::update_measurements(uint32_t                     cc_idx,
+       sinr_db = avg_rsrp_dbm[cc_idx] - srsran_convert_power_to_dB(avg_rsrp_neigh[cc_idx] / factor + cur_noise);
+     }
+ 
++    // mro-lte: SINR suponiendo vecinas a plena carga (interferencia = suma de sus RSRP en todos los RE, sin la
++    // normalización por la fracción de CRS de arriba). Se usa para decidir in-sync/out-of-sync (ver más abajo).
++    if (std::isnormal(avg_rsrp_neigh[cc_idx]) && std::isfinite(avg_rsrp_dbm[cc_idx])) {
++      float noise_mw = std::isnormal(chest_res.noise_estimate)
++                           ? chest_res.noise_estimate / srsran_convert_dB_to_power(rx_gain_offset - 30)
++                           : 0.0f;
++      float sinr_full = avg_rsrp_dbm[cc_idx] - srsran_convert_power_to_dB(avg_rsrp_neigh[cc_idx] + noise_mw);
++      if (std::isfinite(sinr_full)) {
++        avg_sinr_full_db[cc_idx] = SRSRAN_VEC_SAFE_EMA(sinr_full, avg_sinr_full_db[cc_idx], snr_ema_coeff);
++      }
++    }
++
+     // Average sinr in the log domain
+     if (std::isnormal(sinr_db)) {
+       avg_sinr_db[cc_idx] = SRSRAN_VEC_SAFE_EMA(sinr_db, avg_sinr_db[cc_idx], snr_ema_coeff);
+@@ -802,11 +815,17 @@ void phy_common::update_measurements(uint32_t                     cc_idx,
+ 
+     // Check in-sync / out-sync conditions. Use SNR instead of SINR for RLF threshold
+     if (cc_idx == 0) {
+-      if (avg_rsrp_dbm[0] > args->in_sync_rsrp_dbm_th && avg_snr_db[0] > args->in_sync_snr_db_th) {
+-        logger.debug("SNR=%.1f dB, RSRP=%.1f dBm sync=in-sync from channel estimator", avg_snr_db[0], avg_rsrp_dbm[0]);
++      // mro-lte: métrica de sincronización = min(SNR del estimador, SINR con vecinas a plena carga)
++      float sync_metric_db = avg_snr_db[0];
++      if (std::isfinite(avg_sinr_full_db[0])) {
++        sync_metric_db = std::min(sync_metric_db, avg_sinr_full_db[0]);
++      }
++      if (avg_rsrp_dbm[0] > args->in_sync_rsrp_dbm_th && sync_metric_db > args->in_sync_snr_db_th) {
++        logger.debug("SNR=%.1f dB, SINRfull=%.1f dB, RSRP=%.1f dBm sync=in-sync from channel estimator",
++                     avg_snr_db[0], avg_sinr_full_db[0], avg_rsrp_dbm[0]);
+       } else {
+-        logger.warning(
+-            "SNR=%.1f dB RSRP=%.1f dBm, sync=out-of-sync from channel estimator", avg_snr_db[0], avg_rsrp_dbm[0]);
++        logger.warning("SNR=%.1f dB SINRfull=%.1f dB RSRP=%.1f dBm, sync=out-of-sync from channel estimator",
++                       avg_snr_db[0], avg_sinr_full_db[0], avg_rsrp_dbm[0]);
+         insync = false;
+       }
+     }

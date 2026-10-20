@@ -67,3 +67,34 @@
 **Problemas**
 1. `--gains-db -2.84,...` fallaba porque argparse toma el valor negativo como una opción. Ahora se pasa como `--gains-db=...`.
 2. `pkill -f <patrón>` mató otra vez la shell que lo llamaba, porque el patrón aparecía en su línea de comandos. Regla: nunca escribir `pkill -f` en la línea de comandos. Se agregó `scripts/cleanup.sh` (patrones con ruta absoluta y `pkill -x`).
+
+## 2026-10-19 — Fase 5: barrido, parser de KPI y validación
+**Herramientas.** `orchestrator/sweep.py` (reanudable con `done.flag`, reintentos, timeout por corrida + `cleanup.sh`, velocidades intercaladas, `chown` en un `finally` también ante SIGTERM). `scripts/run_traj.sh` (una corrida). `analysis/parse_kpi.py` (eventos RRC de srsUE con los textos exactos de 23.11; clasificación TS 36.300 §22.4.2; T_store = 1 s; PP con 1/2/5 s; interrupción por huecos de ping; asignación de cada evento a su borde). `analysis/ci_table.py` (Wilson para tasas, Garwood para eventos/borde).
+
+**Problema 1 — ventanas demasiado estrechas (plan B → B3).** En la primera corrida del mini-barrido (peatón, A3 0/0/128) hubo 3 PP de menos de 1 s en x ≈ 640 m, **fuera** de la ventana de ±50 m, o sea en el tránsito a 60 km/h. La trayectoria muestra un cruce real del sombreado (C1 ≈ C2). Con 200 semillas: ±50 m cubre el 41 % de los cambios de mejor celda, ±100 m el 73 %, ±150 m el 91 % y ±200 m el 98 % (p50 = 63 m, p95 = 168 m del borde nominal). **Decisión del usuario: plan B3**, con peatón ±150 m y 1 borde (intra), vehículo ±200 m y 3 bordes, metro con la celda completa y 3 bordes: 192 corridas, ≈ 15,5 h. El KPI principal cuenta solo eventos en ventana ([inicio − 0,5 s, fin + 2 s]); los del tránsito se reportan como `*_transit`. La corrida vieja quedó en `runs/mini_old_w50/`.
+
+**Problema 2 — HO falso por medición vieja de srsUE.** Revisión manual del único fallo de HO (60 km/h, A3 0/0/128, t = 141,7 s): el UE pidió HO a C1 con RSRP_C1 = 26,4 frente a una servidora de 26,0, pero en ese momento C1 estaba ~16 dB por debajo de C3. Causa:
+- srsUE había medido C1 por última vez en t = 139,07 s (26,8) y conservó ese valor;
+- en t ≈ 140 s las tres ganancias bajaron ~14 dB a la vez (componente común del sombreado, ρ_site = 0,5) y la RSRP de la servidora cayó de 41 a 26;
+- A3 comparó el valor viejo con la servidora actualizada, el UE no pudo sincronizar con C1 y vino T304 (2 s) → restablecimiento en C3. El parser lo clasificó bien según la definición (prematuro), pero el evento era un artefacto.
+
+`srsue/hdr/stack/rrc/rrc_cell.h:49` define `neighbour_timeout_ms = 5000`. Correcciones:
+1. **Broker con potencia total constante** (`trajectory.py`): g_c = R_c − 10·log10(Σ 10^(R/10)) − 10 dB, como un AGC. La SINR no cambia.
+2. **Parche en srsUE** `neighbour_timeout_ms` 5000 → 400 ms (decisión del usuario), en `patches/srsue_neighbour_timeout.patch`, aplicado de forma idempotente por `build_srsran.sh`. En nuestros logs srsUE mide las vecinas detectables cada 210 ms (p50 y p90); solo el 2 % de los intervalos supera 400 ms. 400 ms son 2 periodos de medición de 36.133.
+
+Los resultados del mini-barrido anterior quedaron en `runs/mini_old_artefacto/` (no válidos: mezclan el código viejo con el corregido).
+
+**Otros.**
+- Con una build existente, CMake toma ZeroMQ de la caché y no imprime "Found libZEROMQ". `build_srsran.sh` también acepta `ZEROMQ_FOUND:INTERNAL=TRUE` de `CMakeCache.txt`.
+- Si el barrido se corta, `runs/mini` puede quedar con dueño root. Por eso se agregó el `finally` con `chown`.
+- La ventana de sudo de 15 min puede vencer durante un barrido largo. El barrido se lanza **como root una sola vez** (`sudo .venv/bin/python orchestrator/sweep.py ...`), así que no depende de la ventana; solo hace falta sudo para detenerlo.
+
+**Problema 3 — HOF = 0: no había interferencia real (2026-10-19/20).** El mini-barrido corregido dio HOF = 0 en las 12 corridas. En `v30_o6_h3_t640` el UE pasó 5,6 s con una SINR "verdadera" (vecinas cargadas) < −8 dB, mínimo −16 dB, sin RLF. Causa: las celdas emuladas están **vacías** (solo CRS, sync y control). Los PCI 1/6/11 tienen desplazamientos de CRS distintos, y srsUE decide in/out-of-sync con la SNR de su estimador sobre CRS (`phy_common.cc:805`, umbral 3 dB), así que esa SNR nunca baja. Decisión del usuario: **vecinas a plena carga** (como el modelo SINR del E2).
+- *Intento 1: ruido DL en el broker* igual a Σ vecinas de la servidora real (seguida en vivo desde `ue.log`). Hallazgos:
+  1. `fastnoise_source_c.set_amplitude()` regenera la tabla (137 ms por llamada). Ahora la amplitud es fija y el nivel se fija con `multiply_const`.
+  2. La métrica `dl_snr` de `ue_metrics.csv` no es la SNR de sincronización: es otro estimador y queda en ~90.
+  3. Calibración (`scripts/calib_noise.sh`, `analysis/calib_noise.py`, PHY en debug): SNR_srsUE = g − n + 72,80 dB (pendiente 0,997), pero **el estimador se satura en ~+1 dB** (una SNR verdadera de −10 dB se reporta como 1,2). El umbral de 3 dB por defecto equivale a ≈ −1,4 dB verdadero.
+  4. **Es inviable:** con el ruido, el estimador de RSRP de srsUE no descuenta el ruido. La RSRP de servidora y vecinas queda comprimida en ~48–50 dB y A3 no se dispara nunca (0 reportes, todo termina en RLF).
+- *Solución adoptada (decisión del usuario): parche en srsUE* `patches/srsue_insync_fullload_sinr.patch`. srsUE ya calculaba una SINR a partir de la RSRP de las vecinas, pero dividiendo la interferencia por la fracción de CRS (vecinas vacías). El parche agrega `avg_sinr_full_db = RSRP_serv − 10log10(Σ RSRP_vecinas + ruido)` (vecinas a plena carga) y decide in/out-of-sync con min(SNR del estimador, SINR a plena carga) frente a `--phy.in_sync_snr_db_th = −8` (Qout de 36.133). El broker queda sin ruido, así que las RSRP y A3 siguen limpias. Limitación: el throughput de datos no sufre la interferencia, solo la sincronización y los RLF.
+- Verificación (30 km/h, semilla 12, 3 bordes): con A3 3/0/480 hay 3 HO limpios y 0 out-of-sync. Con 6/3/640 hay **3 HO tardíos** (SINR a plena carga = −8 dB → T310 → RLF). En el borde intra-eNB el UE se restablece en C2. En los S1, el eNB destino rechaza el restablecimiento ("no rnti context", srsENB no tiene recuperación de contexto por X2) → IDLE → nueva conexión. Ahora existe el compromiso tardío ↔ ping-pong.
+- `run_traj.sh`: `INTERF = ue` (por defecto) | `broker` | `none`. `sweep_plan.yaml`: `interference.mode = ue`, `qout_db = −8`.

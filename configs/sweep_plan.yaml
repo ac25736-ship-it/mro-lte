@@ -1,18 +1,23 @@
-# Plan del barrido (Fase 4, plan B aprobado): ~17 h en tiempo real + validación en la Fase 6.
+# Plan del barrido: plan B3 (Fase 5, ~15,5 h en tiempo real) + validación en la Fase 6.
+# Ventanas ampliadas: con σ=6 dB los cambios de mejor celda se reparten ±150 m alrededor del borde
+# (±50 m cubría solo el 41 %; ±150 m el 91 %; ±200 m el 98 %).
 grid:
   offset_db: [0, 2, 4, 6]        # dB reales (gen_rr.py convierte a pasos de 0,5 dB)
   hys_db: [0, 1, 2, 3]
   ttt_ms: [128, 256, 480, 640]
 speeds_kmh: [3, 30, 60]
 trajectory:
-  crossings: 3                   # C1->C2 (intra), C2->C3 (S1), C3->C1 (S1)
-  window_m: {3: 50, 30: 150, 60: 500}
+  crossings: {3: 1, 30: 3, 60: 3}   # 1: C1->C2 (intra); 3: + C2->C3 (S1), C3->C1 (S1)
+  window_m: {3: 150, 30: 200, 60: 500}
   transit_kmh: 60
   isd_m: 1000
   sigma_db: 6
   dcorr_m: 50
   rho_site: 0.5
   fading: none
+interference:                     # Fase 5: vecinas a plena carga, implementado en srsUE (patches/srsue_insync_fullload_sinr.patch)
+  mode: ue
+  qout_db: -8                    # Qout (36.133) aplicado a min(SNR, SINR a plena carga)
 # Semillas comunes (CRN): todas las combinaciones de una velocidad usan la misma trayectoria.
 seeds_train: {3: 11, 30: 12, 60: 13}
 seeds_validation: [1001, 1002, 1003, 1004, 1005]   # nunca vistas en el entrenamiento (Fase 6)

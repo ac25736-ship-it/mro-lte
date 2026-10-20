@@ -14,7 +14,11 @@ Modelo
       S_k(x) = sqrt(ρ_site)·A(x) + sqrt(1-ρ_site)·B_k(x)
   Se genera con un AR(1) en una grilla de `grid_m` m y se interpola linealmente (así las ganancias
   cambian de forma gradual, que es lo que exige la nota de srsRAN).
-* RSRP relativa: R_k = -PL_k - S_k. Ganancia del broker: g = R_k + ref_db, recortada a [floor_db, +10].
+* RSRP relativa: R_k = -PL_k - S_k. Ganancia del broker normalizada a potencia total constante (como un AGC):
+      g_c = R_c - 10 log10(sum_c' 10^(R_c'/10)) + total_db,  recortada a [floor_db, +10].
+  La SINR entre celdas no cambia (solo dependen de los cocientes), pero así la componente común del sombreado no mueve
+  el nivel absoluto: srsUE conserva hasta 5 s la última RSRP de una vecina que deja de detectar y, si el nivel
+  absoluto cambia, la compara con una servidora actualizada (falso A3; ver bitácora, Fase 5).
   No se agrega ruido térmico (con ISD de 1 km el escenario está limitado por interferencia; ver bitácora).
 * Perfil de velocidad: dentro de una ventana ±W alrededor de cada borde (x = (k+½)·ISD) el UE se mueve a la
   velocidad del escenario; fuera de ellas (centro de celda) se mueve a max(v, v_transit) para ahorrar tiempo.
@@ -50,7 +54,7 @@ class TrajParams:
     window_m: float | None = None  # semiancho de la ventana alrededor del borde; None = por velocidad
     transit_kmh: float = 60.0
     dt_s: float = 0.02
-    ref_db: float = 85.0           # g = R + ref: ≈0 dB a 50 m del sitio
+    total_db: float = -10.0        # potencia total recibida (suma de las 3 celdas) en dB respecto a amplitud 1
     floor_db: float = -80.0
     start_x_m: float | None = None # None: arranca lead_m antes de la primera ventana (attach en C1)
     lead_m: float = 150.0          # en x = 500-W-150 m, C1 domina a C2 por ≥ 13,7 dB (sin sombreado)
@@ -132,7 +136,8 @@ def build(p: TrajParams):
     for ph in range(N_PHYS):
         sel = (ks % N_PHYS) == ph
         Rphys[ph] = 10 * np.log10((10 ** (R[sel] / 10)).sum(axis=0))
-    G = np.clip(Rphys + p.ref_db, p.floor_db, 10.0)
+    tot_db = 10 * np.log10((10 ** (Rphys / 10)).sum(axis=0))
+    G = np.clip(Rphys - tot_db + p.total_db, p.floor_db, 10.0)
 
     lin = 10 ** (Rphys / 10)
     tot = lin.sum(axis=0)

@@ -1,0 +1,13 @@
+diff --git a/srsue/hdr/stack/rrc/rrc_cell.h b/srsue/hdr/stack/rrc/rrc_cell.h
+index 1aceac5..230bc82 100644
+--- a/srsue/hdr/stack/rrc/rrc_cell.h
++++ b/srsue/hdr/stack/rrc/rrc_cell.h
+@@ -46,7 +46,7 @@ unsigned get_sib_number(const asn1::rrc::sib_type_e& sib);
+ class meas_cell
+ {
+ public:
+-  const static int neighbour_timeout_ms = 5000;
++  const static int neighbour_timeout_ms = 400; // mro-lte: era 5000 (ver patches/README)
+ 
+   explicit meas_cell(srsran::unique_timer timer);
+   meas_cell(const phy_cell_t& phy_cell_, srsran::unique_timer timer);
