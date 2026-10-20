@@ -1,0 +1,14 @@
+30:        mcc: 001
+31:        mnc: 01
+36:        mcc: 001
+37:        mnc: 01
+38:      tac: 7
+active
+active
+active
+active
+active
+active
+active
+LISTEN 0      5               127.0.0.2:36412      0.0.0.0:*    users:(("open5gs-mmed",pid=21194,fd=17)) 
+OK: setup_open5gs terminado
