@@ -1,0 +1,22 @@
+runs/ho_intra: ping recibidos 1479, perdidos 2
+  [1] HO -> PCI 6: comando a t=6.33 s de la rampa, ejecución RRC 52 ms, hueco máx ping 76 ms, perdidos 2
+runs/ho_s1: ping recibidos 2536, perdidos 3
+  [1] HO -> PCI 6: comando a t=6.35 s de la rampa, ejecución RRC 57 ms, hueco máx ping 92 ms, perdidos 2
+  [2] HO -> PCI 11: comando a t=21.46 s de la rampa, ejecución RRC 58 ms, hueco máx ping 90 ms, perdidos 1
+runs/ho_s1_load: ping recibidos 2327, perdidos 64
+  [1] HO -> PCI 6: comando a t=6.23 s de la rampa, ejecución RRC 47 ms, hueco máx ping 75 ms, perdidos 29
+  [2] HO -> PCI 11: comando a t=21.31 s de la rampa, ejecución RRC 45 ms, hueco máx ping 99 ms, perdidos 3
+runs/ho_intra_late: ping recibidos 653, perdidos 96
+  [1] FALLO 'Timer T310 expired' a t=1.98 s
+  [2] FALLO 'Detected Radio-Link Failure' a t=1.98 s
+  [3] FALLO 'RRC Connection Reestablishment to' a t=2.27 s
+
+S1AP (runs/ho_s1/s1ap_lo.pcapng):
+39.597054799	127.0.1.1	127.0.0.2	HandoverRequired [RadioNetwork-cause=handover-desirable-for-radio-reason]
+39.597207624	127.0.0.2	127.0.1.2	HandoverRequest [RadioNetwork-cause=handover-desirable-for-radio-reason]
+39.599221061	127.0.1.2	127.0.0.2	HandoverRequestAcknowledge
+39.600245592	127.0.0.2	127.0.1.1	HandoverCommand, RRCConnectionReconfiguration
+39.600445792	127.0.1.1	127.0.0.2	ENBStatusTransfer
+39.600659864	127.0.0.2	127.0.1.2	MMEStatusTransfer
+39.676701879	127.0.1.2	127.0.0.2	HandoverNotify
+39.977447884	127.0.0.2	127.0.1.1	UEContextReleaseCommand [RadioNetwork-cause=successful-handover]
