@@ -14,3 +14,14 @@
 - srsRAN compilado con `-DENABLE_WERROR=OFF`. CMake avisa *"Package 'ZeroMQ' not found"* (por pkg-config), pero después lo encuentra: `Found libZEROMQ`, `ZEROMQ_FOUND=TRUE`. La primera versión de `build_srsran.sh` validaba ZeroMQ con un grep demasiado laxo; se corrigió para buscar `^-- Found libZEROMQ`. Plugin activo: `libsrsran_rf_zmq.so`.
 - MME: PLMN 001-01, TAC 7 (`setup_open5gs.sh`, copia del original en `/etc/open5gs/mme.yaml.orig`, diff en `configs/open5gs/`). S1-MME en 127.0.0.2:36412/SCTP; GTP-U del SGW-U en 127.0.0.6.
 - Suscriptor de prueba IMSI 001010123456780 (Milenage, APN `internet`) registrado con `scripts/add_subscriber.sh`.
+
+## 2026-10-19 — Fase 2: línea base de 1 celda
+- `scripts/run_baseline.sh` (con sudo): 1 celda ZMQ de 25 PRB, srsUE en el netns `ue1` y Open5GS. Resultados en `runs/baseline/` y `results/baseline_*`.
+- Attach EPS-AKA correcto. La secuencia S1AP y NAS completa quedó en los pcap (S1Setup → Attach/Auth/SMC → InitialContextSetup → Attach complete). La parte NAS tarda 0,9 s. Los ~12 s que pasan entre el arranque del UE y el attach son la búsqueda de celda y la sincronización por ZMQ.
+- DL TCP 16,81 Mbit/s (92 % del pico teórico de 18,3; en el E2 fueron 16,0), UL TCP 8,94 Mbit/s y RTT medio de 31,9 ms (en el E2 fue 29). El máximo de 123 ms corresponde al primer ping (el UE envía un Scheduling Request desde el estado inactivo).
+- Radio durante el DL: MCS 28, BLER 0, `rf_o`/`rf_u`/`rf_l` = 0. **Ojo:** RSRP = 60 dB y SNR ≈ 137 dB. El canal ZMQ es ideal, sin ruido ni pérdidas, así que estos valores absolutos no tienen sentido físico. En las Fases 3 y 4 la RSRP útil va a ser la *relativa* entre celdas, controlada con las ganancias del broker. Hay que revisar si conviene agregar AWGN (canal de srsUE) para que haya RLF reales.
+- Prueba de carga: CPU media del 7,6 % y ningún núcleo por encima del 19 % durante 60 s de DL. No hubo avisos de tiempo real. Hay mucho margen para 3 celdas.
+- Problemas que aparecieron:
+  1. Con el locale `es_PE`, `awk printf` escribe "12,5" con coma decimal. Se fuerza `LC_ALL=C` en awk y en mpstat, y el parser acepta las dos formas.
+  2. Los pcap de srsRAN usan DLT de usuario (S1AP = USER3, NAS = USER1). Se agregó `scripts/decode_pcap.sh`.
+  3. `powerprofilesctl set performance` deja el governor en `powersave`. Con `intel_pstate` es normal: el perfil sube el EPP a `performance`, que es lo que importa.
