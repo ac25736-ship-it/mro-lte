@@ -25,3 +25,23 @@
   1. Con el locale `es_PE`, `awk printf` escribe "12,5" con coma decimal. Se fuerza `LC_ALL=C` en awk y en mpstat, y el parser acepta las dos formas.
   2. Los pcap de srsRAN usan DLT de usuario (S1AP = USER3, NAS = USER1). Se agregó `scripts/decode_pcap.sh`.
   3. `powerprofilesctl set performance` deja el governor en `powersave`. Con `intel_pstate` es normal: el perfil sube el EPP a `performance`, que es lo que importa.
+
+## 2026-10-19 — Fase 3: multicelda y primer handover
+**Decisiones del usuario**
+- Unidades A3: srsENB copia `a3_offset`/`hysteresis` del `rr.conf` al IE de 36.331, que va en **pasos de 0,5 dB** (srsUE `rrc_meas.cc:794,864`: `Off = 0.5*a3_offset`). El `a3_offset = 6` del ejemplo equivale a **3 dB**. Decisión: la configuración **por defecto pasa a ser 3 dB / Hys 0 / TTT 480 ms** (el valor real de srsRAN), y en el informe se corrige lo dicho en el E2. El barrido usa dB reales: `orchestrator/gen_rr.py` convierte (×2) y valida rangos y valores de TTT.
+- Sudo: `scripts/setup_sudo_window.sh` instala `/etc/sudoers.d/mro-lte` (`timestamp_type=global`, 15 min). El usuario abre la ventana con `sudo -v` y la cierra con `sudo -k`.
+
+**Topología.** eNB1 0x19B (C1 PCI 1 en rf_port 0, C2 PCI 6 en rf_port 1; 127.0.1.1); eNB2 0x19C (C3 PCI 11; 127.0.1.2). Los PCI%3 son distintos y los root_seq_idx también (204/264/324). Las vecinas intra-eNB las agrega srsENB solo; en `meas_cell_list` se declara solo la vecina S1. Puertos ZMQ (tx:rx): C1 2101:2100, C2 2201:2200, C3 2301:2300, UE 2001:2000.
+
+**Resultados** (`results/fase3_ho.txt`, A3 3/0/480, rampa de 10 s, 6 dB/s de diferencia)
+- Intra-eNB C1→C2: HO a los 6,33 s de la rampa (lo esperado era ≈6,0 s: cruce a 5 s + 0,5 s por el offset + 0,48 s de TTT; el resto es el filtro L3 con k = 4). Ejecución RRC de 52 ms y un hueco de ping de 76 ms (2 paquetes perdidos con `-i 0.01`).
+- S1 C2→C3: secuencia S1AP completa en la captura de `lo`: HandoverRequired → HandoverRequest → Ack → HandoverCommand → ENB/MMEStatusTransfer → HandoverNotify (77 ms después del Command) → UEContextRelease (successful-handover). Ejecución RRC de 55–58 ms y hueco de ping de 82–99 ms.
+- **HO tardío y RLF reales sin agregar ruido:** con una rampa de 2 s y A3 6/3/640, el UE pasa por out-of-sync → T310 (200 ms) → RLF → restablecimiento en PCI 6. La interferencia de la otra celda en el mismo canal (las celdas se suman en el broker) alcanza. Los temporizadores RLF quedan los de `sib.conf`: T310 = 200 ms, N310 = 1, T311 = 10 s, N311 = 1, T301 = 100 ms. **Son parte del modelo y no se cambian.**
+
+**Problemas y soluciones**
+1. **Broker al 525 % de CPU** (3 celdas): los `noise_source_c` (4 ramas de gaussianas a 5,76 Msps) seguían corriendo aunque la amplitud fuera 0. Ahora el ruido solo se instancia con `--noise-db`, y el broker bajó al 128 %. Con 3 celdas, UE e iperf3 DL, la CPU media del sistema queda en 44,6 % y ningún núcleo pasa del 57 %; no hay underflow/late. Si hace falta ruido: usar `analog.fastnoise_source_c` (tabla precalculada).
+2. Los pcap S1AP de srsENB quedaban vacíos porque `kill_all` hacía SIGKILL a los 1,5 s. Ahora se espera la salida limpia (UE → eNB → broker), con hasta 10–15 s antes de SIGKILL. Además se captura S1AP y GTP-C en `lo` con tshark (`s1ap_lo.pcapng`), lo que incluye el lado del MME.
+3. `tshark -w archivo` como root da *Permission denied* (dumpcap). Se usa `-w -` con redirección del shell.
+4. `pkill -f broker/handover_broker.py` mató la shell que lo había invocado, porque su línea de comandos contenía el mismo texto. Ahora el broker se detiene por PID (`/run/mro-lte-broker.pid`).
+5. `ho_check.py` marcaba como fallo el texto "Actions upon handover and reestablishment" (es parte de un HO normal). Los patrones de fallo ahora son los textos exactos de srsUE: `Timer T310 expired`, `Detected Radio-Link Failure`, `RRC Connection Reestablishment to`, `Max RLC reTx`, `MAC indicated RA problem`.
+6. Con iperf3 saturando la celda, el ping pierde paquetes por colas llenas (29 en un HO) y no por el HO. **Para el barrido:** medir la interrupción con ping (o UDP a baja tasa), sin saturar.
