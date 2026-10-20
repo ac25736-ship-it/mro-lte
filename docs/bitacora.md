@@ -45,3 +45,25 @@
 4. `pkill -f broker/handover_broker.py` mató la shell que lo había invocado, porque su línea de comandos contenía el mismo texto. Ahora el broker se detiene por PID (`/run/mro-lte-broker.pid`).
 5. `ho_check.py` marcaba como fallo el texto "Actions upon handover and reestablishment" (es parte de un HO normal). Los patrones de fallo ahora son los textos exactos de srsUE: `Timer T310 expired`, `Detected Radio-Link Failure`, `RRC Connection Reestablishment to`, `Max RLC reTx`, `MAC indicated RA problem`.
 6. Con iperf3 saturando la celda, el ping pierde paquetes por colas llenas (29 en un HO) y no por el HO. **Para el barrido:** medir la interrupción con ping (o UDP a baja tasa), sin saturar.
+
+## 2026-10-19 — Fase 4: trayectorias y canal
+**Modelo** (`orchestrator/trajectory.py`)
+- Corredor **virtual** con sitios cada ISD = 1 km y 50 m de separación lateral. La celda virtual k se emula con la celda física k mod 3, así el UE recorre el corredor sin fin y cada borde es un HO real: C1→C2 (intra), C2→C3 (S1) y C3→C1 (S1, de eNB2 a eNB1). Las celdas virtuales que caen en la misma celda física se suman en potencia, así la ganancia es continua.
+- Pérdidas TR 36.814: `128.1 + 37.6 log10(d_km)`, d ≥ 35 m. Sombreado log-normal σ = 6 dB, autocorrelación exponencial (d_corr = 50 m) y correlación entre sitios de 0,5. Se genera con AR(1) en una grilla de 5 m interpolada linealmente, con semilla. Ganancia del broker = RSRP relativa + 85 dB, recortada a [−80, +10] dB, actualizada cada 20 ms (`play_trajectory.py`).
+- Sin ruido térmico: con ISD de 1 km y macro a 46 dBm, la SNR en el borde es ≈ 21 dB, así que el escenario está limitado por interferencia. Con sombreado, la SINR de la mejor celda en el borde llega a unos −3 dB. Un RLF aparece cuando el UE se queda en la celda equivocada (ver la prueba de HO tardío de la Fase 3).
+- Velocidad: dentro de ±W del borde (W = 50/150/500 m para 3/30/60 km/h) se usa la velocidad del escenario. Afuera, el UE se mueve a max(v, 60 km/h) para ahorrar tiempo. El UE arranca 150 m antes de la primera ventana (C1 domina por ≥ 13,7 dB). Cambios de ganancia: p99 de 20–26 dB/s, todos en el tránsito o en celdas débiles.
+
+**Fast fading: se descartó** (decisión del usuario)
+- Con el emulador de srsUE (`channel.dl.fading.model = epa7 / etu149`), el UE **no encuentra la celda** ("ProcError while searching for PLMNs"), ni siquiera con EPA a 7 Hz. Sin fading funciona. Además, el emulador se aplica a la señal ya sumada (las 3 celdas tendrían el mismo fading) y usa una semilla fija (`0x1234*i`). No se depuró el C.
+- En el broker con GNU Radio: `channels.fading_model` (plano, 8 sinusoides) llega a 4,7 Msps (123 % de un núcleo por celda) y `selective_fading_model2` (ETU) a 0,5 Msps. Ninguno alcanza el tiempo real a 5,76 Msps.
+- Decisión: **sin fast fading**, igual que el modelo numérico del E2 (TR 36.814 + sombreado + L3 con k = 4). La velocidad influye por la tasa de cambio del sombreado y de la ruta frente al TTT y al filtro L3. Es una limitación para el informe. `run_traj.sh` mantiene `FADING=auto` por si alguien lo arregla.
+
+**Presupuesto** (`orchestrator/budget.py`, `docs/presupuesto_tiempo.txt`)
+- Sin optimizar, solo el peatón ocuparía 43 h. Con ventanas, tránsito rápido y arranque cerca de la primera ventana: **plan B aprobado**, con 3 bordes por corrida, 1 semilla común por velocidad (CRN) y 192 corridas ≈ **17 h**. Plan guardado en `configs/sweep_plan.yaml`. Validación de la Fase 6 con semillas 1001–1005.
+- Con CRN, todas las combinaciones de una velocidad ven el mismo sombreado. Las diferencias entre combinaciones son entonces pareadas y tienen mucha menos varianza. Para la CV agrupada, la unidad independiente es el **borde** (los bordes están separados 1 km ≫ 50 m de d_corr).
+
+**Piloto** (`runs/pilot_60`, 60 km/h, 3 bordes, A3 3/0/480): 5 HO (C1→C2→C1→C2 en el primer borde por el sombreado, con 6 s entre cambios, que no cuenta como PP con T_PP = 1 s; C2→C3 por S1; C3→C1 por S1). Ejecución RRC de 44–47 ms, hueco de ping ≤ 77 ms y ningún paso atrasado. Overhead medido: arranque 13,3 s + apagado 11,0 s.
+
+**Problemas**
+1. `--gains-db -2.84,...` fallaba porque argparse toma el valor negativo como una opción. Ahora se pasa como `--gains-db=...`.
+2. `pkill -f <patrón>` mató otra vez la shell que lo llamaba, porque el patrón aparecía en su línea de comandos. Regla: nunca escribir `pkill -f` en la línea de comandos. Se agregó `scripts/cleanup.sh` (patrones con ruta absoluta y `pkill -x`).
