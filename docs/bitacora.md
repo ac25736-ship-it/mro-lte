@@ -183,7 +183,7 @@ Se revisó la contradicción con el E1/E2, que dicen "a3_offset = 6, hysteresis 
 - **Conclusión:** el "6" del E1/E2 son 6 pasos de 0,5 dB, o sea **3 dB**. El default real sigue siendo **3/0/480**, que **no está en la grilla** (el offset solo toma 0/2/4/6). No se modifica ninguna tabla. La premisa "srsRAN toma estos valores en dB (6 dB → IE 12)" era una lectura invertida de la verificación del 2026-10-21: el IE 12 salió de un rr.conf que decía 12, no 6.
 - **A modo informativo:** si el default fuera 6/0/480 (margen de 6 dB), caería en la zona de HO tardío. En el barrido, offset 6 / hys 0 / TTT 480 dio 0 fallos a 3 km/h (1 borde), 1 HO tardío en 3 bordes a 30 km/h y 1 HO tardío en 3 bordes a 60 km/h, sin ping-pong (ver `data/dataset.csv`).
 - `docs/plan_validacion.md`: se fijó δ = 0,10 por borde (justificación en tiempo de interrupción), el método del intervalo (bootstrap pareado por semilla, B = 10 000, percentiles, más la permutación de signos como complemento) y la sensibilidad con w separado (w_intra = 0,75, w_S1 = 0,25, y la grilla 4 × 4). La comparación frente a DEF sigue siendo de no inferioridad.
-- **Historial de git:** `git log --all -- '*.ctx'` no devuelve nada. En cambio, `.ctxt` (contexto NAS de srsUE con `k_asme` de la USIM de prueba) **sí está en el historial**: se agregó en `e4e732d` (Fase 2), se modificó en `64239b2`, `f9e86e9` y `ee32a8d`, y se borró en `c5c736b`. No se reescribió nada. El repo no tiene remoto.
+- **Historial de git:** `git log --all -- '*.ctx'` no devuelve nada. En cambio, `.ctxt` (contexto NAS de srsUE con `k_asme` de la USIM de prueba) **sí está en el historial**: se agregó en `ef1d3c4` (Fase 2), se modificó en `8cc920e`, `1e0802d` y `440d0a1`, y se borró en `c714b43`. En ese momento no se reescribió nada (el repo no tiene remoto); la reescritura se hizo después, ver "Historial reescrito".
 
 ## 2026-10-21 — Determinismo: repetición con la misma semilla
 Se repitieron 2 combinaciones del barrido v1 con la misma semilla y el mismo entorno que `sweep.py` (`runs/determinismo/`, 21:11–21:19, `cleanup.sh` al final: limpio).
@@ -203,7 +203,7 @@ Se repitieron 2 combinaciones del barrido v1 con la misma semilla y el mismo ent
 - **Consecuencia para la Fase 6** (ya prevista en `docs/plan_validacion.md` §3): la variabilidad intra-semilla entra en el error del bootstrap por semilla. No se agregan repeticiones.
 
 ## 2026-10-21 — Ajustes previos a la Fase 6
-- **Tags:** `barrido-v1` queda en `c5c736b` (no se movió). Se agregó `fase5-cierre` en `806a470`.
+- **Tags:** `barrido-v1` queda en `c714b43` (no se movió). Se agregó `fase5-cierre` en `fa36a5d`.
 - **`docs/plan_validacion.md`:**
   - **(a) Regla de decisión:** el límite más conservador entre el bootstrap pareado por semilla y el IC t pareado (gl = n − 1). Se documentó la resolución: con 5 semillas, 126 remuestreos distintos y p mínimo de 1/32 en la prueba de signos.
   - **(b)** DEF, RULE y ML con 10 semillas (1001–1010) a 3, 30, 45 y 60 km/h; OG1 y OG2 siguen con 5. Son 150 corridas, ≈ 11,4 h, en 2 sesiones.
@@ -212,3 +212,28 @@ Se repitieron 2 combinaciones del barrido v1 con la misma semilla y el mismo ent
   - **Nota sobre gl:** el pedido decía "gl = 4", que corresponde a 5 semillas. Con 10 semillas, gl = 9. El plan usa gl = n − 1 en cada caso.
 - **T_pp = 1 s cambia la lectura de las zonas:** en el barrido v1 hubo 15 PP con T = 1 s, contra 79 con T = 5 s. Con T = 1 s, margen 2 dB ya no da ping-pong y margen 1 solo da a 30 km/h (TTT 256/480). `analysis/figs_barrido.py` genera `costo_margen_ttt.png` con T = 1 s y `costo_margen_ttt_pp{2,5}.png` como sensibilidad. δ = 0,10 es permisivo con un PP aislado (0,083 por corrida de 3 bordes); queda declarado en el plan.
 - **`docs/resumen_presentacion.md`:** nota de corrección del E1/E2 ("offset 6 dB" → 6 pasos de 0,5 dB = 3 dB).
+
+## 2026-10-21 — Historial reescrito: `.ctxt` eliminado con git filter-repo
+- **Respaldo previo** (historial completo, verificado con `git bundle verify`): `~/mro-lte-respaldo-2026-10-21.bundle` (925 kB).
+- **Comando:** `git filter-repo --invert-paths --path .ctxt --force` (git-filter-repo 2.x instalado con pip en un venv temporal; el repo no tiene remoto).
+- **Verificación:**
+  - `git log --all --name-only` ya no muestra ningún archivo `.ctxt`. Las 2 coincidencias de `git log --all --stat | grep ctxt` son texto de mensajes de commit.
+  - El árbol de cada commit nuevo es idéntico al del viejo sin `.ctxt`, comparando `ls-tree -r` contra el bundle (12/12).
+  - Los tags apuntan a los commits equivalentes.
+- filter-repo también tradujo los hashes abreviados que aparecían en los mensajes de commit. En esta bitácora y en el manifiesto se reemplazaron los hashes citados por los nuevos.
+
+| Commit | Hash viejo | Hash nuevo |
+|---|---|---|
+| Fase 2: línea base | `e4e732d` | `ef1d3c4` |
+| Fase 3: HO intra y S1 | `64239b2` | `8cc920e` |
+| Fase 4: trayectorias | `f9e86e9` | `1e0802d` |
+| Fase 5 (WIP) | `ee32a8d` | `440d0a1` |
+| run_night.sh (código de orquestación del barrido) | `6731fa5` | `8171cc3` |
+| Fase 5 cerrada — tag `barrido-v1` | `c5c736b` | `c714b43` |
+| A3 por defecto confirmado | `22f289b` | `52a72e8` |
+| Determinismo — tag `fase5-cierre` | `806a470` | `fa36a5d` |
+| Ajustes del plan de validación | `aedf794` | `d463640` |
+| Tag `barrido-v1` (objeto) | `67f228cc` | `970dc403` |
+| Tag `fase5-cierre` (objeto) | `216d0c0c` | `0fabd66c` |
+
+No cambian: `905c974` (Fase 0), `d36612f`, `3cb6dc8` (Fase 1).
