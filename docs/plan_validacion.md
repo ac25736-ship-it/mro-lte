@@ -1,7 +1,8 @@
 # Plan de validación preregistrado — Fase 6
 
 Redactado el 2026-10-21 y revisado el mismo día (δ y método del intervalo fijados, w separado por tipo de borde; regla de
-decisión conservadora, 10 semillas para las comparaciones principales, T_pp = 1 s, orden de congelamiento), **antes** de entrenar el modelo y de correr ninguna validación. Cualquier desvío posterior se
+decisión conservadora, 10 semillas para las comparaciones principales, T_pp = 1 s, orden de congelamiento; RULE
+redefinida como MRO por umbrales y el escalado de 36.331 como referencia), **antes** de entrenar el modelo y de correr ninguna validación. Cualquier desvío posterior se
 anota en la bitácora con su motivo. Datos de entrenamiento: barrido v1 (tag `barrido-v1`, `data/dataset.csv`).
 
 ## 1. Función de costo y elección de w
@@ -65,12 +66,74 @@ se restablecen y los S1 casi siempre terminan en una caída con nueva conexión.
 | ID | Configuración | Origen |
 |---|---|---|
 | `DEF` | 3 / 0 / 480 en todas las velocidades | Valor real por defecto de srsRAN: `srsenb/rr.conf.example` (commit `eea87b1`) trae `a3_offset = 6`, que srsENB copia sin convertir al IE de 36.331 (pasos de 0,5 dB) → **3 dB**. Verificado por el aire en `runs/mini/v30_o3_h0_t480_s12` (IE 6 = 3 dB). No está en la grilla |
-| `RULE` | 3 / 0 / TTT × factor de escala por estado de movilidad (TS 36.331 `speedStatePars`): normal ×1 (3 km/h) → 480; medium ×0,75 (30 y 45 km/h) → **320**; high ×0,5 (60 km/h) → **256** | MRO por reglas (escalado estándar del TTT) |
+| `RULE` | Salida de la MRO por umbrales del §2.1 para cada velocidad (valores de la grilla) | MRO clásica por umbrales, ejecutada offline sobre el barrido v1 |
+| `REF-SS` | 3 / 0 / TTT escalado por estado de movilidad (TS 36.331 `speedStatePars`): normal ×1 (3 km/h) → 480; medium ×0,75 (30 y 45 km/h) → 320; high ×0,5 (60 km/h) → 256 | **Solo referencia descriptiva**: fuera de H1–H3 |
 | `ML` | argmin de la J predicha por velocidad, con w = 0,25 y T_pp = 1 s | Fase 6, modelo entrenado solo con el barrido v1 |
 | `OG1` | 3,5 / 0,5 / 320 (margen de 4 dB, TTT fuera de la grilla) | Fuera de la grilla, centro de la zona segura |
 | `OG2` | 1 / 1,5 / 160 (margen de 2,5 dB) | Fuera de la grilla, en el borde entre la zona de ping-pong y la segura |
 
-- `RULE` a 3 km/h coincide con `DEF` y se corre una sola vez.
+- `REF-SS` a 3 km/h coincide con `DEF` y no se corre aparte. `RULE` se corre siempre, aunque coincida con otra
+  configuración; en ese caso las corridas se comparten (§6).
+
+### 2.1 RULE: MRO clásica por umbrales (especificación fija, previa a su ejecución)
+
+Bucle de control por umbrales del tipo de la literatura clásica de MRO (por ejemplo, Saad et al., 2022): se mide la
+tasa de HO tardíos y de ping-pong de la configuración actual y se mueve **un paso** en la dirección que corrige el
+problema dominante. Se ejecuta **offline**: la "medición" de cada iteración es la fila de esa configuración en
+`results/kpi_por_combinacion.csv` (barrido v1, tag `barrido-v1`). No usa corridas de validación.
+
+**Entradas por velocidad v:**
+- L(c) = n_late / edges: tasa de HO tardíos por borde (los prematuros y a celda equivocada fueron 0 en el barrido v1;
+  si aparecieran, se suman a L).
+- P(c) = n_pp_1s / edges: ping-pong con **T_pp = 1 s** por borde.
+
+**Espacio de estados (solo valores de la grilla):**
+- TTT ∈ {128, 256, 480, 640} ms.
+- Margen m = offset + hys ∈ {0, …, 9} dB. Cada margen tiene un único par (offset, hys) de la grilla: el de offset más
+  cercano a 3 dB (el de DEF) y, ante empate, el de menor histéresis:
+
+| m (dB) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| offset / hys | 0/0 | 0/1 | 2/0 | 2/1 | 4/0 | 4/1 | 4/2 | 4/3 | 6/2 | 6/3 |
+
+**Punto de partida:** DEF = 3/0/480 no está en la grilla. Se parte del estado de la grilla con su mismo margen y TTT:
+**m = 3 (offset 2 / hys 1), TTT = 480**.
+
+**Paso:** 1 dB de margen (una fila de la tabla), o un valor de TTT en la lista ordenada.
+
+**Umbrales** (en unidades de J, coherentes con δ y w):
+- **umbral_hof = 0,10 HO tardíos por borde** (= δ).
+- **umbral_pp = 0,40 PP por borde** (= δ / w, el mismo costo en J que umbral_hof con w = 0,25).
+
+**Orden de ajuste en cada iteración** (los fallos primero, porque son los más costosos):
+1. Si L(c) > umbral_hof → **bajar** el margen un paso (HO antes). Si m = 0, bajar el TTT un paso. Si además el TTT ya
+   está en 128, no hay movimiento posible → parar.
+2. Si no, y P(c) > umbral_pp → **subir** el margen un paso (HO más tarde). Si m = 9, subir el TTT un paso. Si además el
+   TTT ya está en 640 → parar.
+3. Si no se supera ningún umbral → **convergió**: parar.
+
+**Criterios de parada** (el primero que se cumpla):
+- convergencia (ningún umbral superado);
+- no hay movimiento posible (en un extremo);
+- **oscilación**: el siguiente estado ya fue visitado;
+- **máximo de 20 iteraciones**.
+
+Si para por oscilación, por un extremo o por el máximo, la salida es el estado visitado con menor
+J = L + 0,25·P. Ante empate, el más cercano al punto de partida (en pasos), y si persiste, el de mayor TTT.
+
+**45 km/h** (no medida): está **a la misma distancia** de 30 y de 60 km/h, así que no hay una "velocidad más cercana"
+única. Se usa **interpolación lineal en la velocidad**: para cada configuración c, L₄₅(c) = (L₃₀(c) + L₆₀(c)) / 2 y
+lo mismo con P. Sobre esa tabla interpolada se corre el mismo bucle. Como sensibilidad (no vinculante) se informa
+la salida usando solo 30 km/h y solo 60 km/h.
+
+**Salida:** una configuración de la grilla por velocidad (3, 30, 45 y 60 km/h), junto con el recorrido completo
+(estado, L, P y acción en cada iteración). Se guarda en `configs/validation_configs.yaml` y se congela con el resto
+(§3, "Orden y congelamiento"). La implementación (`analysis/mro_rule.py`) se escribe y se commitea **antes** de
+ejecutarla, y este §2.1 no se modifica después de verla correr.
+
+**Nota previsible:** el punto de partida (m = 3, TTT = 480) está dentro de la zona sin problemas del barrido v1, así
+que es probable que RULE converja en la primera iteración y quede en 2/1/480. Eso no es un fallo de la regla: una MRO
+por umbrales no se mueve si la configuración vigente no supera ningún umbral.
 - **Regla de selección del ML** (fija desde ahora):
   1. modelo de conteos por borde: GLM de Poisson o binomial para fallos y PP, con covariables margen, offset, TTT,
      log(velocidad) e interacciones margen × velocidad y TTT × velocidad;
@@ -99,10 +162,10 @@ se restablecen y los S1 casi siempre terminan en una caída con nueva conexión.
 ### Orden y congelamiento (obligatorio)
 
 1. **El ML y RULE usan solo el barrido v1** (tag `barrido-v1`). Ninguna corrida de validación (semillas 1001–1010) se
-   usa para entrenar, ajustar hiperparámetros, elegir w o T_pp, ni para cambiar la regla de selección. RULE no tiene
-   parámetros ajustados con datos (el factor del TTT es el de 36.331), así que cumple esta regla trivialmente.
+   usa para entrenar, ajustar hiperparámetros, elegir w o T_pp, ni para cambiar la regla de selección del ML o la
+   especificación de RULE (§2.1). RULE se ejecuta offline sobre `results/kpi_por_combinacion.csv`.
 2. Se entrena el modelo, se aplica la regla de selección del §2 y se escribe
-   `configs/validation_configs.yaml` con la configuración (offset/hys/TTT) de **DEF, RULE, ML, OG1 y OG2 para cada
+   `configs/validation_configs.yaml` con la configuración (offset/hys/TTT) de **DEF, RULE, ML, OG1, OG2 y REF-SS para cada
    velocidad, incluida la de 45 km/h**, junto con el hash del dataset (`sha256` de `data/dataset.csv`).
 3. Ese archivo, el código del modelo y el plan `validation` de `sweep_plan.yaml` se **commitean y se taguean
    (`validacion-congelada`) antes de la primera corrida de validación**. El hash de ese commit se cita en el informe.
@@ -177,15 +240,16 @@ velocidad. Si el ML queda peor que DEF (H1 falla), se informa así.
 |---|---|---|---|---|
 | DEF | 3, 30, 45, 60 | 1001–1010 | 40 | 10 × 1095 s = 10 950 s |
 | ML | 3, 30, 45, 60 | 1001–1010 | 40 | 10 950 s |
-| RULE | 30, 45, 60 (a 3 km/h = DEF) | 1001–1010 | 30 | 10 × 699 s = 6 990 s |
+| RULE | 3, 30, 45, 60 | 1001–1010 | 40 | 10 950 s |
 | OG1, OG2 | 3, 30, 45, 60 | 1001–1005 | 2 × 20 = 40 | 2 × 5 × 1095 s = 10 950 s |
-| **Total** | | | **150** | **39 840 s ≈ 11,1 h**, más ~3 % de reintentos ≈ **11,4 h** |
+| REF-SS (referencia) | 30, 45, 60 (a 3 km/h = DEF) | 1001–1005 | 15 | 5 × 699 s = 3 495 s |
+| **Total** | | | **175** | **47 295 s ≈ 13,1 h**, más ~3 % de reintentos ≈ **13,5 h** |
 
 1095 s = 396 + 252 + 240 + 207 (una corrida por velocidad); 699 s = 252 + 240 + 207.
 
-- Si la configuración del ML coincide con DEF o con RULE en alguna velocidad, esas corridas se comparten (D = 0 en
-  esa comparación) y el total baja.
-- **No entra en una noche:** se corre en 2 sesiones (por ejemplo, DEF + RULE ≈ 5 h y ML + OG ≈ 6,2 h), con el
+- Si dos configuraciones coinciden en alguna velocidad (por ejemplo, ML = RULE), esas corridas se comparten (D = 0
+  en esa comparación) y el total baja.
+- **No entra en una noche:** se corre en 2 sesiones (por ejemplo, DEF + RULE ≈ 6,1 h y ML + OG + REF-SS ≈ 7,1 h), con el
   `sweep.py` reanudable.
 - **Bordes por configuración:** con 10 semillas, 10 a 3 km/h y 30 a 30/45/60 km/h; con 5 semillas (OG), 5 y 15.
 - **Potencia:** a 3 km/h, con 10 bordes, solo se detectan diferencias de ≳ 0,3 fallos por borde. Es una limitación
@@ -193,7 +257,9 @@ velocidad. Si el ML queda peor que DEF (H1 falla), se informa así.
 
 ## 7. Qué se publica pase lo que pase
 
-- Tabla completa de J y de las métricas secundarias de las 5 configuraciones × 4 velocidades.
+- Tabla completa de J y de las métricas secundarias de las 5 configuraciones × 4 velocidades, más REF-SS como
+  referencia.
+- Recorrido de RULE por velocidad (§2.1).
 - Resultado de H1–H3.
 - Sensibilidad a w (único y separado por tipo de borde) y a T_pp (2 y 5 s).
 - Lista de desvíos respecto de este plan.
