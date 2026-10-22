@@ -2,7 +2,8 @@
 """Figuras y tabla de zonas del barrido v1 (Fase 5) para el informe y el PPT.
 
 - results/figs/mapa_margen_ttt.png      mapa de calor margen (offset+hys) × TTT por velocidad: tipo de falla y tasa por borde
-- results/figs/costo_margen_ttt.png     mismo mapa con el costo J = HOF/borde + w·PP/borde (w del plan de validación)
+- results/figs/costo_margen_ttt.png     mismo mapa con el costo J = HOF/borde + w·PP1/borde (w y T_pp = 1 s del plan de validación)
+- results/figs/costo_margen_ttt_pp{2,5}.png  sensibilidad del costo a la ventana de ping-pong (T_pp = 2 y 5 s)
 - results/figs/combos_sin_problemas.png combinaciones sin fallos ni ping-pong (T=5 s) por velocidad
 - results/figs/interrupcion.png         distribución (ECDF) de la interrupción: HO exitoso, RLF con restablecimiento, RLF con caída
 - results/zonas_margen.csv              eventos agregados por (velocidad, margen, TTT)
@@ -40,9 +41,10 @@ def zonas(d):
     d = d.assign(margen_db=d.offset_db + d.hys_db, fail=d.n_late + d.n_early + d.n_wrong)
     z = d.groupby(["speed_kmh", "margen_db", "ttt_ms"]).agg(
         combos=("run_id", "size"), edges=("n_edges", "sum"), n_ho_ok=("n_ho_ok", "sum"), fail=("fail", "sum"),
-        n_late=("n_late", "sum"), n_pp_5s=("n_pp_5s", "sum"), n_pp_1s=("n_pp_1s", "sum")).reset_index()
+        n_late=("n_late", "sum"), n_pp_5s=("n_pp_5s", "sum"), n_pp_2s=("n_pp_2s", "sum"), n_pp_1s=("n_pp_1s", "sum")).reset_index()
     z["fail_per_edge"] = z.fail / z.edges
-    z["pp5_per_edge"] = z.n_pp_5s / z.edges
+    for t in (1, 2, 5):
+        z[f"pp{t}_per_edge"] = z[f"n_pp_{t}s"] / z.edges
     return z
 
 
@@ -153,10 +155,13 @@ def main():
     heat(z, lambda r: r.fail_per_edge - r.pp5_per_edge,
          "Tipo de falla por margen y TTT  (azul: ping-pong ≤5 s, rojo: HO tardío; gris: sin eventos)",
          "mapa_margen_ttt.png", "← PP por borde   |   fallos por borde →", tipo)
-    heat(z, lambda r: np.sign(r.fail_per_edge - r.pp5_per_edge) * (r.fail_per_edge + a.w * r.pp5_per_edge),
-         f"Costo J = fallos/borde + w·PP/borde  (w = {a.w}; el color indica qué término domina)",
-         "costo_margen_ttt.png", "← domina PP   |   costo J   |   domina HO tardío →",
-         lambda r: fmt(r.fail_per_edge + a.w * r.pp5_per_edge) if (r.fail or r.n_pp_5s) else "")
+    for t in (1, 2, 5):
+        pp, npp = f"pp{t}_per_edge", f"n_pp_{t}s"
+        heat(z, lambda r: np.sign(r.fail_per_edge - r[pp]) * (r.fail_per_edge + a.w * r[pp]),
+             f"Costo J = fallos/borde + w·PP/borde  (w = {a.w}, PP con T = {t} s; el color indica qué término domina)",
+             "costo_margen_ttt.png" if t == 1 else f"costo_margen_ttt_pp{t}.png",
+             "← domina PP   |   costo J   |   domina HO tardío →",
+             lambda r: fmt(r.fail_per_edge + a.w * r[pp]) if (r.fail or r[npp]) else "")
     s = combos_fig(d)
     interrupcion_fig(pd.read_csv(ROOT / "data/dataset_events.csv"))
     print("combinaciones sin problemas:", s.to_dict())

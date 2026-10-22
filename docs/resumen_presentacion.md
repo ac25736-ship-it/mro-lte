@@ -4,6 +4,11 @@ Comunicaciones Móviles, UNMSM 2026-II. Estado al **2026-10-21, 10:30**. Este ar
 presentación: el contexto, la arquitectura, cada fase con sus resultados y problemas, las decisiones, las limitaciones y
 lo que falta. El detalle completo está en `docs/bitacora.md`.
 
+> **Nota de corrección (E1/E2).** El E1 y el E2 decían que la configuración A3 de ejemplo de srsRAN usa un
+> "offset de 6 dB". Es incorrecto: en `rr.conf`, `a3_offset = 6` son **6 pasos de 0,5 dB = 3 dB** (IE `a3-Offset`
+> de TS 36.331). srsENB copia el número sin convertir y srsUE aplica `Off = 0,5 · a3_offset`. Se verificó por el aire
+> (un rr.conf con 6 emite a3-Offset = 3 dB). El valor por defecto real es **3 dB / Hys 0 dB / TTT 480 ms**.
+
 ---
 
 ## 1. Objetivo
@@ -173,6 +178,8 @@ con un modelo numérico como en el E2.
 - **Determinismo:** al repetir 2 combinaciones con la misma semilla se obtienen los mismos eventos y KPI de conteo,
   pero no los mismos tiempos (±70 ms en los instantes, hasta ~20 ms en la interrupción): la emulación en tiempo real no
   es bit a bit reproducible.
+- **Ventana de ping-pong para J: T = 1 s** (2 y 5 s como sensibilidad). Las tablas de zonas de arriba usan T = 5 s;
+  con T = 1 s la zona sin problemas se ensancha (margen 2 dB ya no da ping-pong; `results/figs/costo_margen_ttt.png`).
 - **Peso de J:** w = 0,25, porque un ping-pong (2 HO, ≈ 150 ms) cuesta ≈ 1/3 de un RLF (≈ 444 ms).
 - **Figuras para el PPT** en `results/figs/`:
   - `mapa_margen_ttt.png`: tipo de falla;
