@@ -248,3 +248,24 @@ No cambian: `905c974` (Fase 0), `d36612f`, `3cb6dc8` (Fase 1).
 - El escalado de TTT de 36.331 queda como `REF-SS`: referencia descriptiva con 5 semillas, fuera de H1–H3.
 - Total de validación: 175 corridas ≈ 13,5 h.
 - **No se ejecutó RULE ni se entrenó el ML.** Siguiente paso: escribir `analysis/mro_rule.py`, commitearlo y recién entonces ejecutarlo.
+
+## 2026-10-21 — RULE ejecutada (offline): RULE-def y RULE-mal
+Primero se agregó a §2.1 el segundo punto de partida y se commiteó `analysis/mro_rule.py` (`e609f54`, antes de ejecutarlo). Después se ejecutó; salidas en `results/mro_rule_trayectorias.csv` y `results/figs/mro_rule_trayectorias.png`.
+
+| Inicio | 3 km/h | 30 km/h | 45 km/h (interp.) | 60 km/h | 45 solo 30 / solo 60 (ref.) |
+|---|---|---|---|---|---|
+| RULE-def 2/1/480 | 2/1/480 | 2/1/480 | 2/1/480 | 2/1/480 | 2/1/480 / 2/1/480 |
+| RULE-mal 6/0/480 | **6/0/480** (no se mueve) | 6/0/480 → **4/1/480** | 6/0/480 → **4/1/480** | 6/0/480 → **4/1/480** | 4/1/480 / 4/1/480 |
+
+- **RULE-def** no se mueve en ninguna velocidad: J = 0 en el inicio, como se había previsto.
+- **RULE-mal:**
+  - A 30 y 60 km/h, 6/0/480 tiene L = 1/3 tardíos por borde (> 0,10). Baja un paso de margen (m 6 → 5 = 4/1) y converge en 1 iteración, con L = P = 0.
+  - A 3 km/h no hay fallos con margen 6 (1 borde), así que se queda en 6/0/480.
+  - La interpolación para 45 km/h y las dos variantes de referencia coinciden (4/1/480), así que la elección del método para 45 km/h no influye.
+- **Fragilidad (para el informe):**
+  1. La decisión de bajar se apoya en **1 solo HO tardío en 3 bordes** (una semilla); a 3 km/h, en 1 solo borde sin fallo.
+  2. **4/1/480 queda en el borde de la zona de HO tardío:** sus vecinas 4/1/640 y 4/2/480 tienen 1 tardío en 3 bordes a 30 km/h, y 2 y 1 a 60 km/h.
+  3. RULE-mal a 3 km/h se queda en margen 6 dB, que en el barrido v1 es seguro a 3 km/h (la zona de fallos empieza en 8 dB), pero solo con 1 borde de evidencia.
+  
+  La validación con 10 semillas dirá si esa configuración aguanta.
+- **Configuración para la comparación principal (`RULE` = RULE-mal):** 3 km/h 6/0/480; 30, 45 y 60 km/h 4/1/480. **Todavía no está congelada** (falta el ML).
