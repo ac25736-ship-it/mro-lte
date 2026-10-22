@@ -201,3 +201,14 @@ Se repitieron 2 combinaciones del barrido v1 con la misma semilla y el mismo ent
 - En estas 2 combinaciones los **KPI de conteo** (HO, fallos, PP con T = 1/2/5 s y su clasificación) fueron **idénticos**.
 - **Límite de esta prueba:** con un desfase de ±70 ms, un par de HO separado por casi exactamente T_pp, o un borde donde el RLF apenas ocurre (SINR al borde de Qout durante T310), podría cambiar de clase entre repeticiones. Con 2 combinaciones no se puede estimar esa tasa. Las conclusiones por zonas no dependen de casos aislados, pero los valores de una celda individual de la grilla llevan este ruido además del de la semilla.
 - **Consecuencia para la Fase 6** (ya prevista en `docs/plan_validacion.md` §3): la variabilidad intra-semilla entra en el error del bootstrap por semilla. No se agregan repeticiones.
+
+## 2026-10-21 — Ajustes previos a la Fase 6
+- **Tags:** `barrido-v1` queda en `c5c736b` (no se movió). Se agregó `fase5-cierre` en `806a470`.
+- **`docs/plan_validacion.md`:**
+  - **(a) Regla de decisión:** el límite más conservador entre el bootstrap pareado por semilla y el IC t pareado (gl = n − 1). Se documentó la resolución: con 5 semillas, 126 remuestreos distintos y p mínimo de 1/32 en la prueba de signos.
+  - **(b)** DEF, RULE y ML con 10 semillas (1001–1010) a 3, 30, 45 y 60 km/h; OG1 y OG2 siguen con 5. Son 150 corridas, ≈ 11,4 h, en 2 sesiones.
+  - **(c)** T_pp = 1 s para J (2 y 5 s como sensibilidad).
+  - **(d)** Orden: el ML y RULE se definen solo con el barrido v1; las configuraciones por velocidad (incluida 45 km/h) se congelan en `configs/validation_configs.yaml`, con commit y tag `validacion-congelada`, antes de la primera corrida.
+  - **Nota sobre gl:** el pedido decía "gl = 4", que corresponde a 5 semillas. Con 10 semillas, gl = 9. El plan usa gl = n − 1 en cada caso.
+- **T_pp = 1 s cambia la lectura de las zonas:** en el barrido v1 hubo 15 PP con T = 1 s, contra 79 con T = 5 s. Con T = 1 s, margen 2 dB ya no da ping-pong y margen 1 solo da a 30 km/h (TTT 256/480). `analysis/figs_barrido.py` genera `costo_margen_ttt.png` con T = 1 s y `costo_margen_ttt_pp{2,5}.png` como sensibilidad. δ = 0,10 es permisivo con un PP aislado (0,083 por corrida de 3 bordes); queda declarado en el plan.
+- **`docs/resumen_presentacion.md`:** nota de corrección del E1/E2 ("offset 6 dB" → 6 pasos de 0,5 dB = 3 dB).

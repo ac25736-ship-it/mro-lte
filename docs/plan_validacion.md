@@ -1,12 +1,19 @@
 # Plan de validación preregistrado — Fase 6
 
-Redactado el 2026-10-21 y revisado el mismo día (δ y método del intervalo fijados, w separado por tipo de borde), **antes** de entrenar el modelo y de correr ninguna validación. Cualquier desvío posterior se
+Redactado el 2026-10-21 y revisado el mismo día (δ y método del intervalo fijados, w separado por tipo de borde; regla de
+decisión conservadora, 10 semillas para las comparaciones principales, T_pp = 1 s, orden de congelamiento), **antes** de entrenar el modelo y de correr ninguna validación. Cualquier desvío posterior se
 anota en la bitácora con su motivo. Datos de entrenamiento: barrido v1 (tag `barrido-v1`, `data/dataset.csv`).
 
 ## 1. Función de costo y elección de w
 
 J = HOF/borde + w · PP/borde, donde HOF incluye los fallos tardíos, prematuros y a celda equivocada, y PP es el
-ping-pong con T = 5 s.
+ping-pong con **T_pp = 1 s** (un HO A→B seguido de B→A cuyo comando llega menos de 1 s después de completar el
+primero).
+
+- **Ventana de ping-pong fija para J: T_pp = 1 s.** Es la que se usa en H1–H3 y en la selección del ML.
+- **Sensibilidad:** T_pp = 2 s y 5 s, en el mismo informe de la sección 7. No cambian ninguna decisión.
+- En el barrido v1 hubo 15 PP con T = 1 s, 40 con 2 s y 79 con 5 s. Con T = 1 s la zona sin problemas se ensancha
+  (margen de 2 dB ya no da PP; ver `results/figs/costo_margen_ttt.png` frente a `costo_margen_ttt_pp5.png`).
 
 **Criterio para w:** w = interrupción que causa un ping-pong ÷ interrupción que causa un fallo de HO. Así J mide
 el tiempo sin servicio por borde, en unidades de "un RLF".
@@ -59,7 +66,7 @@ se restablecen y los S1 casi siempre terminan en una caída con nueva conexión.
 |---|---|---|
 | `DEF` | 3 / 0 / 480 en todas las velocidades | Valor real por defecto de srsRAN: `srsenb/rr.conf.example` (commit `eea87b1`) trae `a3_offset = 6`, que srsENB copia sin convertir al IE de 36.331 (pasos de 0,5 dB) → **3 dB**. Verificado por el aire en `runs/mini/v30_o3_h0_t480_s12` (IE 6 = 3 dB). No está en la grilla |
 | `RULE` | 3 / 0 / TTT × factor de escala por estado de movilidad (TS 36.331 `speedStatePars`): normal ×1 (3 km/h) → 480; medium ×0,75 (30 y 45 km/h) → **320**; high ×0,5 (60 km/h) → **256** | MRO por reglas (escalado estándar del TTT) |
-| `ML` | argmin de la J predicha por velocidad, con w = 0,25 | Fase 6, modelo entrenado solo con el barrido v1 |
+| `ML` | argmin de la J predicha por velocidad, con w = 0,25 y T_pp = 1 s | Fase 6, modelo entrenado solo con el barrido v1 |
 | `OG1` | 3,5 / 0,5 / 320 (margen de 4 dB, TTT fuera de la grilla) | Fuera de la grilla, centro de la zona segura |
 | `OG2` | 1 / 1,5 / 160 (margen de 2,5 dB) | Fuera de la grilla, en el borde entre la zona de ping-pong y la segura |
 
@@ -77,37 +84,63 @@ se restablecen y los S1 casi siempre terminan en una caída con nueva conexión.
 
 | Velocidad | Bordes por corrida | Ventana | Duración estimada | Semillas |
 |---|---|---|---|---|
-| 3 km/h | 1 (intra) | ±150 m | 396 s | 1001–1005 |
-| 30 km/h | 3 (intra, S1, S1) | ±200 m | 252 s | 1001–1005 |
-| **45 km/h (no vista)** | 3 | ±350 m | 240 s | 1001–1005 |
-| 60 km/h | 3 | ±500 m | 207 s | 1001–1005 |
+| 3 km/h | 1 (intra) | ±150 m | 396 s | DEF, RULE, ML: 1001–1010; OG1, OG2: 1001–1005 |
+| 30 km/h | 3 (intra, S1, S1) | ±200 m | 252 s | ídem |
+| **45 km/h (no vista)** | 3 | ±350 m | 240 s | ídem |
+| 60 km/h | 3 | ±500 m | 207 s | ídem |
 
 - El canal, el modelo de interferencia (`ue`, Qout = −8 dB), los temporizadores y los binarios son idénticos a los
   del barrido v1 (`docs/manifest_barrido_v1.md`).
 - **Semillas comunes (CRN):** a una misma velocidad, todas las configuraciones usan la misma trayectoria de cada
   semilla, así que las comparaciones son pareadas por borde.
-- Si la prueba de determinismo (bitácora del 2026-10-21) muestra variabilidad con la misma semilla, se mantiene el
-  diseño. La variabilidad entra en el error y se informa.
+- **Determinismo** (bitácora del 2026-10-21): con la misma semilla, los KPI de conteo coincidieron, pero los
+  instantes varían ±70 ms. Esa variabilidad entra en el error por semilla; no se agregan repeticiones.
+
+### Orden y congelamiento (obligatorio)
+
+1. **El ML y RULE usan solo el barrido v1** (tag `barrido-v1`). Ninguna corrida de validación (semillas 1001–1010) se
+   usa para entrenar, ajustar hiperparámetros, elegir w o T_pp, ni para cambiar la regla de selección. RULE no tiene
+   parámetros ajustados con datos (el factor del TTT es el de 36.331), así que cumple esta regla trivialmente.
+2. Se entrena el modelo, se aplica la regla de selección del §2 y se escribe
+   `configs/validation_configs.yaml` con la configuración (offset/hys/TTT) de **DEF, RULE, ML, OG1 y OG2 para cada
+   velocidad, incluida la de 45 km/h**, junto con el hash del dataset (`sha256` de `data/dataset.csv`).
+3. Ese archivo, el código del modelo y el plan `validation` de `sweep_plan.yaml` se **commitean y se taguean
+   (`validacion-congelada`) antes de la primera corrida de validación**. El hash de ese commit se cita en el informe.
+4. `sweep.py --plan validation` se niega a correr si `configs/validation_configs.yaml` tiene cambios sin commitear
+   (se agrega como control al implementar el plan).
+5. Cualquier cambio posterior a esas configuraciones es un **desvío**: se documenta, y los resultados de las corridas
+   ya hechas se informan igual.
 
 ## 4. Métricas
 
-- **Primaria:** J por borde (w = 0,25).
+- **Primaria:** J por borde (w = 0,25, T_pp = 1 s).
 - **Método del intervalo (fijo): bootstrap por semilla, pareado.**
-  1. Para cada velocidad v, semilla s y configuración c se calcula J_{v,s,c} = (fallos + w·PP5) / bordes de esa
+  1. Para cada velocidad v, semilla s y configuración c se calcula J_{v,s,c} = (fallos + w·PP1) / bordes de esa
      corrida.
   2. Diferencia pareada: D_{v,s} = J_{v,s,ML} − J_{v,s,ref}, donde ref es la configuración de comparación. Es pareada
      porque, con CRN, todas las configuraciones comparten la trayectoria de cada semilla.
-  3. Se remuestrean las **5 semillas con reemplazo** (la semilla es la unidad independiente; los bordes de una misma
-     corrida no se remuestrean por separado). B = 10 000 réplicas, semilla del RNG = 20261021.
+  3. Se remuestrean las **n semillas con reemplazo** (la semilla es la unidad independiente; los bordes de una misma
+     corrida no se remuestrean por separado). B = 10 000 réplicas, semilla del RNG = 20261021. n = 10 en las
+     comparaciones ML–DEF y ML–RULE; n = 5 en OG1/OG2 (§3).
   4. El estadístico es la media de D sobre las semillas remuestreadas, y el IC 95 % es el de percentiles 2,5–97,5.
   5. Para el agregado de 3/30/60 km/h se remuestrea la semilla dentro de cada velocidad (bootstrap estratificado) y se
      promedia D ponderando por bordes.
-  6. **Limitación declarada:** con 5 semillas solo hay 126 remuestras distintas y el IC por percentiles queda
-     estrecho. Como complemento se informa la prueba exacta de permutación de signos de D sobre las 5 semillas
-     (2⁵ = 32 permutaciones, unilateral). Las decisiones H1/H2 se toman **solo** con el IC bootstrap.
+- **IC t pareado:** media(D) ± t_{0,975; gl} · sd(D)/√n, con **gl = n − 1**: gl = 9 con 10 semillas y gl = 4 con 5
+  semillas. Para el agregado se usa la media ponderada de las D por velocidad y gl = n − 1 sobre las semillas.
+- **Regla de decisión: el más conservador de los dos.** Para no inferioridad se usa el **mayor** de los dos límites
+  superiores del IC 95 %. Para la superioridad exploratoria también se usa el mayor de los dos límites superiores, y
+  se declara superioridad solo si es < 0.
+- **Limitaciones declaradas de la resolución con pocas semillas:**
+  - **5 semillas:** el bootstrap tiene solo C(9, 5) = **126 remuestreos distintos**, así que el IC por percentiles es
+    discreto y tiende a quedar estrecho. La prueba exacta de signos (permutación de los signos de D) tiene
+    2⁵ = 32 asignaciones, por lo que **el p mínimo alcanzable es 1/32 = 0,031** (unilateral). Por eso el IC t
+    (gl = 4, t = 2,776) suele ser el conservador.
+  - **10 semillas:** C(19, 10) = 92 378 remuestreos distintos; la prueba de signos tiene 2¹⁰ = 1024 asignaciones
+    (p mínimo de 1/1024); t_{0,975; 9} = 2,262.
+  - La prueba de signos se informa como complemento y no entra en la regla de decisión.
 - **Secundarias:**
   - fallos/borde (Garwood);
-  - PP5/borde;
+  - PP/borde con T_pp = 1, 2 y 5 s;
   - HOF (Wilson);
   - HO/borde;
   - interrupción total por borde (suma de los huecos de ping de HO y RLF);
@@ -117,20 +150,22 @@ se restablecen y los S1 casi siempre terminan en una caída con nueva conexión.
 ## 5. Criterios de éxito (fijados antes de ver los datos)
 
 - **Margen de no inferioridad (fijo): δ = 0,10 de J por borde** (w = 0,25).
-  - Equivale a 1 fallo de HO de más cada 10 bordes, o a 4 ping-pong de más cada 10 bordes.
+  - Equivale a 1 fallo de HO de más cada 10 bordes, o a 4 ping-pong (T_pp = 1 s) de más cada 10 bordes.
   - En tiempo: 0,10 × 444 ms ≈ **44 ms de interrupción extra por borde**, menos que la interrupción de un solo HO
     exitoso (75 ms). Es una degradación que el usuario no percibe frente a lo que ya cuesta cruzar un borde.
-  - Es menor que el menor salto entre celdas vecinas de la grilla del barrido v1 (0,17–0,33 por borde, ver
-    `results/figs/costo_margen_ttt.png`), así que una configuración que caiga una fila hacia la zona de problemas
-    queda fuera.
+  - Frente a la grilla del barrido v1 (`results/figs/costo_margen_ttt.png`, T_pp = 1 s): un solo fallo de más en
+    una corrida de 3 bordes ya suma 0,33 > δ, así que **cualquier corrimiento hacia la zona de HO tardío queda fuera**.
+    En cambio, un PP de más en 3 bordes suma solo 0,083 < δ: **δ es permisivo con un ping-pong aislado**, de forma
+    coherente con w (un PP cuesta ≈ 1/4 de un RLF). Es una limitación declarada; la sensibilidad con T_pp = 2 y 5 s
+    lo muestra.
   - Con J_sep (w separado) se usa el mismo δ.
-- **H1, no inferioridad frente a DEF:** en cada velocidad, el límite superior del IC 95 % (bootstrap por semilla) de
-  J(ML) − J(DEF) debe ser ≤ δ.
-- **H2, generalización a 45 km/h:** a 45 km/h, el límite superior del IC 95 % (bootstrap por semilla) de
-  J(ML) − J(DEF) y el de J(ML) − J(RULE) deben ser ≤ δ.
+- **H1, no inferioridad frente a DEF y frente a RULE:** en cada velocidad (3, 30 y 60 km/h; 10 semillas), el límite
+  superior conservador del IC 95 % (§4) de J(ML) − J(DEF) y el de J(ML) − J(RULE) deben ser ≤ δ.
+- **H2, generalización a 45 km/h:** lo mismo a 45 km/h (10 semillas), velocidad que no está en el entrenamiento.
 - **H3, modelo calibrado:** la J observada en OG1 y OG2 queda dentro del intervalo de predicción del 95 % del modelo
   (comprueba que el modelo interpola fuera de la grilla).
-- **Superioridad** (exploratoria, no es criterio de éxito): J(ML) < J(DEF) con un IC que excluye el 0.
+- **Superioridad** (exploratoria, no es criterio de éxito): J(ML) < J(DEF), o J(ML) < J(RULE), con el límite superior
+  conservador < 0.
 
 **Expectativa honesta:** en el barrido v1, DEF cae en la zona segura (margen de 3 dB) a 3, 30 y 60 km/h. Lo más
 probable es que el ML no supere a DEF y que su aporte sea la **robustez**: alejarse de las fronteras y adaptarse a la
@@ -138,16 +173,27 @@ velocidad. Si el ML queda peor que DEF (H1 falla), se informa así.
 
 ## 6. Tamaño y tiempo
 
-- 5 configuraciones × 4 velocidades × 5 semillas = 100 corridas; menos 5 por RULE = DEF a 3 km/h, quedan **95**.
-- Bordes: 3 km/h → 5 por configuración; 30, 45 y 60 km/h → 15 por configuración.
-- Tiempo: 5 × (4 × 396 + 5 × 252 + 5 × 240 + 5 × 207) s ≈ 25 400 s ≈ **7,1 h**, más ~3 % de reintentos ≈ **7,3 h**.
-  Es una noche, con el mismo `sweep.py` (plan `validation`, por agregar a `configs/sweep_plan.yaml`).
-- **Potencia:** con 5 bordes por configuración, a 3 km/h solo se detectan diferencias grandes (≥ 0,5 fallos/borde).
-  Es una limitación declarada.
+| Configuración | Velocidades | Semillas | Corridas | Tiempo |
+|---|---|---|---|---|
+| DEF | 3, 30, 45, 60 | 1001–1010 | 40 | 10 × 1095 s = 10 950 s |
+| ML | 3, 30, 45, 60 | 1001–1010 | 40 | 10 950 s |
+| RULE | 30, 45, 60 (a 3 km/h = DEF) | 1001–1010 | 30 | 10 × 699 s = 6 990 s |
+| OG1, OG2 | 3, 30, 45, 60 | 1001–1005 | 2 × 20 = 40 | 2 × 5 × 1095 s = 10 950 s |
+| **Total** | | | **150** | **39 840 s ≈ 11,1 h**, más ~3 % de reintentos ≈ **11,4 h** |
+
+1095 s = 396 + 252 + 240 + 207 (una corrida por velocidad); 699 s = 252 + 240 + 207.
+
+- Si la configuración del ML coincide con DEF o con RULE en alguna velocidad, esas corridas se comparten (D = 0 en
+  esa comparación) y el total baja.
+- **No entra en una noche:** se corre en 2 sesiones (por ejemplo, DEF + RULE ≈ 5 h y ML + OG ≈ 6,2 h), con el
+  `sweep.py` reanudable.
+- **Bordes por configuración:** con 10 semillas, 10 a 3 km/h y 30 a 30/45/60 km/h; con 5 semillas (OG), 5 y 15.
+- **Potencia:** a 3 km/h, con 10 bordes, solo se detectan diferencias de ≳ 0,3 fallos por borde. Es una limitación
+  declarada.
 
 ## 7. Qué se publica pase lo que pase
 
 - Tabla completa de J y de las métricas secundarias de las 5 configuraciones × 4 velocidades.
 - Resultado de H1–H3.
-- Sensibilidad a w.
+- Sensibilidad a w (único y separado por tipo de borde) y a T_pp (2 y 5 s).
 - Lista de desvíos respecto de este plan.
