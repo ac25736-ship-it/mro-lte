@@ -98,3 +98,74 @@ Los resultados del mini-barrido anterior quedaron en `runs/mini_old_artefacto/` 
 - *Solución adoptada (decisión del usuario): parche en srsUE* `patches/srsue_insync_fullload_sinr.patch`. srsUE ya calculaba una SINR a partir de la RSRP de las vecinas, pero dividiendo la interferencia por la fracción de CRS (vecinas vacías). El parche agrega `avg_sinr_full_db = RSRP_serv − 10log10(Σ RSRP_vecinas + ruido)` (vecinas a plena carga) y decide in/out-of-sync con min(SNR del estimador, SINR a plena carga) frente a `--phy.in_sync_snr_db_th = −8` (Qout de 36.133). El broker queda sin ruido, así que las RSRP y A3 siguen limpias. Limitación: el throughput de datos no sufre la interferencia, solo la sincronización y los RLF.
 - Verificación (30 km/h, semilla 12, 3 bordes): con A3 3/0/480 hay 3 HO limpios y 0 out-of-sync. Con 6/3/640 hay **3 HO tardíos** (SINR a plena carga = −8 dB → T310 → RLF). En el borde intra-eNB el UE se restablece en C2. En los S1, el eNB destino rechaza el restablecimiento ("no rnti context", srsENB no tiene recuperación de contexto por X2) → IDLE → nueva conexión. Ahora existe el compromiso tardío ↔ ping-pong.
 - `run_traj.sh`: `INTERF = ue` (por defecto) | `broker` | `none`. `sweep_plan.yaml`: `interference.mode = ue`, `qout_db = −8`.
+
+## 2026-10-20 — Fase 5: mini-barrido validado y barrido completo
+**Mini-barrido** (`runs/mini`, 12 corridas, 07:00–07:58, todas OK al primer intento). KPI en `data/mini_dataset.csv` (28 bordes) y `results/mini_kpi_por_combinacion.csv`. La tabla del mini anterior (no válida) quedó como `results/mini_old_kpi_por_combinacion.csv`.
+
+| A3 (offset/hys/TTT) | 3 km/h | 30 km/h | 60 km/h |
+|---|---|---|---|
+| 0/0/128 | 1 HO limpio | 17 HO, 9 PP (≤5 s), 4 PP (≤1 s) | 7 HO, 4 PP (≤5 s), 2 PP (≤1 s) |
+| 2/1/256 | limpio | 3 HO limpios | 3 HO limpios |
+| 3/0/480 (defecto) | limpio | 3 HO limpios | 3 HO limpios |
+| 6/3/640 | 1/1 HO tardío (RLF) | 3/3 tardíos | 3/3 tardíos |
+
+- Ya se ve el compromiso: la configuración agresiva produce ping-pong y la conservadora, HO tardío con RLF (HOF = 1, IC Wilson 95 % [0,44; 1] con 3 bordes). Las intermedias dan 1 HO por borde. Ejecución con hueco de ping de ~67–78 ms.
+- Desaparecieron los problemas 2 y 3 del 2026-10-19: no hay HO prematuros por mediciones viejas y ya existe HOF.
+- **Detalle pendiente en `parse_kpi.py`:** en `v60_o0_h0_t128_s13` hubo 3 HO en < 1 s (borde 1) dentro de un mismo hueco de ping de 728 ms. Ese hueco se asigna a los 3 HO, así que `ho_gap_ms_mean` sube a 354 ms. Los eventos y la clasificación están bien. Corregir en la Fase 6: contar cada hueco una sola vez.
+- **Decisión:** validación OK → `touch runs/GO_FULL` (09:50).
+
+**Barrido completo** (`scripts/run_night.sh`, plan B3, 192 corridas: 64 combinaciones × 3 velocidades). Empezó a las 09:50, fin estimado 2026-10-21 01:20. A las 19:47 llevaba 123/192 OK, sin fallos ni reintentos. Duración por corrida: 400 s (3 km/h), 257 s (30 km/h), 212 s (60 km/h).
+- **Pausa a pedido del usuario** (2026-10-20, 21:51): se detuvieron `run_night.sh` y `sweep.py` (kill por PID) y se corrió `cleanup.sh`. Hechas 149/192, todas OK; la corrida 150 (`v60_o6_h0_t256_s13`) quedó a medias y se repite al reanudar. Reanudar con `sudo nohup .venv/bin/python orchestrator/sweep.py --plan full > runs/sweep_resume.log 2>&1 &` (43 pendientes, ~3,5 h).
+- **Reanudado** 2026-10-21 07:02 (`runs/sweep_resume.log`): 43 pendientes, fin estimado 10:29.
+- **`parse_kpi.py` corregido** (2026-10-21): cada hueco de ping se asigna a un solo HO, el primero que lo toca en orden temporal; los siguientes toman su mayor hueco libre. La interrupción total se conserva. Mini: `v60_o0_h0_t128` 354 → 160 ms y `v30_o0_h0_t128` 74 → 68 ms; el resto no cambia. `data/mini_*` y `results/mini_kpi_por_combinacion.csv` regenerados.
+- **Barrido completo terminado** 2026-10-21 10:27: 192/192 OK (3,42 h de reanudación), entorno limpio y `runs/sweep` con dueño `alex`. Dataset en `data/dataset.csv` (192 corridas) y `data/dataset_edges.csv` (448 bordes). Tablas en `results/kpi_por_combinacion.csv` y `results/resumen_barrido.txt`.
+
+## 2026-10-21 — Resultados del barrido completo
+- Solo aparecen **fallos tardíos**: 0 prematuros y 0 a celda equivocada. Ningún evento en el tránsito, así que las ventanas B3 alcanzan.
+- **Variable dominante: el margen offset + hys.**
+  - Margen ≤ 2 dB: ping-pong a 30/60 km/h (PP5: 49 y 30 en total), nunca a 3 km/h.
+  - Margen 3–4 dB: **0 fallos y 0 PP5 en las 3 velocidades**.
+  - Margen ≥ 5 dB: HO tardío y RLF. A 3 km/h solo desde 8 dB (offset 6 con hys 2–3).
+- **TTT:** más TTT aumenta los fallos (30 km/h: 4 → 16; 60 km/h: 4 → 20 de 128 a 640 ms) y reduce los PP5 (17 → 7 y 10 → 4). Su efecto es menor que el del margen.
+- **Combinaciones limpias:** 56/64 a 3 km/h, 34/64 a 30 km/h y 30/64 a 60 km/h. Interrupción mediana por HO: 73–76 ms.
+- **RLF en borde S1:** terminan en "drop" (nueva conexión: 28 a 30 km/h, 35 a 60 km/h). Los RLF intra-eNB se restablecen.
+- **Ojo:** la configuración por defecto 3/0/480 (margen 3) **no está en la grilla** (offset ∈ {0, 2, 4, 6}). Se evalúa en la validación de la Fase 6, junto a la configuración aprendida, con las semillas 1001–1005.
+- **Limitación:** 1 semilla por velocidad (CRN), así que con 1 o 3 bordes por combinación cada celda de la grilla tiene IC anchos. Las conclusiones se apoyan en los patrones agregados (margen y TTT), no en celdas individuales.
+
+## 2026-10-21 — Cierre de la Fase 5: verificación y documentación
+**1. Unidades A3 verificadas por el aire.** Con `scripts/decode_a3.sh` (tshark sobre `enb1_mac.pcap`; DLT 149 = UDP con framing `mac-lte`, heurística `mac_lte_udp`) se decodificó el `measConfig` del RRCConnectionReconfiguration en 5 corridas:
+
+| Corrida | a3-Offset | hysteresis | timeToTrigger |
+|---|---|---|---|
+| v30_o0_h0_t128 | 0 dB (IE 0) | 0 dB (0) | ms128 |
+| v30_o2_h1_t256 | 2 dB (IE 4) | 1 dB (2) | ms256 |
+| v60_o4_h2_t480 | 4 dB (IE 8) | 2 dB (4) | ms480 |
+| v30_o6_h3_t640 | 6 dB (IE 12) | 3 dB (6) | ms640 |
+| v03_o6_h3_t640 | 6 dB (IE 12) | 3 dB (6) | ms640 |
+
+`gen_rr.py` sí multiplica por 2: los dB del dataset son los reales y **no hace falta corregir nada** (no se agregaron columnas `*_real`).
+
+**3. Tiempos de interrupción y reestablecimiento.** `parse_kpi.py` ahora también escribe tiempos por borde en `dataset_edges.csv` (`ho_exec_ms_mean`, `ho_gap_ms_mean`, `rlf_reconn_ms_mean`, `rlf_gap_ms_mean`) y un CSV por evento (`--events-out data/dataset_events.csv`). `dataset.csv` no cambia (verificado con `cmp`). Eventos en ventana:
+- HO exitoso (n = 453): ejecución RRC con mediana de 46 ms (P90: 47). Hueco de ping con mediana de **75 ms** (P90: **87**).
+- RLF (n = 95, todos tardíos):
+  - RLF → reconexión RRC: mediana de 185 ms (P90: 253). Es solo el plano de control, sin contar T310.
+  - **Hueco de ping:** mediana de **444 ms** (P90: **548**).
+  - Por tipo: restablecimiento (n = 32; 30 intra y 2 S1) con mediana de 199 ms (P90: 296); caída y nueva conexión (n = 63; 62 S1 y 1 intra) con mediana de 486 ms (P90: 548).
+- **Hallazgo: corte de 54 s en `v60_o4_h3_t256_s13`, borde 1 (S1).**
+  - El RLF ocurrió en C2 con un HO S1 hacia C3 ya preparado: srsENB 2 había recibido el HandoverRequest, pero el comando no llegó al UE.
+  - El UE pidió restablecimiento en C3 y srsENB 2 lo aceptó ("Found old UE Context … performing handover"), pero el portador nunca se conmutó (no hubo HandoverNotify/path switch).
+  - El plano de usuario quedó caído 54 s, hasta el siguiente RLF.
+  - Es un 1 % de los RLF y una limitación de srsENB. Infla las medias, así que para w se usan mediana y P90.
+
+**4–7.** Documentos y figuras nuevos:
+- `docs/manifest_barrido_v1.md` (hashes, versiones, parches, radio, semillas, equipo y duración: 15,36 h efectivas);
+- `docs/diccionario_datos.md`;
+- figuras en `results/figs/` (`analysis/figs_barrido.py`; también genera `results/zonas_margen.csv`);
+- `docs/plan_validacion.md`: preregistro con w = 0,25 (cociente de interrupción PP/RLF de 0,32–0,34), 5 configuraciones, 3/30/45/60 km/h, semillas 1001–1005, H1–H3 y 95 corridas ≈ 7,3 h.
+
+**8. Limpieza.**
+- No quedan procesos srs*, broker, reproductor, tshark ni iperf3, ni netns `ue*`.
+- Siguen activos los 17 servicios systemd de Open5GS y su `ogstun` (el EPC debe quedar arriba).
+- Espacio: `runs/` 3,6 GB (`runs/sweep` 2,9 GB, de los cuales 1,96 GB son capturas; 2,44 GB de capturas en total); `data/` 176 kB; `results/` 0,5 MB. Hay 477 GB libres.
+
+**9. Git.** `.ctxt` (contexto NAS de srsUE, se reescribe en cada corrida y contiene `k_asme`) se sacó del índice y se ignora, igual que `*.pcapng`. `runs/` ya estaba ignorado.

@@ -169,12 +169,16 @@ def ping_times(run: Path):
     return [float(m[1]) for m in re.finditer(r"^\[([\d.]+)\].*icmp_seq=\d+", p.read_text(), re.M)]
 
 
-def max_gap(t, a, b):
-    """Mayor hueco (s) entre respuestas consecutivas que toque el intervalo [a, b]."""
-    g = 0.0
-    for x, y in zip(t, t[1:]):
-        if y >= a and x <= b:
-            g = max(g, y - x)
+def max_gap(t, a, b, used=None):
+    """Mayor hueco (s) entre respuestas consecutivas que toque el intervalo [a, b].
+    Con `used` (set), ignora los huecos ya asignados a otro evento y marca el elegido: así un hueco que abarca
+    varios HO seguidos (ping-pong rápido) se cuenta una sola vez."""
+    g, best = 0.0, None
+    for i, (x, y) in enumerate(zip(t, t[1:])):
+        if y >= a and x <= b and (used is None or i not in used) and y - x > g:
+            g, best = y - x, i
+    if used is not None and best is not None:
+        used.add(best)
     return g
 
 
@@ -234,8 +238,9 @@ def analyze(run: Path):
     classify(hos, rlfs)
     pt = ping_times(run)
     inw = window_fn(run)
-    for h in hos:
-        h["gap_ms"] = 1000 * max_gap(pt, h["t"] - 0.5, h["t"] + 1.5) if pt else None
+    used = set()
+    for h in sorted(hos, key=lambda h: h["t"]):
+        h["gap_ms"] = 1000 * max_gap(pt, h["t"] - 0.5, h["t"] + 1.5, used) if pt else None
         h["edge"] = edge_index(h["t"], run)
         h["in_win"] = inw(h["t"])
     for r in rlfs:
@@ -269,8 +274,25 @@ def edges_rows(run, hos, rlfs):
         for x in T_PP_S:
             row[f"n_pp_{int(x)}s"] = pingpongs(hh, x)
         row["hof"] = int(row["n_late"] + row["n_early"] + row["n_wrong"] > 0)
+        mean = lambda xs: sum(xs) / len(xs) if xs else None  # noqa: E731
+        row["ho_exec_ms_mean"] = mean([1000 * (h["t_ok"] - h["t"]) for h in hh])
+        row["ho_gap_ms_mean"] = mean([h["gap_ms"] for h in hh if h["gap_ms"] is not None])
+        row["rlf_reconn_ms_mean"] = mean([1000 * (r["t_reconn"] - r["t"]) for r in rr if r["t_reconn"] is not None])
+        row["rlf_gap_ms_mean"] = mean([r["gap_ms"] for r in rr if r["gap_ms"] is not None])
         rows.append(row)
     return rows
+
+
+def events_rows(hos, rlfs):
+    """Una fila por evento (HO exitoso o RLF/fallo de HO) con sus tiempos, para distribuciones."""
+    rows = [{"event": "ho", "t_unix": h["t"], "edge": h["edge"], "in_win": h["in_win"], "class": "ok",
+             "src": h["src"], "dst": h["dst"], "exec_ms": 1000 * (h["t_ok"] - h["t"]), "gap_ms": h["gap_ms"],
+             "reconn_how": None, "reconn_ms": None} for h in hos]
+    rows += [{"event": r["kind"], "t_unix": r["t"], "edge": r["edge"], "in_win": r["in_win"], "class": r["class"],
+              "src": r["serving"], "dst": r["reconn"], "exec_ms": None, "gap_ms": r["gap_ms"],
+              "reconn_how": r["reconn_how"],
+              "reconn_ms": 1000 * (r["t_reconn"] - r["t"]) if r["t_reconn"] is not None else None} for r in rlfs]
+    return sorted(rows, key=lambda x: x["t_unix"])
 
 
 def timeline_txt(run, hos, rlfs):
@@ -288,8 +310,8 @@ def timeline_txt(run, hos, rlfs):
     return "\n".join(f"  {f(t)}  {s}" for t, s in sorted(items))
 
 
-def collect(root: Path, out: Path, edges_out: Path | None):
-    rows, erows = [], []
+def collect(root: Path, out: Path, edges_out: Path | None, events_out: Path | None = None):
+    rows, erows, vrows = [], [], []
     for run in sorted(p for p in root.iterdir() if (p / "done.flag").exists()):
         params = json.loads((run / "params.json").read_text())
         k, hos, rlfs = analyze(run)
@@ -297,17 +319,20 @@ def collect(root: Path, out: Path, edges_out: Path | None):
         rows.append({"run_id": run.name, **params, **k, "traj_s": timing.get("traj_s")})
         for e in edges_rows(run, hos, rlfs):
             erows.append({"run_id": run.name, **params, **e})
+        for e in events_rows(hos, rlfs):
+            vrows.append({"run_id": run.name, **params, **e})
     if not rows:
         sys.exit(f"sin corridas terminadas en {root}")
     out.parent.mkdir(parents=True, exist_ok=True)
-    for path, data in ((out, rows), (edges_out, erows)):
+    for path, data in ((out, rows), (edges_out, erows), (events_out, vrows)):
         if path and data:
             keys = list(dict.fromkeys(k for r in data for k in r))
             with open(path, "w", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=keys)
                 w.writeheader()
                 w.writerows(data)
-    print(f"{out}: {len(rows)} corridas" + (f"; {edges_out}: {len(erows)} bordes" if edges_out else ""))
+    print(f"{out}: {len(rows)} corridas" + (f"; {edges_out}: {len(erows)} bordes" if edges_out else "")
+          + (f"; {events_out}: {len(vrows)} eventos" if events_out else ""))
 
 
 def main():
@@ -317,9 +342,10 @@ def main():
     ap.add_argument("--collect", type=Path)
     ap.add_argument("--out", type=Path, default=Path("data/dataset.csv"))
     ap.add_argument("--edges-out", type=Path, default=None)
+    ap.add_argument("--events-out", type=Path, default=None)
     a = ap.parse_args()
     if a.collect:
-        collect(a.collect, a.out, a.edges_out)
+        collect(a.collect, a.out, a.edges_out, a.events_out)
         return
     k, hos, rlfs = analyze(a.run)
     if a.json:
