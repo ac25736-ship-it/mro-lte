@@ -332,6 +332,17 @@ w = 1 no cambian la recomendación del ML principal** (2/0/160 a 30, 45 y 60 km/
 El motivo es que 260–420 de los 637 candidatos empatan (P90 ≤ mín + 0,01), así que la recomendación la decide el
 desempate, no w.
 
+**Interpretación del ML (agregada el 2026-10-21, sin cambiar nada de lo congelado).** El P90 de J forma una
+**meseta**: entre 262 y 417 de los 637 candidatos (según la velocidad) quedan a ≤ 0,01 del mínimo. Por eso **la
+recomendación puntual del ML está determinada por el desempate**, no por el modelo. El resultado principal del ML es
+el **mapa de la región segura por velocidad** (`results/figs/ml_region_segura.png`, `results/ml_region_segura.csv`):
+- DEF, ML y ML-robusto caen dentro de la meseta en las 4 velocidades; RULE-mal queda fuera en las 4.
+- La meseta se estrecha con la velocidad (417 → 329 → 262 candidatos), sobre todo con TTT largo: a 60 km/h ningún
+  candidato con TTT = 640 ms está en la meseta.
+
+H1–H3 se evalúan igual con la configuración puntual congelada. Se informa además si la validación confirma la forma de
+la región segura.
+
 **Expectativa honesta:** en el barrido v1, DEF cae en la zona segura (margen de 3 dB) a 3, 30 y 60 km/h. Lo más
 probable es que el ML no supere a DEF y que su aporte sea la **robustez**: alejarse de las fronteras y adaptarse a la
 velocidad. Si el ML queda peor que DEF (H1 falla), se informa así.
@@ -391,7 +402,7 @@ velocidad. Si el ML queda peor que DEF (H1 falla), se informa así.
 - La sección `configs` de `configs/validation_configs.yaml` (tag `validacion-congelada`) no cambió. ML-robusto está en
   la sección separada `exploratory` (tag `validacion-exploratoria`).
 
-## 9. Propuesta (no implementada): peatón que permanece en el borde
+## 9. Propuesta (no implementada): peatón que permanece en el borde — tercera sesión
 
 **Objetivo.** Medir el ping-pong a 3 km/h, que con la geometría actual no se puede observar (§3).
 
@@ -409,6 +420,9 @@ Duración ≈ 300 s de vaivén + ~36 s de llegada y arranque/apagado ≈ **340 s
   ≈ **2,8 h**.
 - **Completo:** margen {0, 1, 2, 3} × TTT {160, 640} + DEF + ML-robusto = 10 configuraciones × 10 semillas = 100 corridas
   ≈ **9,4 h**.
+
+**Calendario:** el **diseño mínimo (30 corridas, ≈ 2,8 h)** queda como **tercera sesión, después de la validación**
+(sesiones 1 y 2). Se implementa y se preregistra cuando la validación haya terminado; no antes.
 
 **Requiere:**
 - un nuevo modo de trayectoria en `orchestrator/trajectory.py` (vaivén acotado);

@@ -20,6 +20,11 @@ versionados; al terminar cada corrida escribe validation.json (commit, brazos y 
 runs/validation/sweep_log.jsonl. Reanudable con done.flag.
   sudo .venv/bin/python orchestrator/sweep.py --plan validation [--arm confirmatorio|exploratorio]
   .venv/bin/python orchestrator/sweep.py --plan validation --dry-run
+
+Parada limpia (todos los planes): si aparece runs/STOP, termina la corrida en curso, ejecuta cleanup.sh y sale sin
+empezar otra (touch runs/STOP, sin sudo). Con --max-hours N, no empieza una corrida que terminaría después de N horas
+desde el arranque. Si runs/STOP ya existe al arrancar, no corre nada (hay que borrarlo antes).
+--limit N corre como máximo N corridas pendientes (pruebas).
 """
 import argparse
 import itertools
@@ -138,6 +143,8 @@ def main():
     ap.add_argument("--retries", type=int, default=2)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only-speed", type=int, default=None)
+    ap.add_argument("--max-hours", type=float, default=None, help="no empezar corridas que terminen después de N h")
+    ap.add_argument("--limit", type=int, default=None, help="como máximo N corridas pendientes (pruebas)")
     a = ap.parse_args()
 
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))  # para que corra el finally (chown) con kill
@@ -165,10 +172,11 @@ def main():
     else:
         base = ROOT / "runs" / ("mini" if a.plan == "mini" else "sweep")
         todo = [r for r in runs_for(a.plan, plan) if a.only_speed in (None, r[0])]
-    pending = [r for r in todo if not (base / run_id(*r) / "done.flag").exists()]
+    pending_all = [r for r in todo if not (base / run_id(*r) / "done.flag").exists()]
+    pending = pending_all[:a.limit]
     eta = sum(est_duration(r[0], plan) for r in pending)
-    print(f"[{datetime.now():%F %T}] plan={a.plan}: {len(todo)} corridas, {len(todo) - len(pending)} ya hechas, "
-          f"{len(pending)} pendientes, ~{eta / 3600:.1f} h (fin estimado {datetime.now() + timedelta(seconds=eta):%a %H:%M})",
+    print(f"[{datetime.now():%F %T}] plan={a.plan}: {len(todo)} corridas, {len(todo) - len(pending_all)} ya hechas, "
+          f"{len(pending_all)} pendientes{f' (esta sesión: {len(pending)})' if a.limit else ''}, ~{eta / 3600:.1f} h (fin estimado {datetime.now() + timedelta(seconds=eta):%a %H:%M})",
           flush=True)
     if a.plan == "validation":
         print(f"commit {head}")
@@ -183,6 +191,9 @@ def main():
             print("  ", run_id(*r) + extra)
         return
 
+    stop_file = ROOT / "runs/STOP"
+    if stop_file.exists():
+        sys.exit(f"existe {stop_file}: no se corre nada (bórralo para lanzar)")
     base.mkdir(parents=True, exist_ok=True)
     try:
         log = open(base / "sweep_log.jsonl", "a")
@@ -191,6 +202,15 @@ def main():
             rid = run_id(*r)
             rdir = base / rid
             dur = est_duration(r[0], plan)
+            why = ("runs/STOP" if stop_file.exists() else
+                   f"--max-hours {a.max_hours}" if a.max_hours and time.time() - t_start + dur > a.max_hours * 3600 else None)
+            if why:
+                cleanup = ["bash", str(ROOT / "scripts/cleanup.sh")]
+                subprocess.run(cleanup if os.geteuid() == 0 else ["sudo", "-n"] + cleanup,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                print(f"[{datetime.now():%F %T}] parada limpia ({why}): {n - 1}/{len(pending)} hechas en esta sesión; "
+                      f"quedan {len(pending) - n + 1} (se reanudan con el mismo comando)", flush=True)
+                break
             for attempt in range(1, a.retries + 2):
                 t0 = time.time()
                 launch(rdir, *r, plan, timeout_s=dur + 240)
@@ -215,7 +235,9 @@ def main():
         sudo_user = os.environ.get("SUDO_USER")
         if os.geteuid() == 0 and sudo_user:
             subprocess.run(["chown", "-R", f"{sudo_user}:{sudo_user}", str(base)])
-    print(f"[{datetime.now():%F %T}] fin del plan {a.plan} en {(time.time() - t_start) / 3600:.2f} h", flush=True)
+    left = [r for r in todo if not (base / run_id(*r) / "done.flag").exists()]
+    print(f"[{datetime.now():%F %T}] fin de la sesión del plan {a.plan} en {(time.time() - t_start) / 3600:.2f} h; "
+          f"hechas {len(todo) - len(left)}/{len(todo)}", flush=True)
 
 
 if __name__ == "__main__":
