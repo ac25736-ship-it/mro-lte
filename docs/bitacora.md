@@ -237,3 +237,14 @@ Se repitieron 2 combinaciones del barrido v1 con la misma semilla y el mismo ent
 | Tag `fase5-cierre` (objeto) | `216d0c0c` | `0fabd66c` |
 
 No cambian: `905c974` (Fase 0), `d36612f`, `3cb6dc8` (Fase 1).
+
+## 2026-10-21 — RULE redefinida como MRO por umbrales (especificación, sin ejecutar)
+- `docs/plan_validacion.md` §2.1: RULE pasa a ser una MRO clásica por umbrales, ejecutada offline sobre `results/kpi_por_combinacion.csv`.
+  - PP con T_pp = 1 s; parte de m = 3 (2/1), TTT = 480 (el estado de la grilla equivalente a DEF 3/0/480).
+  - umbral_hof = 0,10 tardíos/borde (= δ); umbral_pp = 0,40 PP/borde (= δ/w).
+  - Paso: 1 dB de margen sobre una tabla fija m → (offset, hys); si el margen está en un extremo, se mueve el TTT. Los fallos se corrigen primero.
+  - Parada: convergencia, extremo, oscilación o 20 iteraciones.
+  - 45 km/h: interpolación lineal entre 30 y 60 km/h, porque está equidistante de las dos.
+- El escalado de TTT de 36.331 queda como `REF-SS`: referencia descriptiva con 5 semillas, fuera de H1–H3.
+- Total de validación: 175 corridas ≈ 13,5 h.
+- **No se ejecutó RULE ni se entrenó el ML.** Siguiente paso: escribir `analysis/mro_rule.py`, commitearlo y recién entonces ejecutarlo.
