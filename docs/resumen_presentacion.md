@@ -1,6 +1,6 @@
 # MRO con ML sobre LTE emulada — Resumen del proyecto (Grupo 11)
 
-Comunicaciones Móviles, UNMSM 2026-II. Estado al **2026-10-21, 10:30**. Este archivo reúne todo lo hecho para armar una
+Comunicaciones Móviles, UNMSM 2026-II. Estado al **2026-10-21, 22:40**. Este archivo reúne todo lo hecho para armar una
 presentación: el contexto, la arquitectura, cada fase con sus resultados y problemas, las decisiones, las limitaciones y
 lo que falta. El detalle completo está en `docs/bitacora.md`.
 
@@ -118,7 +118,7 @@ con un modelo numérico como en el E2.
   - × 3 velocidades = **192 corridas, ≈ 15,5 h**.
   - Ventanas de ±150 m (peatón, 1 borde), ±200 m (30 km/h, 3 bordes) y ±500 m (60 km/h, 3 bordes).
   - Semillas comunes por velocidad (CRN), para que las comparaciones entre configuraciones sean pareadas.
-  - Para validar en la Fase 6 se reservan las semillas 1001–1005.
+  - Para validar en la Fase 6 se reservan las semillas 1001–1010.
 - **Tres problemas importantes resueltos:**
   1. **Ventanas demasiado estrechas:** con σ = 6 dB, ±50 m cubría solo el 41 % de los cambios de mejor celda; ±150 m
      cubre el 91 % y ±200 m el 98 %. Así nació el plan B3.
@@ -189,14 +189,26 @@ con un modelo numérico como en el E2.
 - **Documentos:**
   - `docs/manifest_barrido_v1.md`: reproducibilidad;
   - `docs/diccionario_datos.md`;
-  - `docs/plan_validacion.md`: preregistro de la Fase 6, con 95 corridas ≈ 7,3 h.
+  - `docs/plan_validacion.md`: preregistro de la Fase 6 (versión final: 220 corridas ≈ 16,3 h).
 
-### Fase 6: ML (pendiente)
-- Dataset de 192 corridas, con los KPI por combinación y por borde.
-- Modelo que predice J = HOF + w·PP para cada (offset, hys, TTT, velocidad) y elige la mejor configuración por
-  velocidad.
-- Validación con semillas nuevas (1001–1005). Comparación con la configuración por defecto (3/0/480) y con reglas
-  fijas.
+### Fase 6: preparación (2026-10-21; validación todavía no ejecutada)
+- **Plan preregistrado** en `docs/plan_validacion.md`:
+  - J = P(HO tardío) + 0,25 · PP de 1 s por borde;
+  - no inferioridad con δ = 0,10 frente a la configuración por defecto (DEF, 3/0/480) y a una MRO por umbrales;
+  - semillas nuevas 1001–1010; velocidades 3, 30, 60 y 45 km/h (esta última no vista en el entrenamiento).
+- **MRO por umbrales (RULE):** partiendo del error del E1/E2 (6/0/480) baja a **4/1/480**, en el borde de la zona de
+  HO tardío.
+- **ML:** gradient boosting con monotonía, elegido por validación cruzada dejando una velocidad fuera.
+  - Recomienda **2/0/160** a 30, 45 y 60 km/h y **0/0/640** a 3 km/h: lejos del HO tardío, pero cerca del borde de
+    ping-pong, por el desempate preregistrado.
+  - Un brazo exploratorio (ML-robusto) prueba configuraciones centradas: 3/1,5/160, 3/1/160 y 3/1/320.
+- **Limitación a 3 km/h:** con ~1 borde por corrida, ni el barrido ni la validación pueden observar ping-pong a paso de
+  peatón. Lo que se diga del ping-pong a 3 km/h es una extrapolación del modelo. Se propone un escenario de peatón en
+  vaivén sobre el borde (30–100 corridas, 2,8–9,4 h).
+- **Tamaño:** 220 corridas ≈ 16,3 h (185 confirmatorias y 35 exploratorias), en 2 sesiones.
+
+### Fase 6: pendiente
+- Ejecutar la validación (`sweep.py --plan validation`, 2 sesiones) y el análisis preregistrado (H1–H3, sensibilidades).
 - Parser corregido (2026-10-21): cada corte de ping se cuenta una sola vez aunque abarque varios HO seguidos
   (antes inflaba la interrupción media en los casos de ping-pong).
 

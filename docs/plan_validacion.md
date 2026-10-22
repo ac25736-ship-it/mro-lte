@@ -3,7 +3,7 @@
 Redactado el 2026-10-21 y revisado el mismo día (δ y método del intervalo fijados, w separado por tipo de borde; regla de
 decisión conservadora, 10 semillas para las comparaciones principales, T_pp = 1 s, orden de congelamiento; RULE
 redefinida como MRO por umbrales con dos puntos de partida y el escalado de 36.331 como referencia; especificación
-del ML en §2.2), **antes** de entrenar el modelo y de correr ninguna validación. Cualquier desvío posterior se
+del ML en §2.2; brazo exploratorio y desvíos en §8; propuesta de peatón en el borde en §9), **antes** de entrenar el modelo y de correr ninguna validación. Cualquier desvío posterior se
 anota en la bitácora con su motivo. Datos de entrenamiento: barrido v1 (tag `barrido-v1`, `data/dataset.csv`).
 
 ## 1. Función de costo y elección de w
@@ -241,6 +241,10 @@ tolerancia cero**: un solo HO tardío (o dos PP en 3 bordes) basta para moverse,
 | **45 km/h (no vista)** | 3 | ±350 m | 240 s | ídem |
 | 60 km/h | 3 | ±500 m | 207 s | ídem |
 
+- **Limitación a 3 km/h (declarada).** A 3 km/h cada corrida cruza ~1 borde a paso de peatón, y el corredor solo
+  deja ~6 min en la ventana. En el barrido v1 no hubo **ningún** ping-pong a 3 km/h (64 bordes), y la validación
+  tampoco podrá observarlo con esta geometría. Por eso todo lo que se diga del ping-pong a 3 km/h (incluido que el ML
+  recomiende margen 0 dB) es una extrapolación del modelo y no algo medido. **Propuesta (no implementada):** ver §9.
 - El canal, el modelo de interferencia (`ue`, Qout = −8 dB), los temporizadores y los binarios son idénticos a los
   del barrido v1 (`docs/manifest_barrido_v1.md`).
 - **Semillas comunes (CRN):** a una misma velocidad, todas las configuraciones usan la misma trayectoria de cada
@@ -319,6 +323,15 @@ tolerancia cero**: un solo HO tardío (o dos PP en 3 bordes) basta para moverse,
 - **Superioridad** (exploratoria, no es criterio de éxito): J(ML) < J(DEF), o J(ML) < J(RULE), con el límite superior
   conservador < 0.
 
+**Interpretación preregistrada del peso w.** Con w = 0,25 un ping-pong cuesta un cuarto de un fallo, así que
+**acercarse al borde de ping-pong es barato por diseño**: una configuración con margen bajo que agregue algún PP
+aislado puede salir con J menor que una que corra el riesgo de un HO tardío. Si el ML principal resulta peor que DEF o
+que RULE por exceso de PP, se lee como una consecuencia de w y de la ventana T_pp = 1 s, no como un fallo del modelo.
+Con el modelo ya entrenado y sin correr nada (`analysis/ml_robusto.py`, `results/ml_robusto_y_w.csv`), **w = 0,5 y
+w = 1 no cambian la recomendación del ML principal** (2/0/160 a 30, 45 y 60 km/h). A 3 km/h pasa de 0/0/640 a 2/0/320.
+El motivo es que 260–420 de los 637 candidatos empatan (P90 ≤ mín + 0,01), así que la recomendación la decide el
+desempate, no w.
+
 **Expectativa honesta:** en el barrido v1, DEF cae en la zona segura (margen de 3 dB) a 3, 30 y 60 km/h. Lo más
 probable es que el ML no supere a DEF y que su aporte sea la **robustez**: alejarse de las fronteras y adaptarse a la
 velocidad. Si el ML queda peor que DEF (H1 falla), se informa así.
@@ -333,14 +346,18 @@ velocidad. Si el ML queda peor que DEF (H1 falla), se informa así.
 | RULE-def (control) | 30, 60 | 1001–1005 | 10 | 5 × (252 + 207) s = 2 295 s |
 | OG1, OG2 | 3, 30, 45, 60 | 1001–1005 | 2 × 20 = 40 | 2 × 5 × 1095 s = 10 950 s |
 | REF-SS (referencia) | 30, 45, 60 (a 3 km/h = DEF) | 1001–1005 | 15 | 5 × 699 s = 3 495 s |
-| **Total** | | | **185** | **49 590 s ≈ 13,8 h**, más ~3 % de reintentos ≈ **14,2 h** |
+| **Total confirmatorio** | | | **185** | **49 590 s ≈ 13,8 h** |
+| ML-robusto (exploratorio, §8) | 3 (5 semillas); 30, 45, 60 (10) | 1001–1005 / 1001–1010 | 5 + 30 = 35 | 5 × 396 + 10 × 699 = 8 970 s |
+| **Total** | | | **220** | **58 560 s ≈ 16,3 h**, más ~3 % de reintentos ≈ **16,8 h** |
 
 1095 s = 396 + 252 + 240 + 207 (una corrida por velocidad); 699 s = 252 + 240 + 207.
 
 - Si dos configuraciones coinciden en alguna velocidad (por ejemplo, ML = RULE), esas corridas se comparten (D = 0
   en esa comparación) y el total baja.
-- **No entra en una noche:** se corre en 2 sesiones (por ejemplo, DEF + RULE-mal + RULE-def ≈ 6,7 h y ML + OG + REF-SS ≈ 7,1 h), con el
-  `sweep.py` reanudable.
+- **No entra en una noche:** `sweep.py --plan validation` corre primero el brazo confirmatorio (por semilla, intercalando
+  velocidades) y después el exploratorio, y se puede cortar y reanudar. Se necesitan 2 sesiones de ~8 h. Opcional:
+  `--arm confirmatorio` y `--arm exploratorio` por separado. `sweep.py --plan validation --dry-run` estima 16,6 h
+  (usa 30 s de overhead por corrida).
 - **Bordes por configuración:** con 10 semillas, 10 a 3 km/h y 30 a 30/45/60 km/h; con 5 semillas (OG), 5 y 15.
 - **Potencia:** a 3 km/h, con 10 bordes, solo se detectan diferencias de ≳ 0,3 fallos por borde. Es una limitación
   declarada.
@@ -353,3 +370,49 @@ velocidad. Si el ML queda peor que DEF (H1 falla), se informa así.
 - Resultado de H1–H3.
 - Sensibilidad a w (único y separado por tipo de borde) y a T_pp (2 y 5 s).
 - Lista de desvíos respecto de este plan.
+
+## 8. Desvíos respecto del preregistro
+
+| Fecha | Desvío | Momento | Efecto sobre las conclusiones |
+|---|---|---|---|
+| 2026-10-21 | §2.2 reemplazó la regla de selección del ML de §2 | Antes de entrenar ningún modelo | Ninguno (no se había visto ningún resultado del ML) |
+| 2026-10-21 | **Brazo exploratorio ML-robusto** | **Después** de ver las recomendaciones del ML principal (2/0/160, a 0,5 dB del borde de PP a 30 y 45 km/h) y **antes** de cualquier dato de validación | **Ninguno sobre las conclusiones confirmatorias.** Sus resultados son exploratorios |
+
+**ML-robusto (exploratorio).**
+- Usa el **mismo GB** ya entrenado (`analysis/ml_robusto.py` lo reconstruye con los mismos datos, hiperparámetros y
+  semilla, y verifica que reproduce `results/ml_recomendaciones.csv` antes de usarlo), el mismo P90 de J con w = 0,25
+  y el mismo criterio de empate (≤ 0,01).
+- Solo cambia el desempate: (i) mayor **min(d_late, d_pp)**; (ii) mayor d_late; (iii) menor |offset − 3| + hys;
+  (iv) TTT más cercano a 480.
+- **Configuraciones:** 3 km/h **3/1/320**; 30 y 45 km/h **3/1,5/160**; 60 km/h **3/1/160**.
+- **Corridas:** 10 semillas (1001–1010) a 30, 45 y 60 km/h, y 5 semillas (1001–1005) a 3 km/h. Son 35 corridas.
+- **Análisis:** J(ML-robusto) − J(DEF), J(ML-robusto) − J(RULE-mal) y J(ML-robusto) − J(ML), con el mismo método
+  (§4), informados como **exploratorios**. No entran en H1–H3 ni modifican su resultado.
+- La sección `configs` de `configs/validation_configs.yaml` (tag `validacion-congelada`) no cambió. ML-robusto está en
+  la sección separada `exploratory` (tag `validacion-exploratoria`).
+
+## 9. Propuesta (no implementada): peatón que permanece en el borde
+
+**Objetivo.** Medir el ping-pong a 3 km/h, que con la geometría actual no se puede observar (§3).
+
+**Escenario.** Sin fast fading, un UE quieto ve un canal constante y no puede generar ping-pong. Por eso el peatón
+tiene que moverse. Se propone:
+- llegar al borde intra-eNB (C1–C2) en tránsito a 60 km/h;
+- hacer un **vaivén a 3 km/h de ±25 m alrededor del borde durante 300 s**: ~5 idas y vueltas, cruzando la zona de
+  igualdad de RSRP unas 10 veces dentro de la longitud de correlación del sombreado (50 m);
+- mismo canal, interferencia, temporizadores y binarios.
+
+Duración ≈ 300 s de vaivén + ~36 s de llegada y arranque/apagado ≈ **340 s por corrida**.
+
+**Diseño sugerido:**
+- **Mínimo:** 6 configuraciones (margen 0, 1, 2 y 3 dB con TTT 160, más DEF y ML 0/0/640) × 5 semillas = 30 corridas
+  ≈ **2,8 h**.
+- **Completo:** margen {0, 1, 2, 3} × TTT {160, 640} + DEF + ML-robusto = 10 configuraciones × 10 semillas = 100 corridas
+  ≈ **9,4 h**.
+
+**Requiere:**
+- un nuevo modo de trayectoria en `orchestrator/trajectory.py` (vaivén acotado);
+- su propio plan preregistrado.
+
+No forma parte de esta validación.
+

@@ -309,3 +309,21 @@ Modelo final: **GB**, con un 0,07 % de pares vecinos que violan la monotonía (�
 - **Causa:** con J ≈ 0 en una región amplia, el empate (≤ 0,01) incluye muchos candidatos, y el primer criterio de desempate preregistrado (mayor d_late) empuja siempre hacia el **menor margen del empate**, es decir, hacia la frontera de ping-pong. Es un defecto del criterio de desempate, no del modelo. **No se cambió** (preregistrado). Además, RULE-mal a 60 km/h queda con d_late = 0: el modelo ya predice P(tardío) ≥ 0,10 en 4/1/480 a 60 km/h.
 - **Congelamiento:** `configs/validation_configs.yaml` (DEF, RULE-mal, RULE-def, ML, OG1, OG2 y REF-SS por velocidad, con semillas y procedencia), con commit y tag `validacion-congelada`.
 - **Pendiente:** el plan `validation` en `sweep.py` debe leer este archivo y negarse a correr si tiene cambios sin commitear (§3). Todavía no está implementado y no se lanzó nada.
+
+## 2026-10-21 — Brazo exploratorio ML-robusto, sensibilidad a w y modo `validation`
+- **Decisión del usuario:** lo congelado (tag `validacion-congelada`) sigue siendo el análisis principal. No se reentrena ni se cambia el desempate del ML principal.
+- **ML-robusto** (desvío posterior, `docs/plan_validacion.md` §8):
+  - Usa el mismo GB. `analysis/ml_robusto.py` lo reconstruye con los mismos datos y la misma semilla, y verifica que reproduce `results/ml_recomendaciones.csv` (P(tardío), E[PP] y P90) antes de usarlo.
+  - Desempate: mayor min(d_late, d_pp).
+  - Resultado: 3 km/h 3/1/320; 30 y 45 km/h 3/1,5/160; 60 km/h 3/1/160.
+  - Se agregó en la sección `exploratory` de `configs/validation_configs.yaml` (la sección `configs` no cambió: el diff contra `validacion-congelada` son solo líneas agregadas). Tag `validacion-exploratoria`.
+- **Sensibilidad a w** (`results/ml_robusto_y_w.csv`, sin corridas): w = 0,5 y w = 1 no cambian el ML principal a 30, 45 y 60 km/h (2/0/160); a 3 km/h pasa de 0/0/640 a 2/0/320. Entre 260 y 420 de los 637 candidatos empatan en P90, así que la recomendación la decide el desempate, no w.
+- **Limitación a 3 km/h** declarada (plan §3 y resumen): no se puede observar ping-pong con ~1 borde por corrida. Propuesta (no implementada) de peatón en vaivén ±25 m sobre el borde durante 300 s (plan §9).
+- **`sweep.py --plan validation`:**
+  - Lee `configs/validation_configs.yaml` (brazos `configs` = confirmatorio y `exploratory` = exploratorio) y los parámetros de 45 km/h de `sweep_plan.yaml` (`validation.trajectory_extra`: 3 bordes, ±350 m).
+  - Deduplica las corridas idénticas y ordena: confirmatorio primero, por semilla e intercalando velocidades.
+  - Se niega a correr con cambios sin commitear en archivos versionados (probado: sale con el listado de archivos).
+  - Escribe `validation.json` (commit, brazos y configuraciones) en cada corrida OK y lo registra en el log. Se reanuda con `done.flag`.
+  - El dry-run sin sudo da 220 corridas (185 confirmatorias y 35 exploratorias, ninguna compartida), ≈ 16,6 h.
+  - `run_id` ahora formatea los dB con `:g` (3.5 → `o3.5`). Los nombres del barrido v1 no cambian (el dry-run de `full` sigue viendo 192 hechas).
+- **Total recalculado:** 220 corridas ≈ 16,3 h con las duraciones medidas (≈ 16,8 h con reintentos), en 2 sesiones. **No se lanzó nada.**

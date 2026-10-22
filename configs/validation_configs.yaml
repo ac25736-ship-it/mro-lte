@@ -61,3 +61,19 @@ configs:
     30: {offset_db: 3, hys_db: 0, ttt_ms: 320}
     45: {offset_db: 3, hys_db: 0, ttt_ms: 320}
     60: {offset_db: 3, hys_db: 0, ttt_ms: 256}
+
+# ---------------------------------------------------------------------------------------------------------------
+# BRAZO EXPLORATORIO (desvío posterior declarado el 2026-10-21; docs/plan_validacion.md §8).
+# Se agregó DESPUÉS de ver las recomendaciones del ML principal y ANTES de cualquier corrida de validación.
+# Sus resultados son exploratorios y no cambian las conclusiones confirmatorias. La sección `configs` de arriba no
+# cambia (tag validacion-congelada).
+exploratory:
+  ML-robusto:
+    source: analysis/ml_robusto.py sobre el mismo GB (reproducido y verificado contra results/ml_recomendaciones.csv)
+    tiebreak: mayor min(d_late, d_pp); luego mayor d_late, menor |offset-3|+hys, TTT más cercano a 480
+    seeds_by_speed: {3: reduced, 30: main, 45: main, 60: main}
+    speeds_run: [3, 30, 45, 60]
+    3: {offset_db: 3, hys_db: 1, ttt_ms: 320}
+    30: {offset_db: 3, hys_db: 1.5, ttt_ms: 160}
+    45: {offset_db: 3, hys_db: 1.5, ttt_ms: 160}
+    60: {offset_db: 3, hys_db: 1, ttt_ms: 160}
