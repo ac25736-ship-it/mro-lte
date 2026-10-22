@@ -1,0 +1,63 @@
+# Configuraciones de validación CONGELADAS (docs/plan_validacion.md §2, §2.1, §2.2, §3 'Orden y congelamiento').
+# offset_db y hys_db en dB reales (gen_rr.py escribe 2×dB en el rr.conf); ttt_ms en ms.
+# No modificar: cualquier cambio posterior es un desvío y se documenta en docs/bitacora.md.
+provenance:
+  dataset_edges_sha256: 8f1819ed55e4bb18251224acd86dc345d80bb613965b4287c4ede4fa499911a7
+  kpi_por_combinacion_sha256: bb2ed3e304ae0cdbfb14265576337ad868554d32acc67b030d020a2df3047c06
+  training_data_tag: barrido-v1
+  rule_code: analysis/mro_rule.py (commit e609f54)
+  ml_code: analysis/ml_train.py (commit b1c9ce5)
+  ml_model: GB   # pérdida CV dejando una velocidad fuera: GLM 3.9984, GB 0.2099, RF 0.2399
+  ml_selection: argmin del P90 de J (w = 0.25, T_pp = 1 s) sobre 200 réplicas bootstrap; empate <= 0.01
+objective: {w: 0.25, t_pp_s: 1, delta: 0.10}
+seeds: {main: [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010], reduced: [1001, 1002, 1003, 1004, 1005]}
+configs:
+  DEF:
+    seeds: main   # 1001-1010
+    speeds_run: [3, 30, 45, 60]
+    3: {offset_db: 3, hys_db: 0, ttt_ms: 480}
+    30: {offset_db: 3, hys_db: 0, ttt_ms: 480}
+    45: {offset_db: 3, hys_db: 0, ttt_ms: 480}
+    60: {offset_db: 3, hys_db: 0, ttt_ms: 480}
+  RULE-mal:
+    seeds: main   # 1001-1010
+    speeds_run: [3, 30, 45, 60]
+    3: {offset_db: 6, hys_db: 0, ttt_ms: 480}
+    30: {offset_db: 4, hys_db: 1, ttt_ms: 480}
+    45: {offset_db: 4, hys_db: 1, ttt_ms: 480}
+    60: {offset_db: 4, hys_db: 1, ttt_ms: 480}
+  RULE-def:
+    seeds: reduced   # 1001-1005
+    speeds_run: [30, 60]
+    3: {offset_db: 2, hys_db: 1, ttt_ms: 480}
+    30: {offset_db: 2, hys_db: 1, ttt_ms: 480}
+    45: {offset_db: 2, hys_db: 1, ttt_ms: 480}
+    60: {offset_db: 2, hys_db: 1, ttt_ms: 480}
+  ML:
+    seeds: main   # 1001-1010
+    speeds_run: [3, 30, 45, 60]
+    3: {offset_db: 0, hys_db: 0, ttt_ms: 640}
+    30: {offset_db: 2, hys_db: 0, ttt_ms: 160}
+    45: {offset_db: 2, hys_db: 0, ttt_ms: 160}
+    60: {offset_db: 2, hys_db: 0, ttt_ms: 160}
+  OG1:
+    seeds: reduced   # 1001-1005
+    speeds_run: [3, 30, 45, 60]
+    3: {offset_db: 3.5, hys_db: 0.5, ttt_ms: 320}
+    30: {offset_db: 3.5, hys_db: 0.5, ttt_ms: 320}
+    45: {offset_db: 3.5, hys_db: 0.5, ttt_ms: 320}
+    60: {offset_db: 3.5, hys_db: 0.5, ttt_ms: 320}
+  OG2:
+    seeds: reduced   # 1001-1005
+    speeds_run: [3, 30, 45, 60]
+    3: {offset_db: 1, hys_db: 1.5, ttt_ms: 160}
+    30: {offset_db: 1, hys_db: 1.5, ttt_ms: 160}
+    45: {offset_db: 1, hys_db: 1.5, ttt_ms: 160}
+    60: {offset_db: 1, hys_db: 1.5, ttt_ms: 160}
+  REF-SS:
+    seeds: reduced   # 1001-1005
+    speeds_run: [30, 45, 60]
+    3: {offset_db: 3, hys_db: 0, ttt_ms: 480}
+    30: {offset_db: 3, hys_db: 0, ttt_ms: 320}
+    45: {offset_db: 3, hys_db: 0, ttt_ms: 320}
+    60: {offset_db: 3, hys_db: 0, ttt_ms: 256}

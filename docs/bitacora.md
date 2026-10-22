@@ -279,3 +279,33 @@ Primero se agregó a §2.1 el segundo punto de partida y se commiteó `analysis/
   - recomendación por argmin del P90 de J sobre 200 réplicas bootstrap, en 637 candidatos válidos del IE;
   - distancias d_late y d_pp.
 - **Desvío respecto del preregistro anterior:** la "regla de selección del ML" de §2 (GLM de conteos por corrida y argmin de la J predicha) se reemplazó por §2.2 **antes de entrenar ningún modelo**. Ningún modelo se había ajustado hasta este commit.
+
+## 2026-10-21 — ML entrenado y configuraciones congeladas
+`analysis/ml_train.py` se commiteó (`b1c9ce5`) antes de entrenar. Después se cambió solo la posición de la leyenda de la figura, sin tocar ningún resultado: la figura se regeneró y se comprobó que el P90 reproduce el del CSV.
+
+**CV dejando una velocidad fuera** (`results/ml_cv.csv`; L = log-loss + 0,25 · devianza de Poisson):
+
+| Modelo | 3 km/h fuera | 30 km/h fuera | 60 km/h fuera | Media |
+|---|---|---|---|---|
+| GLM | 11,58 (devianza de PP = 45,3: extrapola mal con log v) | 0,222 | 0,191 | 3,998 |
+| **GB monótono** | 0,214 | 0,247 | 0,169 | **0,210** |
+| RF | 0,187 | 0,321 | 0,212 | 0,240 |
+
+Modelo final: **GB**, con un 0,07 % de pares vecinos que violan la monotonía (≤ 5 %).
+
+**Recomendaciones** (`results/ml_recomendaciones.csv`, `results/figs/ml_mapa_j.png`):
+
+| Velocidad | ML (P90 de J) | ML (J media) | d_late / d_pp del ML | RULE-mal | d_late / d_pp de RULE-mal | DEF: d_late / d_pp |
+|---|---|---|---|---|---|---|
+| 3 | **0/0/640** | 0/0/640 | 7 / ≥0 (cens.) | 6/0/480 | 1 / ≥6 | 4 / ≥3 |
+| 30 | **2/0/160** | 2/0/160 | 6 / **0,5** | 4/1/480 | 1 / 4,5 | 3 / 2,5 |
+| 45 | **2/0/160** | 2/0/160 | 6 / **0,5** | 4/1/480 | 1 / 4,5 | 3 / 2,5 |
+| 60 | **2/0/160** | 2/0/160 | 6 / ≥2 (cens.) | 4/1/480 | **0** / ≥5 | 2 / ≥3 |
+
+- **La hipótesis de §2.2 se cumple solo a medias.**
+  - El ML se aleja mucho más que RULE-mal del borde de la zona tardía (d_late de 6–7 frente a 0–1).
+  - Pero **no queda en el centro de la zona segura**: a 30 y 45 km/h queda a 0,5 dB del borde de ping-pong.
+  - A 3 km/h recomienda margen 0, porque en el barrido nunca hubo PP a 3 km/h (1 borde por corrida).
+- **Causa:** con J ≈ 0 en una región amplia, el empate (≤ 0,01) incluye muchos candidatos, y el primer criterio de desempate preregistrado (mayor d_late) empuja siempre hacia el **menor margen del empate**, es decir, hacia la frontera de ping-pong. Es un defecto del criterio de desempate, no del modelo. **No se cambió** (preregistrado). Además, RULE-mal a 60 km/h queda con d_late = 0: el modelo ya predice P(tardío) ≥ 0,10 en 4/1/480 a 60 km/h.
+- **Congelamiento:** `configs/validation_configs.yaml` (DEF, RULE-mal, RULE-def, ML, OG1, OG2 y REF-SS por velocidad, con semillas y procedencia), con commit y tag `validacion-congelada`.
+- **Pendiente:** el plan `validation` en `sweep.py` debe leer este archivo y negarse a correr si tiene cambios sin commitear (§3). Todavía no está implementado y no se lanzó nada.
