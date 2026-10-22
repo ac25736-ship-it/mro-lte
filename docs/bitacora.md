@@ -184,3 +184,20 @@ Se revisó la contradicción con el E1/E2, que dicen "a3_offset = 6, hysteresis 
 - **A modo informativo:** si el default fuera 6/0/480 (margen de 6 dB), caería en la zona de HO tardío. En el barrido, offset 6 / hys 0 / TTT 480 dio 0 fallos a 3 km/h (1 borde), 1 HO tardío en 3 bordes a 30 km/h y 1 HO tardío en 3 bordes a 60 km/h, sin ping-pong (ver `data/dataset.csv`).
 - `docs/plan_validacion.md`: se fijó δ = 0,10 por borde (justificación en tiempo de interrupción), el método del intervalo (bootstrap pareado por semilla, B = 10 000, percentiles, más la permutación de signos como complemento) y la sensibilidad con w separado (w_intra = 0,75, w_S1 = 0,25, y la grilla 4 × 4). La comparación frente a DEF sigue siendo de no inferioridad.
 - **Historial de git:** `git log --all -- '*.ctx'` no devuelve nada. En cambio, `.ctxt` (contexto NAS de srsUE con `k_asme` de la USIM de prueba) **sí está en el historial**: se agregó en `e4e732d` (Fase 2), se modificó en `64239b2`, `f9e86e9` y `ee32a8d`, y se borró en `c5c736b`. No se reescribió nada. El repo no tiene remoto.
+
+## 2026-10-21 — Determinismo: repetición con la misma semilla
+Se repitieron 2 combinaciones del barrido v1 con la misma semilla y el mismo entorno que `sweep.py` (`runs/determinismo/`, 21:11–21:19, `cleanup.sh` al final: limpio).
+- **Entradas idénticas:** `traj.csv` y `traj.json` son idénticos bit a bit (sha256), y también los `rr_enb*.conf`.
+- **Resultados:**
+
+| Combinación | Eventos | Conteos y clasificación | PP 1/2/5 s | Fallos | Desfase de instantes | Interrupción |
+|---|---|---|---|---|---|---|
+| `v30_o0_h0_t128_s12` (ping-pong) | misma secuencia de 17 HO | idénticos | 4/8/9 = 4/8/9 | 0 = 0 | −40 a +66 ms | hueco medio de HO 64 → 67 ms; máximo 77 → 97 ms |
+| `v30_o6_h3_t640_s12` (tardío) | misma secuencia de 3 RLF (reest, drop, drop) | idénticos | 0 | 3 tardíos = 3 | +6 a +17 ms | hueco medio de RLF 380 → 373 ms |
+
+- **Conclusión: el resultado NO es idéntico bit a bit.** La emulación corre en tiempo real (ZMQ, planificación del SO, fase del ping a 10 ms respecto del HO), así que hay **variabilidad entre corridas con la misma semilla**:
+  - los instantes de los eventos varían ±70 ms;
+  - el hueco de ping por evento varía hasta ~20 ms (un HO pasó de 75 a 97 ms).
+- En estas 2 combinaciones los **KPI de conteo** (HO, fallos, PP con T = 1/2/5 s y su clasificación) fueron **idénticos**.
+- **Límite de esta prueba:** con un desfase de ±70 ms, un par de HO separado por casi exactamente T_pp, o un borde donde el RLF apenas ocurre (SINR al borde de Qout durante T310), podría cambiar de clase entre repeticiones. Con 2 combinaciones no se puede estimar esa tasa. Las conclusiones por zonas no dependen de casos aislados, pero los valores de una celda individual de la grilla llevan este ruido además del de la semilla.
+- **Consecuencia para la Fase 6** (ya prevista en `docs/plan_validacion.md` §3): la variabilidad intra-semilla entra en el error del bootstrap por semilla. No se agregan repeticiones.
