@@ -1,6 +1,7 @@
 # Manifiesto de reproducibilidad — barrido v1 (Fase 5, plan B3)
 
-Tag git: `barrido-v1`. El código de orquestación con el que se generaron los datos es el commit `6731fa5`. El tag
+Tag git: `barrido-v1` (commit `c714b43`; el historial se reescribió el 2026-10-21 para quitar `.ctxt`, ver la tabla de
+equivalencias en `docs/bitacora.md`). El código de orquestación con el que se generaron los datos es el commit `8171cc3`. El tag
 agrega solo análisis y documentación; el parser cambió después del barrido (ver bitácora del 2026-10-21) y se vuelve a
 correr sobre los logs crudos.
 
