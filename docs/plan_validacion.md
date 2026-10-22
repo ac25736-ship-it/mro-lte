@@ -1,6 +1,6 @@
 # Plan de validación preregistrado — Fase 6
 
-Redactado el 2026-10-21, **antes** de entrenar el modelo y de correr ninguna validación. Cualquier desvío posterior se
+Redactado el 2026-10-21 y revisado el mismo día (δ y método del intervalo fijados, w separado por tipo de borde), **antes** de entrenar el modelo y de correr ninguna validación. Cualquier desvío posterior se
 anota en la bitácora con su motivo. Datos de entrenamiento: barrido v1 (tag `barrido-v1`, `data/dataset.csv`).
 
 ## 1. Función de costo y elección de w
@@ -37,11 +37,27 @@ Interrupción medida en el barrido v1 (`data/dataset_events.csv`, eventos en ven
 
 No se hacen corridas adicionales: se vuelven a puntuar las mismas.
 
+**Sensibilidad con w separado por tipo de borde.** El costo de un RLF depende del borde: los intra-eNB casi siempre
+se restablecen y los S1 casi siempre terminan en una caída con nueva conexión. Con los mismos datos, separados por
+`edge_type`:
+
+| Borde | HO: mediana / P90 | RLF: mediana / P90 | w (mediana) | w (P90) |
+|---|---|---|---|---|
+| intra (n = 183 HO, 31 RLF) | 75 / 97 ms | 204 / 298 ms | 0,74 | 0,65 |
+| S1 (n = 270 HO, 64 RLF) | 75 / 77 ms | 491 / 549 ms | 0,30 | 0,28 |
+
+- **Variante preregistrada:** J_sep = Σ_bordes [HOF_b + w_tipo(b) · PP_b] / n_bordes, con **w_intra = 0,75** y
+  **w_S1 = 0,25**.
+- Además se informa la grilla completa w_intra × w_S1 ∈ {0,1; 0,25; 0,5; 1}², 16 combinaciones: para cada una, si
+  cambian la recomendación del ML y el resultado de H1/H2.
+- A 3 km/h solo hay bordes intra, así que ahí J_sep usa solo w_intra.
+- La variante con un único w = 0,25 sigue siendo el análisis primario.
+
 ## 2. Configuraciones a comparar (offset/hys en dB, TTT en ms)
 
 | ID | Configuración | Origen |
 |---|---|---|
-| `DEF` | 3 / 0 / 480 en todas las velocidades | Valor real por defecto de srsRAN (`a3_offset = 6` → 3 dB). No está en la grilla |
+| `DEF` | 3 / 0 / 480 en todas las velocidades | Valor real por defecto de srsRAN: `srsenb/rr.conf.example` (commit `eea87b1`) trae `a3_offset = 6`, que srsENB copia sin convertir al IE de 36.331 (pasos de 0,5 dB) → **3 dB**. Verificado por el aire en `runs/mini/v30_o3_h0_t480_s12` (IE 6 = 3 dB). No está en la grilla |
 | `RULE` | 3 / 0 / TTT × factor de escala por estado de movilidad (TS 36.331 `speedStatePars`): normal ×1 (3 km/h) → 480; medium ×0,75 (30 y 45 km/h) → **320**; high ×0,5 (60 km/h) → **256** | MRO por reglas (escalado estándar del TTT) |
 | `ML` | argmin de la J predicha por velocidad, con w = 0,25 | Fase 6, modelo entrenado solo con el barrido v1 |
 | `OG1` | 3,5 / 0,5 / 320 (margen de 4 dB, TTT fuera de la grilla) | Fuera de la grilla, centro de la zona segura |
@@ -75,8 +91,20 @@ No se hacen corridas adicionales: se vuelven a puntuar las mismas.
 
 ## 4. Métricas
 
-- **Primaria:** J por borde (w = 0,25), con IC del 95 % por bootstrap pareado sobre los bordes (remuestreo de
-  semillas y bordes dentro de cada velocidad).
+- **Primaria:** J por borde (w = 0,25).
+- **Método del intervalo (fijo): bootstrap por semilla, pareado.**
+  1. Para cada velocidad v, semilla s y configuración c se calcula J_{v,s,c} = (fallos + w·PP5) / bordes de esa
+     corrida.
+  2. Diferencia pareada: D_{v,s} = J_{v,s,ML} − J_{v,s,ref}, donde ref es la configuración de comparación. Es pareada
+     porque, con CRN, todas las configuraciones comparten la trayectoria de cada semilla.
+  3. Se remuestrean las **5 semillas con reemplazo** (la semilla es la unidad independiente; los bordes de una misma
+     corrida no se remuestrean por separado). B = 10 000 réplicas, semilla del RNG = 20261021.
+  4. El estadístico es la media de D sobre las semillas remuestreadas, y el IC 95 % es el de percentiles 2,5–97,5.
+  5. Para el agregado de 3/30/60 km/h se remuestrea la semilla dentro de cada velocidad (bootstrap estratificado) y se
+     promedia D ponderando por bordes.
+  6. **Limitación declarada:** con 5 semillas solo hay 126 remuestras distintas y el IC por percentiles queda
+     estrecho. Como complemento se informa la prueba exacta de permutación de signos de D sobre las 5 semillas
+     (2⁵ = 32 permutaciones, unilateral). Las decisiones H1/H2 se toman **solo** con el IC bootstrap.
 - **Secundarias:**
   - fallos/borde (Garwood);
   - PP5/borde;
@@ -88,9 +116,18 @@ No se hacen corridas adicionales: se vuelven a puntuar las mismas.
 
 ## 5. Criterios de éxito (fijados antes de ver los datos)
 
-- **H1, no inferioridad frente a DEF:** en cada velocidad, el límite superior del IC 95 % de J(ML) − J(DEF) debe ser
-  ≤ δ = 0,10 por borde.
-- **H2, generalización a 45 km/h:** J(ML) a 45 km/h ≤ J(DEF) + δ, y J(ML) a 45 km/h ≤ J(RULE) + δ.
+- **Margen de no inferioridad (fijo): δ = 0,10 de J por borde** (w = 0,25).
+  - Equivale a 1 fallo de HO de más cada 10 bordes, o a 4 ping-pong de más cada 10 bordes.
+  - En tiempo: 0,10 × 444 ms ≈ **44 ms de interrupción extra por borde**, menos que la interrupción de un solo HO
+    exitoso (75 ms). Es una degradación que el usuario no percibe frente a lo que ya cuesta cruzar un borde.
+  - Es menor que el menor salto entre celdas vecinas de la grilla del barrido v1 (0,17–0,33 por borde, ver
+    `results/figs/costo_margen_ttt.png`), así que una configuración que caiga una fila hacia la zona de problemas
+    queda fuera.
+  - Con J_sep (w separado) se usa el mismo δ.
+- **H1, no inferioridad frente a DEF:** en cada velocidad, el límite superior del IC 95 % (bootstrap por semilla) de
+  J(ML) − J(DEF) debe ser ≤ δ.
+- **H2, generalización a 45 km/h:** a 45 km/h, el límite superior del IC 95 % (bootstrap por semilla) de
+  J(ML) − J(DEF) y el de J(ML) − J(RULE) deben ser ≤ δ.
 - **H3, modelo calibrado:** la J observada en OG1 y OG2 queda dentro del intervalo de predicción del 95 % del modelo
   (comprueba que el modelo interpola fuera de la grilla).
 - **Superioridad** (exploratoria, no es criterio de éxito): J(ML) < J(DEF) con un IC que excluye el 0.

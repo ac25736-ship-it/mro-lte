@@ -167,6 +167,9 @@ con un modelo numérico como en el E2.
   - Por tipo de RLF: con restablecimiento, 199 ms; con caída y nueva conexión, 486 ms.
   - Un caso aislado (1 de 95 RLF) dejó **54 s sin datos**: srsENB aceptó un restablecimiento sobre un HO S1 ya
     preparado sin conmutar el portador.
+- **Valor por defecto confirmado: 3/0/480.** El `a3_offset = 6` del `rr.conf.example` de srsRAN son pasos de
+  0,5 dB; srsENB lo copia sin convertir. Se verificó en el aire: un rr.conf con 6 emite el IE 6 (3 dB). El "6 dB" del
+  E1/E2 era un error de unidades.
 - **Peso de J:** w = 0,25, porque un ping-pong (2 HO, ≈ 150 ms) cuesta ≈ 1/3 de un RLF (≈ 444 ms).
 - **Figuras para el PPT** en `results/figs/`:
   - `mapa_margen_ttt.png`: tipo de falla;

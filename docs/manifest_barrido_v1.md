@@ -68,6 +68,9 @@ Los `rr_enb*.conf` de cada corrida se generan con `orchestrator/gen_rr.py` a par
   T304 = 2 s (valor de srsENB).
 - **Evento A3:** offset ∈ {0, 2, 4, 6} dB, hys ∈ {0, 1, 2, 3} dB, TTT ∈ {128, 256, 480, 640} ms. `gen_rr.py` escribe
   el IE en pasos de 0,5 dB (×2). Verificado por el aire con `scripts/decode_a3.sh` (ver bitácora del 2026-10-21).
+  srsENB no tiene valor por defecto: copia el número del rr.conf directamente al IE (`enb_cfg_parser.cc:1387, 1436`). El
+  `rr.conf.example` de srsRAN (`a3_offset = 6`, `hysteresis = 0`, `time_to_trigger = 480`) equivale a **3 dB / 0 dB /
+  480 ms**, que es el `DEF` de la validación (fuera de la grilla).
 - **Filtro L3:** k = 4 (srsENB por defecto). Disparo por RSRP.
 
 ## Canal y trayectorias

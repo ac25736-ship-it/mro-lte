@@ -169,3 +169,18 @@ Los resultados del mini-barrido anterior quedaron en `runs/mini_old_artefacto/` 
 - Espacio: `runs/` 3,6 GB (`runs/sweep` 2,9 GB, de los cuales 1,96 GB son capturas; 2,44 GB de capturas en total); `data/` 176 kB; `results/` 0,5 MB. Hay 477 GB libres.
 
 **9. Git.** `.ctxt` (contexto NAS de srsUE, se reescribe en cada corrida y contiene `k_asme`) se sacó del índice y se ignora, igual que `*.pcapng`. `runs/` ya estaba ignorado.
+
+## 2026-10-21 — Valor A3 por defecto: ¿6/0/480 o 3/0/480? → 3/0/480 (confirmado)
+Se revisó la contradicción con el E1/E2, que dicen "a3_offset = 6, hysteresis = 0, TTT = 480".
+- **(a) Ejemplo de srsRAN** (`srsenb/rr.conf.example`, commit `eea87b1`): `a3_offset = 6; hysteresis = 0; time_to_trigger = 480;`.
+- **(b) Código:** no hay valor por defecto. `enb_cfg_parser.cc:1382–1387` exige `a3_offset` (si falta, da *"Missing a3_offset field for A3 event"* y el parseo falla) y lo copia sin convertir: `event_a3().a3_offset = (int)root[i]["a3_offset"]`. Lo mismo con `hysteresis` (línea 1436). Sin `meas_report_desc` y con `ho_active`, srsENB no arranca (línea 1511). srsUE lo interpreta como IE de 36.331: `Off = 0.5 * a3_offset` y `hyst = 0.5 * hysteresis` (`rrc_meas.cc:794, 864`).
+- **(c) Base del orquestador:** las plantillas `rr_enb*.conf.tmpl` escriben `${A3_OFFSET_HALF_DB}` = 2 × dB (`gen_rr.py`).
+- **Evidencia por el aire:**
+  - `runs/mini/v30_o3_h0_t480_s12` (rr.conf con `a3_offset = 6`, como el ejemplo) emitió **a3-Offset = 3 dB (IE 6)**.
+  - `runs/sweep/v30_o6_h3_t640_s12` (rr.conf con `a3_offset = 12`) emitió **6 dB (IE 12)**.
+
+  El número del rr.conf **es** el IE: no son dB.
+- **Conclusión:** el "6" del E1/E2 son 6 pasos de 0,5 dB, o sea **3 dB**. El default real sigue siendo **3/0/480**, que **no está en la grilla** (el offset solo toma 0/2/4/6). No se modifica ninguna tabla. La premisa "srsRAN toma estos valores en dB (6 dB → IE 12)" era una lectura invertida de la verificación del 2026-10-21: el IE 12 salió de un rr.conf que decía 12, no 6.
+- **A modo informativo:** si el default fuera 6/0/480 (margen de 6 dB), caería en la zona de HO tardío. En el barrido, offset 6 / hys 0 / TTT 480 dio 0 fallos a 3 km/h (1 borde), 1 HO tardío en 3 bordes a 30 km/h y 1 HO tardío en 3 bordes a 60 km/h, sin ping-pong (ver `data/dataset.csv`).
+- `docs/plan_validacion.md`: se fijó δ = 0,10 por borde (justificación en tiempo de interrupción), el método del intervalo (bootstrap pareado por semilla, B = 10 000, percentiles, más la permutación de signos como complemento) y la sensibilidad con w separado (w_intra = 0,75, w_S1 = 0,25, y la grilla 4 × 4). La comparación frente a DEF sigue siendo de no inferioridad.
+- **Historial de git:** `git log --all -- '*.ctx'` no devuelve nada. En cambio, `.ctxt` (contexto NAS de srsUE con `k_asme` de la USIM de prueba) **sí está en el historial**: se agregó en `e4e732d` (Fase 2), se modificó en `64239b2`, `f9e86e9` y `ee32a8d`, y se borró en `c5c736b`. No se reescribió nada. El repo no tiene remoto.
