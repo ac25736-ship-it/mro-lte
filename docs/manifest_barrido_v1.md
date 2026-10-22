@@ -92,4 +92,11 @@ Los `rr_enb*.conf` de cada corrida se generan con `orchestrator/gen_rr.py` a par
 
 ## Determinismo
 
-Ver `docs/bitacora.md` (2026-10-21). Se repitieron 2 combinaciones con la misma semilla.
+Se repitieron 2 combinaciones con la misma semilla (`v30_o0_h0_t128_s12` y `v30_o6_h3_t640_s12`, en `runs/determinismo/`).
+Las entradas (trayectoria y rr.conf) son idénticas bit a bit. **La salida no es bit a bit idéntica**, porque la
+emulación corre en tiempo real:
+- los instantes de los eventos varían −40 a +66 ms;
+- el hueco de ping varía hasta ~20 ms por evento.
+
+La secuencia de eventos y todos los KPI de conteo (HO, fallos y su clase, PP con T = 1/2/5 s) coincidieron. Detalle
+en `docs/bitacora.md`.
