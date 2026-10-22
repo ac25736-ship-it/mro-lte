@@ -12,6 +12,14 @@ Uso (lanzar como root una sola vez, idealmente en tmux, porque dura horas):
   sudo .venv/bin/python orchestrator/sweep.py --plan full            # 192 corridas (plan B)
   sudo .venv/bin/python orchestrator/sweep.py --plan mini            # 4 combinaciones x 3 velocidades
   .venv/bin/python orchestrator/sweep.py --plan full --dry-run       # lista y tiempo estimado
+
+Validación (Fase 6, --plan validation): lee configs/validation_configs.yaml (brazo confirmatorio = `configs`,
+brazo exploratorio = `exploratory`). Una corrida por (velocidad, offset, hys, TTT, semilla) distinta: si dos
+configuraciones coinciden, la corrida se comparte. Se niega a correr si hay cambios sin commitear en archivos
+versionados; al terminar cada corrida escribe validation.json (commit, brazos y configuraciones) y lo registra en
+runs/validation/sweep_log.jsonl. Reanudable con done.flag.
+  sudo .venv/bin/python orchestrator/sweep.py --plan validation [--arm confirmatorio|exploratorio]
+  .venv/bin/python orchestrator/sweep.py --plan validation --dry-run
 """
 import argparse
 import itertools
@@ -35,7 +43,41 @@ MINI_COMBOS = [(0, 0, 128), (2, 1, 256), (3, 0, 480), (6, 3, 640)]  # agresiva, 
 
 
 def run_id(v, o, h, t, s):
-    return f"v{v:02d}_o{o}_h{h}_t{t}_s{s}"
+    fmt = lambda x: f"{x:g}"  # noqa: E731  (3.0 -> 3, 3.5 -> 3.5)
+    return f"v{v:02d}_o{fmt(o)}_h{fmt(h)}_t{t}_s{s}"
+
+
+ARMS = {"confirmatorio": "configs", "exploratorio": "exploratory"}
+
+
+def git_state():
+    """(commit HEAD, hay cambios sin commitear en archivos versionados)."""
+    head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--untracked-files=no"],
+                           capture_output=True, text=True).stdout.strip()
+    return head, dirty
+
+
+def validation_runs(vcfg, arms):
+    """Corridas únicas de la validación: {(v, o, h, t, s): [(brazo, config), ...]}, en orden de ejecución.
+    Orden: brazo confirmatorio primero; dentro de cada brazo, semilla ascendente e intercalado por velocidad, para que
+    un corte deje semillas completas en todas las velocidades."""
+    seeds = vcfg["seeds"]
+    labels, order = {}, []
+    for arm in arms:
+        items = []
+        for name, c in (vcfg.get(ARMS[arm]) or {}).items():
+            for v in c["speeds_run"]:
+                sk = c["seeds_by_speed"][v] if "seeds_by_speed" in c else c["seeds"]
+                for s in seeds[sk]:
+                    p = c[v]
+                    items.append((s, v, name, (v, p["offset_db"], p["hys_db"], p["ttt_ms"], s)))
+        for *_, name, key in sorted(items, key=lambda x: (x[0], x[1], x[2])):
+            if key not in labels:
+                labels[key] = []
+                order.append(key)
+            labels[key].append((arm, name))
+    return order, labels
 
 
 def runs_for(plan_name, plan):
@@ -89,7 +131,9 @@ def launch(rdir: Path, v, o, h, t, s, plan, timeout_s):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--plan", choices=["mini", "full"], required=True)
+    ap.add_argument("--plan", choices=["mini", "full", "validation"], required=True)
+    ap.add_argument("--arm", choices=list(ARMS), action="append", default=None,
+                    help="solo validation: brazo(s) a correr (por defecto, ambos; el confirmatorio primero)")
     ap.add_argument("--config", type=Path, default=ROOT / "configs/sweep_plan.yaml")
     ap.add_argument("--retries", type=int, default=2)
     ap.add_argument("--dry-run", action="store_true")
@@ -103,16 +147,40 @@ def main():
     plan["trajectory"]["crossings"] = {int(k): v for k, v in cr.items()} if isinstance(cr, dict) else \
         {v: cr for v in plan["speeds_kmh"]}
     plan["seeds_train"] = {int(k): v for k, v in plan["seeds_train"].items()}
-    base = ROOT / "runs" / ("mini" if a.plan == "mini" else "sweep")
-    todo = [r for r in runs_for(a.plan, plan) if a.only_speed in (None, r[0])]
+    labels, head = {}, None
+    if a.plan == "validation":
+        val = plan["validation"]
+        for k in ("crossings", "window_m"):
+            plan["trajectory"][k].update({int(v): x for v, x in val["trajectory_extra"][k].items()})
+        vcfg = yaml.safe_load((ROOT / val["configs_file"]).read_text())
+        head, dirty = git_state()
+        if dirty:
+            msg = f"hay cambios sin commitear en archivos versionados:\n{dirty}"
+            if not a.dry_run:
+                sys.exit("NO se corre la validación: " + msg)
+            print("AVISO (dry-run): " + msg)
+        base = ROOT / val["out_dir"]
+        order, labels = validation_runs(vcfg, a.arm or list(ARMS))
+        todo = [r for r in order if a.only_speed in (None, r[0])]
+    else:
+        base = ROOT / "runs" / ("mini" if a.plan == "mini" else "sweep")
+        todo = [r for r in runs_for(a.plan, plan) if a.only_speed in (None, r[0])]
     pending = [r for r in todo if not (base / run_id(*r) / "done.flag").exists()]
     eta = sum(est_duration(r[0], plan) for r in pending)
     print(f"[{datetime.now():%F %T}] plan={a.plan}: {len(todo)} corridas, {len(todo) - len(pending)} ya hechas, "
           f"{len(pending)} pendientes, ~{eta / 3600:.1f} h (fin estimado {datetime.now() + timedelta(seconds=eta):%a %H:%M})",
           flush=True)
+    if a.plan == "validation":
+        print(f"commit {head}")
+        for arm in a.arm or list(ARMS):
+            mine = [r for r in todo if any(x[0] == arm for x in labels[r])]
+            only = [r for r in mine if all(x[0] == arm for x in labels[r])]
+            print(f"  brazo {arm}: {len(mine)} corridas ({len(only)} propias), "
+                  f"{sum(est_duration(r[0], plan) for r in only) / 3600:.1f} h propias")
     if a.dry_run:
         for r in pending:
-            print("  ", run_id(*r))
+            extra = "  [" + ", ".join(f"{arm}:{c}" for arm, c in labels[r]) + "]" if labels else ""
+            print("  ", run_id(*r) + extra)
         return
 
     base.mkdir(parents=True, exist_ok=True)
@@ -128,8 +196,14 @@ def main():
                 launch(rdir, *r, plan, timeout_s=dur + 240)
                 ok = (rdir / "done.flag").exists()
                 reason = None if ok else ((rdir / "failed.flag").read_text().strip() if (rdir / "failed.flag").exists() else "?")
-                log.write(json.dumps({"ts": datetime.now().isoformat(timespec="seconds"), "run": rid, "attempt": attempt,
-                                      "ok": ok, "reason": reason, "elapsed_s": round(time.time() - t0, 1)}) + "\n")
+                rec = {"ts": datetime.now().isoformat(timespec="seconds"), "run": rid, "attempt": attempt,
+                       "ok": ok, "reason": reason, "elapsed_s": round(time.time() - t0, 1)}
+                if labels:
+                    rec.update(commit=head, arms=sorted({x[0] for x in labels[r]}),
+                               configs=[f"{arm}:{c}" for arm, c in labels[r]])
+                    if ok:
+                        (rdir / "validation.json").write_text(json.dumps(rec, indent=2) + "\n")
+                log.write(json.dumps(rec) + "\n")
                 log.flush()
                 if ok:
                     break
