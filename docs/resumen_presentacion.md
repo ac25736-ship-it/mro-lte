@@ -205,7 +205,12 @@ con un modelo numérico como en el E2.
 - **Limitación a 3 km/h:** con ~1 borde por corrida, ni el barrido ni la validación pueden observar ping-pong a paso de
   peatón. Lo que se diga del ping-pong a 3 km/h es una extrapolación del modelo. Se propone un escenario de peatón en
   vaivén sobre el borde (30–100 corridas, 2,8–9,4 h).
-- **Tamaño:** 220 corridas ≈ 16,3 h (185 confirmatorias y 35 exploratorias), en 2 sesiones.
+- **Resultado principal del ML: el mapa de la región segura** (`results/figs/ml_region_segura.png`). Entre 262 y 417
+  de 637 configuraciones empatan (una meseta), así que la recomendación puntual la decide el desempate. DEF, ML y
+  ML-robusto están dentro de la región en todas las velocidades y RULE-mal queda fuera. La región se estrecha con la
+  velocidad.
+- **Tamaño:** 220 corridas ≈ 16,3 h (185 confirmatorias y 35 exploratorias), en 2 sesiones. Tercera sesión: peatón en
+  el borde (30 corridas, ≈ 2,8 h), todavía sin implementar.
 
 ### Fase 6: pendiente
 - Ejecutar la validación (`sweep.py --plan validation`, 2 sesiones) y el análisis preregistrado (H1–H3, sensibilidades).
