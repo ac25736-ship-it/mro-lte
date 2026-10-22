@@ -2,7 +2,8 @@
 
 Redactado el 2026-10-21 y revisado el mismo día (δ y método del intervalo fijados, w separado por tipo de borde; regla de
 decisión conservadora, 10 semillas para las comparaciones principales, T_pp = 1 s, orden de congelamiento; RULE
-redefinida como MRO por umbrales con dos puntos de partida y el escalado de 36.331 como referencia), **antes** de entrenar el modelo y de correr ninguna validación. Cualquier desvío posterior se
+redefinida como MRO por umbrales con dos puntos de partida y el escalado de 36.331 como referencia; especificación
+del ML en §2.2), **antes** de entrenar el modelo y de correr ninguna validación. Cualquier desvío posterior se
 anota en la bitácora con su motivo. Datos de entrenamiento: barrido v1 (tag `barrido-v1`, `data/dataset.csv`).
 
 ## 1. Función de costo y elección de w
@@ -69,12 +70,14 @@ se restablecen y los S1 casi siempre terminan en una caída con nueva conexión.
 | `RULE` (= `RULE-mal`) | Salida de la MRO por umbrales del §2.1 partiendo de **6/0/480**, para cada velocidad (valores de la grilla) | MRO clásica por umbrales, ejecutada offline sobre el barrido v1. **Es la RULE de la comparación principal (H1, H2)** |
 | `RULE-def` | Salida de la misma MRO partiendo de **2/1/480** | Control: se espera que no se mueva. Fuera de H1–H3 |
 | `REF-SS` | 3 / 0 / TTT escalado por estado de movilidad (TS 36.331 `speedStatePars`): normal ×1 (3 km/h) → 480; medium ×0,75 (30 y 45 km/h) → 320; high ×0,5 (60 km/h) → 256 | **Solo referencia descriptiva**: fuera de H1–H3 |
-| `ML` | argmin de la J predicha por velocidad, con w = 0,25 y T_pp = 1 s | Fase 6, modelo entrenado solo con el barrido v1 |
+| `ML` | argmin del P90 de la J predicha por velocidad (§2.2), con w = 0,25 y T_pp = 1 s | Fase 6, modelo entrenado solo con el barrido v1 |
 | `OG1` | 3,5 / 0,5 / 320 (margen de 4 dB, TTT fuera de la grilla) | Fuera de la grilla, centro de la zona segura |
 | `OG2` | 1 / 1,5 / 160 (margen de 2,5 dB) | Fuera de la grilla, en el borde entre la zona de ping-pong y la segura |
 
 - `REF-SS` a 3 km/h coincide con `DEF` y no se corre aparte. `RULE` se corre siempre, aunque coincida con otra
   configuración; en ese caso las corridas se comparten (§6).
+- **Regla de selección del ML:** ver §2.2. Reemplaza la regla anterior (GLM de conteos por corrida y argmin de la J
+  predicha) antes de entrenar ningún modelo; ver la bitácora del 2026-10-21.
 
 ### 2.1 RULE: MRO clásica por umbrales (especificación fija, previa a su ejecución)
 
@@ -148,14 +151,86 @@ regla: una MRO por umbrales no se mueve si la configuración vigente no supera n
 **Salidas guardadas:** `results/mro_rule_trayectorias.csv` (una fila por iteración: punto de partida, velocidad o
 variante, estado, L, P, J y acción) y `results/figs/mro_rule_trayectorias.png`. Para 45 km/h: la interpolación
 (vinculante) y las variantes que usan solo 30 km/h o solo 60 km/h (referencia).
-- **Regla de selección del ML** (fija desde ahora):
-  1. modelo de conteos por borde: GLM de Poisson o binomial para fallos y PP, con covariables margen, offset, TTT,
-     log(velocidad) e interacciones margen × velocidad y TTT × velocidad;
-  2. candidatos: offset y hys en pasos de 0,5 dB en [0, 6] y [0, 3]; TTT ∈ {128, 160, 256, 320, 480, 512, 640};
-  3. se elige el argmin de la J predicha. Ante un empate (diferencia < 0,02), se elige el candidato más alejado de
-     ambas fronteras (máxima distancia en margen a la zona con J predicha > 0,1).
-  
-  Se valida con CV agrupada por borde. A 45 km/h la recomendación sale del modelo, sin datos de esa velocidad.
+
+### 2.2 ML: especificación (fijada antes de entrenar)
+
+**Hipótesis declarada.** RULE se detiene en el **primer** punto sin fallos que encuentra (4/1/480, pegado a la zona de
+HO tardío) porque decide con 1–3 bordes por combinación. El ML comparte información entre configuraciones vecinas, así
+que debería recomendar puntos **más al centro de la zona segura**, a mayor distancia del borde de la zona tardía. Se
+contrasta con la distancia d_late (definida abajo) de cada recomendación y con H1/H2 en la validación.
+
+**Limitación de RULE declarada.** Con 1 borde (3 km/h) o 3 bordes (30/60 km/h) por combinación, las tasas observables
+son 0, 1/3, 2/3 o 1. Por eso umbral_hof = 0,10 y umbral_pp = 0,40 funcionan, en la práctica, como **umbrales de
+tolerancia cero**: un solo HO tardío (o dos PP en 3 bordes) basta para moverse, y cero eventos basta para detenerse.
+
+**Datos.** `data/dataset_edges.csv` (barrido v1): 448 bordes, una fila por borde.
+- **Objetivo 1, HO tardío:** y_late = 1 si n_late + n_early + n_wrong > 0 en el borde. En v1 hay 95 positivos;
+  prematuros y a celda equivocada = 0.
+- **Objetivo 2, ping-pong:** y_pp = n_pp_1s, cantidad de PP con T_pp = 1 s en el borde. En v1: 438 bordes con 0,
+  5 con 1 y 5 con 2.
+- **Variables:** margen = offset + hys (dB), offset (dB), hys (dB), TTT (ms), velocidad (km/h, continua) y
+  tipo de borde (intra = 0, S1 = 1).
+- **Limitación declarada:** el objetivo de PP tiene solo 10 bordes positivos. El término de PP del modelo es débil y
+  su incertidumbre se refleja en el bootstrap.
+
+**Modelos** (hiperparámetros fijos, sin búsqueda; `random_state = 20261021`):
+- **(a) GLM:**
+  - logístico para y_late y Poisson para y_pp;
+  - covariables estandarizadas: margen, offset, TTT, log(velocidad), tipo de borde, margen × log(velocidad) y
+    TTT × log(velocidad). hys no entra como variable aparte, porque es margen − offset (colinealidad perfecta);
+  - penalización L2 con C = 1, porque y_late está casi separado por el margen. Implementación: `LogisticRegression` y
+    `PoissonRegressor(alpha = 1/n)` de scikit-learn 1.9.1.
+- **(b) Gradient boosting con monotonía:**
+  - `HistGradientBoostingClassifier` (y_late) y `HistGradientBoostingRegressor(loss = "poisson")` (y_pp);
+  - restricciones: margen y TTT **no decrecientes** en y_late y **no crecientes** en y_pp; el resto sin restricción;
+  - max_iter = 200, learning_rate = 0,05, max_depth = 3, min_samples_leaf = 20, l2_regularization = 1.
+- **(c) Bosque aleatorio** (comparación):
+  - `RandomForestClassifier` (y_late) y `RandomForestRegressor(criterion = "poisson")` (y_pp);
+  - n_estimators = 500, min_samples_leaf = 5.
+
+**Selección del modelo final** (criterio fijado antes de ver resultados):
+- **Validación cruzada dejando una velocidad fuera** (3 pliegues: 3, 30 y 60 km/h). Se entrena con las otras dos
+  velocidades y se evalúa en la que quedó fuera.
+- **Pérdida por pliegue:** L = log-loss(y_late) + 0,25 · devianza de Poisson media(y_pp). El factor 0,25 es el mismo w
+  de J.
+- **Pérdida del modelo:** media de las 3 L, con igual peso por pliegue.
+- **Se elige la pérdida menor.** Si la diferencia con el siguiente es < 1 % relativo, se elige el más simple en el
+  orden GLM < GB < RF.
+- Se informan la pérdida por pliegue y las dos componentes por separado.
+- Para que la recomendación no viole la física, el modelo final debe ser monótono en margen y TTT en el rango
+  candidato (P(tardío) no decreciente; E[PP] no creciente). Esto se verifica sobre la grilla de candidatos: si el modelo
+  elegido viola la monotonía en más del 5 % de los pares vecinos, se pasa al siguiente modelo por pérdida y se informa.
+- El modelo final se reentrena con las 3 velocidades.
+
+**Recomendación por velocidad v ∈ {3, 30, 45, 60} km/h:**
+- **Candidatos:** solo valores válidos del IE y dentro del rango medido:
+  - offset ∈ {0; 0,5; …; 6} dB y hys ∈ {0; 0,5; …; 3} dB (pasos de 0,5 dB);
+  - TTT ∈ {128, 160, 256, 320, 480, 512, 640} ms (valores de 36.331 entre 128 y 640 ms);
+  - 13 × 7 × 7 = 637 candidatos.
+- **J esperada por borde:** J(c, v) = Σ_tipo π_v(tipo) · [P(tardío | c, v, tipo) + 0,25 · E[PP | c, v, tipo]], con la
+  mezcla de bordes de la validación: π₃(intra) = 1; π_{30,45,60}(intra) = 1/3 y π(S1) = 2/3.
+- **Incertidumbre:** 200 réplicas bootstrap del modelo final. Cada réplica remuestrea los bordes con reemplazo,
+  estratificando por (velocidad, índice de borde), y se reentrena con los mismos hiperparámetros (semilla 20261021).
+- **Recomendación ML:** el argmin del **P90 de J** sobre las 200 réplicas.
+  - Hay empate si el P90 está a ≤ 0,01 del mínimo.
+  - Se desempata por: (i) mayor d_late; (ii) mayor d_pp; (iii) menor |offset − 3| + |hys − 0|; (iv) TTT más cercano a
+    480.
+- **También se informa** el argmin de la **J media** (mismo desempate), sin que entre en la comparación.
+- **Distancias a los bordes** (con el modelo final, predicción media, a la velocidad v y con el mismo TTT):
+  - **d_late** = m_late(TTT) − margen(c), donde m_late(TTT) es el menor margen, entre los candidatos con ese TTT, cuya
+    P(tardío) media ponderada por π_v es ≥ 0,10 (umbral_hof). Si no existe, d_late = 9 − margen(c) y se marca como
+    censurada ("≥").
+  - **d_pp** = margen(c) − m_pp(TTT), donde m_pp(TTT) es el mayor margen con E[PP] ≥ 0,40 (umbral_pp). Si no existe,
+    d_pp = margen(c) y se marca como censurada.
+  - Ambas se informan para ML, RULE-mal, RULE-def y DEF.
+- 45 km/h se predice con velocidad = 45 (continua), sin datos de esa velocidad.
+
+**Salidas:**
+- `results/ml_cv.csv`: pérdidas por modelo y pliegue.
+- `results/ml_recomendaciones.csv`: argmin del P90 y de la media, P90 y media de J, y d_late y d_pp por velocidad,
+  también para las configuraciones de referencia.
+- `results/figs/ml_mapa_j.png`.
+- Código: `analysis/ml_train.py`, commiteado antes de entrenar.
 
 ## 3. Escenarios y semillas
 

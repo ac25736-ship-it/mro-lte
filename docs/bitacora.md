@@ -269,3 +269,13 @@ Primero se agregó a §2.1 el segundo punto de partida y se commiteó `analysis/
   
   La validación con 10 semillas dirá si esa configuración aguanta.
 - **Configuración para la comparación principal (`RULE` = RULE-mal):** 3 km/h 6/0/480; 30, 45 y 60 km/h 4/1/480. **Todavía no está congelada** (falta el ML).
+
+## 2026-10-21 — Especificación del ML (§2.2 del plan), antes de entrenar
+- Se escribió §2.2 de `docs/plan_validacion.md`:
+  - hipótesis (RULE se detiene en el primer punto sin fallos; el ML debería recomendar puntos más al centro) y limitación (los umbrales de RULE equivalen a tolerancia cero con 1–3 bordes);
+  - datos por borde (y_late binario, y_pp = PP de 1 s);
+  - 3 modelos con hiperparámetros fijos: GLM, GB con monotonía y RF;
+  - selección por CV dejando una velocidad fuera, con log-loss + 0,25 · devianza de Poisson;
+  - recomendación por argmin del P90 de J sobre 200 réplicas bootstrap, en 637 candidatos válidos del IE;
+  - distancias d_late y d_pp.
+- **Desvío respecto del preregistro anterior:** la "regla de selección del ML" de §2 (GLM de conteos por corrida y argmin de la J predicha) se reemplazó por §2.2 **antes de entrenar ningún modelo**. Ningún modelo se había ajustado hasta este commit.
