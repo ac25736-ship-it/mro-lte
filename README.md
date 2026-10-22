@@ -54,8 +54,10 @@ sudo env SPEED=60 SEED=1 CROSSINGS=3 RUN=runs/pilot_60 bash scripts/run_traj.sh 
 tmux new -s sweep 'sudo .venv/bin/python orchestrator/sweep.py --plan full 2>&1 | tee runs/sweep_stdout.txt'
 # reanudable: si se corta, relanzar el mismo comando (salta las corridas con done.flag)
 sudo bash scripts/cleanup.sh                                     # si algo quedó colgado
-.venv/bin/python analysis/parse_kpi.py --collect runs/sweep --out data/dataset.csv --edges-out data/dataset_edges.csv
+.venv/bin/python analysis/parse_kpi.py --collect runs/sweep --out data/dataset.csv --edges-out data/dataset_edges.csv --events-out data/dataset_events.csv
 .venv/bin/python analysis/ci_table.py data/dataset.csv
+.venv/bin/python analysis/figs_barrido.py                       # figuras (results/figs) y results/zonas_margen.csv
+bash scripts/decode_a3.sh runs/sweep/<corrida>/enb1_mac.pcap     # A3 emitido por el aire (measConfig)
 ```
 
 ## Convenciones importantes
