@@ -202,7 +202,8 @@ def fig(cand, res, path):
         for sp in ax.spines.values():
             sp.set_visible(False)
     axes[0].set_ylabel("Margen offset + hys (dB)")
-    axes[0].legend(loc="upper left", fontsize=8, frameon=True, framealpha=0.9)
+    h, lab = axes[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="outside lower center", ncol=3, fontsize=9, frameon=False)
     cb = fig.colorbar(im, ax=axes, shrink=0.85, pad=0.01)
     cb.set_label("P90 de J por borde (mín. sobre offset/hys con ese margen)")
     cb.outline.set_visible(False)
