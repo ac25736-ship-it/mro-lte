@@ -327,3 +327,18 @@ Modelo final: **GB**, con un 0,07 % de pares vecinos que violan la monotonía (�
   - El dry-run sin sudo da 220 corridas (185 confirmatorias y 35 exploratorias, ninguna compartida), ≈ 16,6 h.
   - `run_id` ahora formatea los dB con `:g` (3.5 → `o3.5`). Los nombres del barrido v1 no cambian (el dry-run de `full` sigue viendo 192 hechas).
 - **Total recalculado:** 220 corridas ≈ 16,3 h con las duraciones medidas (≈ 16,8 h con reintentos), en 2 sesiones. **No se lanzó nada.**
+
+## 2026-10-21 — Prueba corta del modo `validation` (2 corridas reales, borradas después)
+- Commit `99193ad`, como root, 22:44–22:51.
+  - **Confirmatoria:** `--arm confirmatorio --only-speed 60 --limit 2`, con `runs/STOP` creado a los 60 s. Corrió `v60_o3_h0_t480_s1001` (DEF), OK en 211 s, y después **paró limpio** sin empezar la segunda ("parada limpia (runs/STOP): 1/2 hechas").
+  - **Exploratoria:** `v60_o3_h1_t160_s1001` (ML-robusto), OK en 211 s.
+- **Verificado:**
+  - `done.flag` en las dos;
+  - `validation.json` y `sweep_log.jsonl` con commit, brazo y configuración;
+  - todos los archivos de `runs/validation` con dueño `alex`;
+  - sin procesos srs*, broker, reproductor, tshark ni iperf3, y sin netns;
+  - `parse_kpi.py` lee las corridas (3 HO limpios en cada una);
+  - A3 por el aire en la exploratoria: 3 dB (IE 6), 1 dB (IE 2), ms160. El TTT 160, que no estaba en la grilla del barrido, se emite bien.
+  - Con `runs/STOP` presente al lanzar, no corre nada.
+- Las 2 corridas y su log **se borraron** (`runs/validation` eliminado), para que la validación arranque limpia y todas sus corridas salgan del mismo commit.
+- **No probado en real:** 45 km/h. La trayectoria se genera (3 bordes, ±350 m, ≈ 240 s), pero la primera corrida a 45 km/h será la de la validación.
