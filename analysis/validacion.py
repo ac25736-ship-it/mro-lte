@@ -100,8 +100,8 @@ def t_ci(d):
     return mu - h, mu + h
 
 
-def compare(J, cfg, a, b, speeds, family):
-    """D pareada por semilla en cada velocidad de `speeds` (o el agregado si son varias)."""
+def compare(J, cfg, a, b, speeds, family, delta=DELTA):
+    """D pareada por semilla en cada velocidad de `speeds` (o el agregado si son varias); no inferioridad con `delta`."""
     rng = np.random.default_rng(SEED)
     D = {}
     # agregado: semillas comunes a todas las velocidades (10 en el confirmatorio; 5 en ML-robusto, que a 3 km/h tiene 5)
@@ -127,9 +127,9 @@ def compare(J, cfg, a, b, speeds, family):
         tlo = thi = mean
     up = max(bhi, thi)
     p_menor, p_mayor = sign_test(dsign)
-    p_ni, _ = sign_test(dsign - DELTA)
+    p_ni, _ = sign_test(dsign - delta)
     return dict(familia=family, A=a, B=b, velocidad=label, n_semillas=n, D_media=mean, boot_lo=blo, boot_hi=bhi,
-                t_lo=tlo, t_hi=thi, lim_sup_conservador=up, no_inferior=up <= DELTA, superior=up < 0,
+                t_lo=tlo, t_hi=thi, lim_sup_conservador=up, no_inferior=up <= delta, superior=up < 0,
                 p_signos_A_menor=p_menor, p_signos_A_mayor=p_mayor, p_signos_no_inf=p_ni,
                 n_D_neg=int((dsign < 0).sum()), n_D_cero=int((dsign == 0).sum()), n_D_pos=int((dsign > 0).sum()))
 
