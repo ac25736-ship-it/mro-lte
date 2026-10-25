@@ -342,3 +342,60 @@ Modelo final: **GB**, con un 0,07 % de pares vecinos que violan la monotonía (�
   - Con `runs/STOP` presente al lanzar, no corre nada.
 - Las 2 corridas y su log **se borraron** (`runs/validation` eliminado), para que la validación arranque limpia y todas sus corridas salgan del mismo commit.
 - **No probado en real:** 45 km/h. La trayectoria se genera (3 bordes, ±350 m, ≈ 240 s), pero la primera corrida a 45 km/h será la de la validación.
+
+## 2026-10-25 — Análisis preregistrado de la validación (Fase 6)
+- **Datos:** `parse_kpi.py --collect runs/validation` → `data/validation.csv` (220 corridas), `data/validation_edges.csv`
+  (570 bordes) y `data/validation_events.csv`. Los conteos por borde y por corrida coinciden en las 220; 0 eventos
+  `unknown`, 0 eventos de tránsito. Todas del commit `5a8f215`.
+- **Código:** `analysis/validacion.py` (§4, §5, §7 y §8 del plan). Reconstruye las 200 réplicas del GB por tipo de borde
+  (caché en `runs/ml_boot_por_tipo.npz`) y verifica que reproducen `results/ml_recomendaciones.csv` antes de usarlas.
+- **Salidas:** `results/validacion_{tabla,comparaciones,h3,sensibilidad,region}.csv`, `results/validacion_resumen.txt`,
+  `results/figs/validacion_diferencias.png`.
+
+**Resultado primario (w = 0,25, T_pp = 1 s, δ = 0,10, límite superior conservador = máx(bootstrap, t)):**
+- **H1 se cumple.** Límite superior de ML − DEF: 0 / 0 / 0,093 (3 / 30 / 60 km/h); de ML − RULE-mal: 0 / 0,033 / 0,025.
+  A 60 km/h, frente a DEF, el margen es estrecho (0,093 frente a 0,10).
+- **H2 se cumple** (45 km/h): ML − DEF 0,042; ML − RULE-mal 0,020.
+- **H3 se cumple** (8/8), pero **es una prueba débil**: OG1 y OG2 no tuvieron ningún fallo ni PP de 1 s, y el
+  modelo predice J ≈ 0 (IP 95 % [0; 0,017]). Solo confirma que el modelo no predice problemas donde no los hay.
+- **Superioridad (exploratoria):** solo ML < RULE-mal en el agregado 3/30/60 (D = −0,143; límite superior −0,008).
+  Frente a DEF no hay superioridad en ninguna velocidad.
+
+**Lo que se ve en los datos:**
+- RULE-mal (fuera de la meseta en las 4 velocidades) es la única configuración con fallos sistemáticos:
+  4 / 5 / 7 HO tardíos a 30 / 45 / 60 km/h (fallos por borde: 0,13 / 0,17 / 0,23). A 3 km/h (6/0/480), 0 fallos.
+- **Dos cortes largos con RULE-mal** (72,7 s en `v30_o4_h1_t480_s1004` y 58,9 s en `v60_o4_h1_t480_s1006`):
+  es el mismo patrón que el corte de 54 s del barrido v1 (restablecimiento aceptado en el eNB destino de un HO S1 y
+  después la caída). Con eso, la interrupción de RULE-mal es de ≈ 2,1–2,5 s por borde. J no lo refleja (un fallo
+  pesa 1).
+- DEF tuvo 2 tardíos a 60 km/h (J = 0,067); RULE-def, 1 a 60 km/h. Las configuraciones dentro de la meseta no
+  tuvieron fallos fuera de esos tres.
+- ML (2/0/160) a 45 y 60 km/h: 0 fallos, pero 2 y 4 PP de 1 s (9 y 13 con 2 s; 21 y 28 con 5 s). Era lo esperado:
+  está a 0,5 dB del borde de ping-pong. ML-robusto: 0 fallos y 0 PP de 1 s en todas las velocidades.
+- **Oscilación lenta a 3 km/h con el ML (0/0/640):** 5 HO por borde (de 1 a 13 por corrida), con intervalos de
+  5–18 s entre HO. Casi ninguna cuenta como PP (0 con 1 y 2 s; 3 con 5 s), así que J no la ve. La interrupción es de
+  362 ms por borde, frente a 145 ms con DEF. Esto **corrige en parte la limitación declarada en §3**: a 3 km/h sí se
+  observa ida y vuelta, pero con períodos más largos que cualquier T_pp del plan.
+
+**Sensibilidad (no cambia el resultado primario; se informa por §7):**
+- w = 0,1: H1 y H2 se cumplen. Con **w = 0,5, H1 falla** (60 km/h, ML − DEF 0,169); con w = 1 fallan H1 y H2.
+- **J_sep (w_intra = 0,75, w_S1 = 0,25, variante preregistrada): H1 falla** a 60 km/h (ML − DEF 0,123); H2 se cumple.
+  En la grilla 4 × 4, H1 solo se cumple con w_intra ≤ 0,25 y w_S1 ≤ 0,25, o con w_intra = 0,5 y w_S1 = 0,1.
+- T_pp = 2 s y 5 s: fallan H1 y H2 (el ML acumula PP lentos).
+- La recomendación del ML no cambia a 30, 45 ni 60 km/h con ningún w ni w_sep (2/0/160). A 3 km/h, sí:
+  1/0/320 con w = 0,1 y 2/0/320 con w ≥ 0,5.
+- **Lectura:** el ML principal es no inferior **solo** con el peso preregistrado del ping-pong (w ≤ 0,25) y T_pp = 1 s.
+  Coincide con la "interpretación preregistrada del peso w" (§5): el ML gana su margen acercándose al borde de PP.
+  ML-robusto no tiene esa debilidad en estos datos (exploratorio).
+
+**Forma de la región segura:** se confirma de manera cualitativa. Todas las configuraciones dentro de la meseta tienen
+J ≤ 0,067; RULE-mal, fuera de la meseta, tiene J de 0,13–0,23 a 30/45/60 km/h. A 3 km/h la meseta no discrimina
+(0 fallos en todas).
+
+**Desvíos de este análisis** (anotados en el plan, §8):
+- Construcción del intervalo de predicción de H3: el plan no la especificaba. Se fijó **después de ver los datos**:
+  por réplica bootstrap del GB se simulan los bordes de esas corridas (y_late ~ Bernoulli, y_pp ~ Poisson; 200 × 50
+  simulaciones).
+- Agregado de ML-robusto: se usan las 5 semillas comunes a 3, 30 y 60 km/h (a 3 km/h tiene 5).
+- Interrupción por borde: un mismo hueco de ping que toca dos eventos seguidos (RLF + RLF o HO + RLF) se cuenta una
+  vez. Con parse_kpi tal cual, los dos cortes largos se sumaban dos veces.

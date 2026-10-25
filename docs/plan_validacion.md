@@ -388,6 +388,7 @@ velocidad. Si el ML queda peor que DEF (H1 falla), se informa así.
 |---|---|---|---|
 | 2026-10-21 | §2.2 reemplazó la regla de selección del ML de §2 | Antes de entrenar ningún modelo | Ninguno (no se había visto ningún resultado del ML) |
 | 2026-10-21 | **Brazo exploratorio ML-robusto** | **Después** de ver las recomendaciones del ML principal (2/0/160, a 0,5 dB del borde de PP a 30 y 45 km/h) y **antes** de cualquier dato de validación | **Ninguno sobre las conclusiones confirmatorias.** Sus resultados son exploratorios |
+| 2026-10-25 | Construcción del intervalo de predicción de H3 (no especificada): simulación de los bordes por réplica bootstrap del GB (Bernoulli/Poisson). Agregado de ML-robusto con las 5 semillas comunes. Interrupción por borde sin contar dos veces un mismo hueco | **Después** de ver los datos de validación | H3 se cumple igual con cualquier IP que incluya J = 0 (OG1 y OG2 sin eventos); el resto no toca H1/H2 |
 
 **ML-robusto (exploratorio).**
 - Usa el **mismo GB** ya entrenado (`analysis/ml_robusto.py` lo reconstruye con los mismos datos, hiperparámetros y
