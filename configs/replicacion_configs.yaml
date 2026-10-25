@@ -15,6 +15,7 @@ objective:
   ho_margin: 0.5             # R2 (secundaria): HO/borde(ML-robusto) − HO/borde(DEF) ≤ 0,5
 seeds:
   rep: [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010]
+  peaton: [3001, 3002, 3003, 3004, 3005]   # §9 (agregado después del tag)
 arms:
   replicacion:
     trajectory: {mode: corredor}   # misma geometría que la validación (45 km/h: 3 bordes, ±350 m)
@@ -33,3 +34,15 @@ arms:
         30: {offset_db: 3, hys_db: 1.5, ttt_ms: 160}
         45: {offset_db: 3, hys_db: 1.5, ttt_ms: 160}
         60: {offset_db: 3, hys_db: 1, ttt_ms: 160}
+  # -------------------------------------------------------------------------------------------------------------
+  # PEATÓN EN EL BORDE (plan §9, diseño mínimo; agregado después del tag replicacion-congelada, sección aditiva).
+  # Solo descriptivo (sin hipótesis). Margen = offset (hys = 0) con TTT 160, más DEF y el ML principal a 3 km/h.
+  peaton:
+    trajectory: {mode: borde, amp_m: 25, dwell_s: 300}
+    configs:
+      M0: {seeds: peaton, speeds_run: [3], 3: {offset_db: 0, hys_db: 0, ttt_ms: 160}}
+      M1: {seeds: peaton, speeds_run: [3], 3: {offset_db: 1, hys_db: 0, ttt_ms: 160}}
+      M2: {seeds: peaton, speeds_run: [3], 3: {offset_db: 2, hys_db: 0, ttt_ms: 160}}
+      M3: {seeds: peaton, speeds_run: [3], 3: {offset_db: 3, hys_db: 0, ttt_ms: 160}}
+      DEF: {seeds: peaton, speeds_run: [3], 3: {offset_db: 3, hys_db: 0, ttt_ms: 480}}
+      ML: {seeds: peaton, speeds_run: [3], 3: {offset_db: 0, hys_db: 0, ttt_ms: 640}}
