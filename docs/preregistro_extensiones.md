@@ -1,7 +1,7 @@
 # Pre-registro de extensiones: velocidades altas y escenarios urbanos
 
-**Estado:** BORRADOR v2 — pendiente de aprobación del grupo (quedan las decisiones `[DECIDIR]` de §9)
-**Fecha de redacción:** 25 de octubre de 2026 (v1: Alex; v2: revisión con datos del repo)
+**Estado:** v3 — decisiones de §9 tomadas; código de §7 escrito y probado con datos sintéticos. Falta el tag.
+**Fecha de redacción:** 25 de octubre de 2026 (v1: Alex; v2: revisión con datos del repo; v3: decisiones y código)
 **Rama:** `alex/decision-r1`
 **Tag al aprobar:** `prereg-extensiones-v1`
 
@@ -96,13 +96,13 @@ ningún KPI de movilidad (HO, HOF, PP, J)** durante el piloto.
    3. menor |offset − 3| + hys;
    4. TTT más cercano a 480.
 
-   `[DECIDIR 1]`
+   Es la regla que se está replicando (§10). El ML principal resultó frágil frente a w y T_pp (decisión 1, §9).
 4. **Configuración RULE:** la MRO por umbrales de `plan_validacion.md` §2.1, sin cambios (umbrales 0,10 y 0,40, paso,
    orden, parada y 20 iteraciones). Se ejecuta offline sobre el barrido de cada condición, partiendo de **RULE-def
    (2/1/480)**, el estado de la grilla equivalente a DEF. En estas condiciones DEF sí falla, así que la regla debería
    moverse.
 5. **Una etapa confirmatoria** con tres brazos (ML, DEF y RULE), 10 semillas por condición (§6) y CRN entre brazos.
-   `[DECIDIR 2]`
+   Si ML o RULE coinciden con DEF en una condición, la corrida se comparte y D = 0 (decisión 2, §9).
 
 Las configuraciones ML y RULE de cada condición se congelan en `configs/extensiones_configs.yaml` con el tag
 `extensiones-configs` **antes** de la etapa confirmatoria.
@@ -128,8 +128,10 @@ ventana de ±200 m.
 
 Definiciones (para implementarlas sin ambigüedad):
 - **B1:** en cada borde, la celda de origen (la servidora antes del borde) pierde Δ dB de forma lineal a lo largo de L
-  m, empezando `[DECIDIR 3: 0 m / 50 m]` antes del punto de igualdad de RSRP entre origen y destino (calculado como en
-  el modo `borde`). La atenuación se mantiene hasta el final de la ventana. La celda de destino no cambia.
+  m, empezando **en el punto de igualdad de RSRP** entre origen y destino (calculado como en el modo `borde`, sin el
+  efecto de la esquina; decisión 3, §9). La atenuación se aplica a la celda **virtual** de origen y se mantiene hasta
+  el final de la trayectoria: el sitio que quedó detrás de la esquina no vuelve, y así no hay un salto de vuelta. La
+  celda de destino no cambia.
   - Las intensidades se ordenan de la más suave a la más fuerte: primero por Δ y, a igual Δ, primero la caída más
     gradual (L mayor).
 - **B2:** en cada borde, el UE se detiene Tp segundos en el punto de igualdad de RSRP y después sigue a la misma
@@ -179,7 +181,7 @@ confirmatoria con los tres brazos.
     20261021) y el IC t pareado (gl = n − 1), que degenera en la media si d es constante;
   - el p unilateral exacto de la permutación de signos, `p_signos_A_menor` (2^n permutaciones).
 - **Superioridad (HA1, HB1, HA2, HB2):** se cumple si el **p de la permutación de signos, ajustado por Holm dentro de
-  la familia, es < 0,05**. El límite superior conservador se informa al lado. `[DECIDIR 4]`
+  la familia, es < 0,05**. El límite superior conservador se informa al lado (decisión 4, §9).
   - Motivo: Holm necesita un p por hipótesis, y `compare()` calcula los IC a un nivel fijo del 95 %. El p de signos es
     exacto y no supone normalidad.
   - Potencia mínima que esto implica: si solo k semillas tienen d ≠ 0 y todas favorecen a ML, el menor p posible es
@@ -190,7 +192,8 @@ confirmatoria con los tres brazos.
   Una condición descartada en el piloto o en la calibración no entra en la familia.
 - **No inferioridad (HB3):** se cumple si el límite superior conservador es **≤ δ = 0,10**. Es la misma regla de R1,
   inclusiva en el empate; la v1 decía "< δ" y se corrigió. Sin corrección por multiplicidad.
-- **Robustez a w:** la superioridad de HA1 y HB1 se informa también con w = 0,5, el valor del E1. `[DECIDIR 5]`
+- **Robustez a w:** la superioridad de HA1 y HB1 se informa también con w = 0,5, el valor del E1, con el mismo Holm.
+  **Solo se informa;** no es criterio (decisión 5, §9).
 - **Semillas:** 10 por condición y brazo en la etapa confirmatoria.
 - **Semillas incompletas:** si a una condición le quedan menos de 5 semillas completas en los tres brazos, las
   hipótesis de esa condición cuentan como **no cumplidas** (misma regla que D1). Para Holm, su p vale 1.
@@ -223,7 +226,7 @@ reanuda con el mismo comando.
 | Calibración de la extensión B | 4101–4110 |
 | Barridos de las extensiones (una por condición, CRN) | A90 = 5001, A120 = 5002; B1/B2/B3 a 3 km/h = 5011/5012/5013; a 30 km/h = 5021/5022/5023 |
 | Etapa confirmatoria de las extensiones | 6001–6010 |
-| Reservadas (por si el grupo elige las dos etapas en `[DECIDIR 2]`) | 7001–7010 |
+| Reservadas (no se usan en este preregistro) | 7001–7010 |
 
 ## 7. Requisitos previos (antes del tag)
 
@@ -234,13 +237,22 @@ reanuda con el mismo comando.
   en el piloto A (§2.2); el piloto de 60 km/h dio 0 pasos atrasados.
 - [x] **Peatón de §9.1:** σ = 6 dB, d_corr = 50 m, ρ_site = 0,5, vaivén de ±25 m a 3 km/h durante 300 s, centrado en el
   cruce R_C1 = R_C2 más cercano a 500 m.
-- [ ] **Código** (commiteado antes del tag; el modo corredor debe seguir **idéntico byte a byte**, comprobado con
-  `cmp` como en §9.1):
-  - `trajectory.py`: modos o parámetros para B1 (Δ, L) y B2 (Tp);
-  - `run_traj.sh`: pasar `SIGMA`, `DCORR`, `DROP_DB`, `DROP_M` y `PAUSE_S` (hoy no pasa σ ni d_corr);
-  - `sweep.py`: planes `ext_piloto`, `ext_calib` (con parada en la primera intensidad que cumple), `ext_barrido` y
-    `ext_confirm`, que se niegan a correr si el YAML congelado difiere de su tag;
-  - `analysis/extensiones.py`: §4, probado solo con datos sintéticos.
+- [x] **Código** (commiteado antes del tag):
+  - `configs/extensiones.yaml`: condiciones, candidatos en orden, semillas, objetivo y recorte. Las secciones
+    `calibrated` y `confirm` empiezan en null y se congelan con sus tags.
+  - `orchestrator/trajectory.py`: `drop_db`/`drop_m` (B1) y `pause_s` (B2) en el modo corredor. Con los valores por
+    defecto, el CSV del corredor (3/30/45/60 km/h) y el del modo `borde` son **idénticos byte a byte** a los de antes
+    (`cmp`); el JSON solo suma los 3 parámetros.
+  - `scripts/run_traj.sh`: `ESC`, `SIGMA_DB`, `DCORR_M`, `DROP_DB`, `DROP_M` y `PAUSE_S`. Solo con `ESC` se agregan
+    al `params.json` (las corridas de §10 no cambian de formato).
+  - `orchestrator/sweep.py`: planes `ext_piloto`, `ext_calib` (en orden y con parada en la primera intensidad que
+    cumple, reanudable), `ext_barrido` y `ext_confirm`, y `--write-calibrated`. Cada plan comprueba que sus secciones
+    coincidan con las de su tag. El dry-run de `full`, `mini`, `validation` y `replicacion` sale idéntico al de antes.
+  - `analysis/extensiones.py` (§4 y §5) y `analysis/extensiones_sintetico.py` (9 casos de resultado conocido: Holm,
+    n < 5, HB3, D = 0 compartida; todos OK).
+- [ ] **Antes de ver los datos del barrido** (antes del tag `extensiones-configs`): un script de reentrenamiento que
+  extienda `ml_train.py` y `ml_robusto.py` a las condiciones nuevas, más la ejecución de `mro_rule.py` sobre cada
+  barrido, commiteados antes de que termine `ext_barrido`.
 - [ ] **Si se usan dos laptops:** cada condición completa (las 64 combinaciones o los 3 brazos × 10 semillas) se corre
   en una sola máquina, para no mezclar máquinas dentro de un par CRN, y el host se anota en `params.json`.
 
@@ -270,24 +282,24 @@ replicación (80 corridas ≈ 6,2 h). Corredor: 3 km/h ≈ 6,7 min, 30 km/h ≈ 
   1. El barrido B se reduce al escenario con más eventos de DEF en la calibración. Si empatan, al primero de la tabla.
   2. El barrido B usa la mitad de la grilla: las 32 combinaciones con i_offset + i_hys + i_TTT par, donde i es la
      posición (0–3) de cada valor en su lista. Es un tablero de ajedrez: cada valor de cada parámetro aparece 8 veces
-     y cada par de valores de dos parámetros, 2 veces. El ML predice el resto, que es el argumento del 50 % del E1.
-     `[DECIDIR 6: confirmar la media grilla o elegir otra]`
+     y cada par de valores de dos parámetros, 2 veces. El ML predice el resto, que es el argumento del 50 % del E1
+     (decisión 6, §9). Se activa con `recorte.half_grid_b: true` en `configs/extensiones.yaml`.
 
-## 9. Decisiones que faltan antes de aprobar
+## 9. Decisiones (tomadas el 2026-10-25, antes de correr nada)
 
-1. **Brazo ML:** ¿la regla de ML-robusto (recomendada: es la que se está replicando, y el ML principal resultó frágil
-   frente a w y T_pp) o la del ML principal de §2.2?
-2. **Etapas:** ¿una sola etapa confirmatoria (recomendada: todo queda preregistrado antes de elegir las configuraciones,
-   así que no hay elección a posteriori que replicar; ahorra ≈ 19 h) o validación + replicación como en la v1?
-3. **B1:** ¿dónde empieza la caída: en el punto de igualdad de RSRP (0 m) o 50 m antes?
-4. **Superioridad:** ¿Holm sobre el p exacto de signos (recomendado) o IC de Bonferroni (hace falta otro nivel de
-   bootstrap)?
-5. **w = 0,5:** ¿solo se informa (recomendado: el plan fijó w = 0,25 como primario) o la superioridad debe cumplirse
-   con w = 0,25 **y** con w = 0,5 (más estricto y más cercano al E1)?
-6. **Media grilla** del recorte de §8.
+1. **Brazo ML: la regla de ML-robusto.** Es la que se está replicando, y el ML principal resultó frágil frente a w y
+   T_pp.
+2. **Una sola etapa confirmatoria.** Todo queda preregistrado antes de elegir las configuraciones, así que no hay una
+   elección a posteriori que replicar. Ahorra ≈ 19 h.
+3. **B1: la caída empieza en el punto de igualdad de RSRP (0 m).** Es el caso más exigente para el A3, porque la
+   caída llega antes de que se cumpla el offset, y el punto ya se calcula en el código.
+4. **Superioridad: Holm sobre el p exacto de signos.** `compare()` ya lo calcula; un IC de Bonferroni exigiría otro
+   nivel de bootstrap.
+5. **w = 0,5: solo se informa.** El plan fijó w = 0,25 como primario (§1), y R1 ya exige w = 0,5 para ML-robusto.
+6. **Recorte a media grilla:** el tablero de ajedrez de §8.
 
-Al aprobar: registrar en `docs/bitacora.md`, crear el tag `prereg-extensiones-v1` y recién después lanzar la
-replicación congelada.
+**Aprobación:** registrar en `docs/bitacora.md`, crear el tag `prereg-extensiones-v1` sobre el commit que contiene
+este texto y recién después lanzar la replicación congelada.
 
 ## Cambios respecto de la v1
 
