@@ -1,0 +1,14 @@
+caso                                        n  D_media  boot_hi     t_hi lím. sup.  no_inferior
+todo 0 (10 semillas)                       10    0.000   0.0000   0.0000    0.0000  True
+1 fallo de más a 3 km/h (1 borde)          10    0.100   0.3000   0.3262    0.3262  False
+1 PP de más a 3 km/h (w = 0,25)            10    0.025   0.0750   0.0816    0.0816  True
+1 fallo de más en 3 bordes                 10    0.033   0.1000   0.1087    0.1087  False
+1 fallo de más y 1 de menos (3 bordes)     10    0.000   0.1000   0.1124    0.1124  False
+3 PP de más en 3 bordes (w = 0,25)         10    0.025   0.0500   0.0538    0.0538  True
+1 PP de más en 3 bordes (w = 0,5)          10    0.017   0.0500   0.0544    0.0544  True
+n = 1 (9 semillas excluidas)                1    0.500   0.5000   0.5000    0.5000  False
+n = 2, D = 0                                2    0.000   0.0000   0.0000    0.0000  True
+n = 2, una positiva                         2    0.150   0.3000   2.0559    2.0559  False
+n = 0 (velocidad sin corridas)              0 ERROR ZeroDivisionError: division by zero
+D constante = δ                            10    0.100   0.1000   0.1000    0.1000  True
+D media = δ                                10    0.100   0.1300   0.1377    0.1377  False
