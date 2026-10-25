@@ -14,8 +14,10 @@ Entrada: data/validation.csv, data/validation_edges.csv y data/validation_events
   semilla que ml_train.py; por réplica se simulan los bordes de esas corridas con y_late ~ Bernoulli, y_pp ~ Poisson).
 - Sensibilidad: w ∈ {0,1; 0,25; 0,5; 1}, w separado por tipo de borde (0,75/0,25 y la grilla 4 × 4) y T_pp = 2 y 5 s.
 - Exploratorio (§8): ML-robusto − DEF, − RULE-mal y − ML. Descriptivo: ML − OG1/OG2, RULE-def, REF-SS.
+- Secundarias post-preregistro (descriptivas, no tocan H1–H3): HO por borde e interrupción total por borde, con IC
+  bootstrap por semilla.
 
-Salidas: results/validacion_*.csv, results/validacion_resumen.txt, results/figs/validacion_diferencias.png
+Salidas: results/validacion_*.csv, results/validacion_resumen.txt, results/figs/validacion_{diferencias,secundarias}.png
 Uso: validacion.py
 """
 import itertools
@@ -174,6 +176,88 @@ def describe(r, ev, cfg):
             row["interrupcion_ho_mediana_ms"] = gev[gev.event == "ho"].gap_ms.median()
             rows.append(row)
     return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------- métricas secundarias (post-preregistro)
+def per_run_secondary(r, ev):
+    """HO por borde e interrupción total por borde (ms) de cada corrida, indexadas por key. Interrupción = suma de los
+    huecos de ping de los eventos en ventana (HO y RLF, cortes largos incluidos), sin contar dos veces un mismo hueco."""
+    w = ev[ev.in_win].drop_duplicates(["run_id", "gap_ms"])
+    gap = w.groupby("key").gap_ms.sum()
+    ne = pd.Series(r.n_edges.values, index=r.key)
+    return pd.DataFrame({"ho_borde": pd.Series((r.n_ho_ok / r.n_edges).values, index=r.key),
+                         "interrupcion_ms_borde": gap.reindex(ne.index, fill_value=0.0) / ne})
+
+
+def boot_mean_ci(x, rng):
+    x = np.asarray(x, float)
+    b = rng.choice(x, size=(B, len(x)), replace=True).mean(axis=1)
+    return x.mean(), *np.quantile(b, [0.025, 0.975])
+
+
+def secondary(r, ev, cfg):
+    """Media por semilla e IC bootstrap por semilla (B = 10 000, percentiles) de cada métrica, por configuración y
+    velocidad; y diferencia pareada con DEF en las semillas comunes (descriptiva)."""
+    s = per_run_secondary(r, ev)
+    rows = []
+    for name, c in cfg.items():
+        for v in SPEEDS:
+            if v not in c:
+                continue
+            keys = runs_of(cfg, name, v)
+            row = dict(config=name, brazo=c["arm"], velocidad=v, n_semillas=len(keys))
+            for met in s.columns:
+                rng = np.random.default_rng(SEED)
+                row[met], row[f"{met}_lo"], row[f"{met}_hi"] = boot_mean_ci(s.loc[keys, met], rng)
+                row[f"{met}_max_corrida"] = s.loc[keys, met].max()
+                if name != "DEF":
+                    common = sorted(set(cfg[name][v][1]) & set(cfg["DEF"][v][1]))
+                    d = s.loc[runs_of(cfg, name, v, common), met].values - s.loc[runs_of(cfg, "DEF", v, common), met].values
+                    rng = np.random.default_rng(SEED)
+                    row[f"{met}_D_DEF"], row[f"{met}_D_DEF_lo"], row[f"{met}_D_DEF_hi"] = boot_mean_ci(d, rng)
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def figure_secondary(sec, path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    INK, INK2, GRID, SURF = "#0b0b0b", "#5f5f5c", "#d9d9d6", "#fcfcfb"
+    # categóricos 1–6 en orden fijo (DEF, RULE-mal y ML con el mismo color que validacion_diferencias.png)
+    COL = {"DEF": "#2a78d6", "RULE-mal": "#eb6834", "ML": "#1baf7a", "ML-robusto": "#eda100", "OG1": "#e87ba4",
+           "OG2": "#008300"}
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5.6), sharey=True, constrained_layout=True)
+    mets = [("ho_borde", "HO exitosos por borde", False), ("interrupcion_ms_borde", "Interrupción total por borde (ms, escala log)", True)]
+    for ax, (met, xl, log) in zip(axes, mets):
+        for j, name in enumerate(COL):
+            for k, v in enumerate(SPEEDS):
+                rr = sec[(sec.config == name) & (sec.velocidad == v)]
+                if rr.empty:
+                    continue
+                rr = rr.iloc[0]
+                y = k + (j - (len(COL) - 1) / 2) * 0.13
+                ax.plot([rr[f"{met}_lo"], rr[f"{met}_hi"]], [y, y], color=COL[name], lw=2, solid_capstyle="round")
+                ax.plot(rr[met], y, "o", color=COL[name], markersize=6, markeredgecolor=SURF,
+                        label=name if k == 0 and met == "ho_borde" else None)
+        if log:
+            ax.set_xscale("log")
+            ticks = [50, 100, 300, 1000, 3000, 10000]
+            ax.set_xticks(ticks, [f"{t:,}".replace(",", " ") for t in ticks])
+            ax.minorticks_off()
+        ax.set_yticks(range(len(SPEEDS)), [f"{v} km/h" for v in SPEEDS])
+        ax.set_ylim(len(SPEEDS) - 0.5, -0.5)
+        ax.set_xlabel(xl, color=INK2)
+        ax.grid(axis="x", color=GRID, lw=0.6)
+        ax.tick_params(colors=INK2, length=0, which="both")
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+    fig.suptitle("Métricas secundarias (descriptivas, post-preregistro): media por semilla e IC 95 % bootstrap",
+                 x=0.01, ha="left", fontsize=11, color=INK)
+    h, lab = axes[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="outside lower center", ncol=6, fontsize=9.5, frameon=False, labelcolor=INK)
+    fig.savefig(path, dpi=200, facecolor=SURF)
+    plt.close(fig)
 
 
 # ---------------------------------------------------------------- modelo: réplicas por tipo de borde
@@ -368,6 +452,9 @@ def main():
          "pp1"]].to_csv(ROOT / "results/validacion_region.csv", index=False, float_format="%.4f")
 
     figure(comp, ROOT / "results/figs/validacion_diferencias.png")
+    sec = secondary(r, ev, cfg)
+    sec.to_csv(ROOT / "results/validacion_secundarias.csv", index=False, float_format="%.4f")
+    figure_secondary(sec, ROOT / "results/figs/validacion_secundarias.png")
 
     # 5. resumen
     fmt = dict(display_width=220, max_columns=40)
@@ -391,6 +478,14 @@ def main():
         out.append(f"H3: {'SE CUMPLE' if H3 else 'NO SE CUMPLE'} ({int(h3t.dentro.sum())}/{len(h3t)} dentro)")
         out.append("\n== Sensibilidad (w, T_pp, w por tipo de borde)")
         out.append(sens.to_string(index=False))
+        out.append("\n== Métricas secundarias — DESCRIPTIVAS, agregadas DESPUÉS del preregistro (no cambian H1–H3)")
+        out.append("HO exitosos por borde e interrupción total por borde (ms; huecos de ping de HO y RLF en ventana, "
+                   "cortes largos incluidos). Media por semilla, IC 95 % bootstrap por semilla (B = 10 000) y "
+                   "diferencia pareada con DEF en las semillas comunes.")
+        out.append(sec[["config", "velocidad", "n_semillas", "ho_borde", "ho_borde_lo", "ho_borde_hi", "ho_borde_D_DEF",
+                        "ho_borde_D_DEF_lo", "ho_borde_D_DEF_hi", "interrupcion_ms_borde", "interrupcion_ms_borde_lo",
+                        "interrupcion_ms_borde_hi", "interrupcion_ms_borde_max_corrida", "interrupcion_ms_borde_D_DEF",
+                        "interrupcion_ms_borde_D_DEF_lo", "interrupcion_ms_borde_D_DEF_hi"]].to_string(index=False))
         out.append("\n== Recorrido de RULE (results/mro_rule_trayectorias.csv, filas finales)")
         rt = pd.read_csv(ROOT / "results/mro_rule_trayectorias.csv")
         out.append(rt[rt.vinculante.astype(str) == "True"].groupby(["inicio", "speed_kmh"]).tail(1)
