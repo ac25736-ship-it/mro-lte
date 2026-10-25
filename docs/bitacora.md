@@ -435,3 +435,34 @@ J ≤ 0,067; RULE-mal, fuera de la meseta, tiene J de 0,13–0,23 a 30/45/60 km/
 - `scripts/avance_validacion.sh` acepta el plan como argumento (`replicacion`).
 - **No probado en real:** el modo borde con srsRAN (no se lanzó nada). Antes de la sesión larga conviene una corrida
   corta del peatón con `--arm peaton --limit 1` (≈ 6 min).
+
+## 2026-10-25 — Decisión sobre R1 (HANDOFF §1) y preregistro de extensiones (borrador)
+- **R1 (§10, sin editar §10 ni el código):** se adoptan D1, D2, D3 y D5 de `docs/propuesta_decision_R1.md`.
+  - D1: una velocidad con < 5 semillas completas cuenta como condición no cumplida. Evita el `ZeroDivisionError` de
+    `compare()` con n = 0 y el "cumplimiento" trivial con n = 2.
+  - D2: fallo = tardío + prematuro + a celda equivocada, como en el código; `rlf_otro` aparte.
+  - D3: lectura fijada antes de ver los datos. Si R1 falla, se informa con el número de eventos y no se repite.
+  - D5: DEF = 3/0/480 dB reales (`a3_offset = 6` del IE).
+  - D4 (no inferioridad + región segura frente al "reducir" del E1) queda sustituida por las extensiones.
+  - Casos límite con datos sintéticos (`analysis/r1_casos_limite.py`): un solo fallo neto de más, o un fallo de cada
+    configuración en semillas distintas, alcanza para que R1 no se cumpla.
+- **`docs/preregistro_extensiones.md` (v2, borrador):** A = 90/120 km/h; B = esquina, parada en el borde y sombreado
+  σ = 8 dB a 3 y 30 km/h; HA1/HB1 de superioridad frente a DEF con Holm.
+  - Correcciones a la v1: el canal sigue sin fast fading (descartado en la Fase 4); la carga se recalculó en 65–80 h
+    con una sola etapa confirmatoria.
+  - Quedan 6 decisiones `[DECIDIR]` (§9). **No se corrió nada.** Al aprobarlo: tag `prereg-extensiones-v1` y después
+    `sweep.py --plan replicacion`.
+
+## 2026-10-25 — Preregistro de extensiones v3: decisiones y código (no se corrió nada)
+- **Decisiones de §9** (delegadas por Alex): (1) ML-robusto; (2) una sola etapa confirmatoria; (3) la caída de B1
+  empieza en el punto de igualdad de RSRP; (4) Holm sobre el p exacto de signos; (5) w = 0,5 solo se informa;
+  (6) media grilla en tablero de ajedrez como recorte.
+- **Código de §7:** `configs/extensiones.yaml`; B1 y B2 en `trajectory.py`; pase de variables en `run_traj.sh`; planes
+  `ext_*` y `--write-calibrated` en `sweep.py`; `analysis/extensiones.py`; `analysis/extensiones_sintetico.py`.
+  - **Regresión:** el corredor (3/30/45/60 km/h, semilla 2001) y el borde (semilla 3001) salen idénticos byte a byte
+    con `cmp`. El dry-run de `full`, `mini`, `validation` y `replicacion` sale idéntico al de la versión anterior.
+  - **Prueba sintética:** 9/9 casos OK.
+  - **Dry-run:** piloto 20 corridas ≈ 0,8 h; calibración ≈ 1,1 h por intensidad a 3 km/h y ≈ 0,7 h a 30 km/h.
+- **Falta antes del tag `extensiones-configs`:** un script de reentrenamiento (ML-robusto) y la RULE offline sobre los
+  barridos nuevos, commiteados antes de que termine `ext_barrido`.
+- **Para lanzar:** tag `prereg-extensiones-v1` → `sweep.py --plan replicacion` (9,1 h) → `ext_piloto` y `ext_calib`.

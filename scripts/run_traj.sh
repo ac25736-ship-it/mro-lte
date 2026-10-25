@@ -4,7 +4,9 @@
 # Variables: SPEED (km/h), SEED, OFFSET_DB, HYS_DB, TTT_MS, CROSSINGS (2), WINDOW_M (por velocidad),
 #            FADING (none por defecto | auto | modelo srsRAN; ver bitácora Fase 4), RUN (directorio de salida, obligatorio),
 #            INTERF (ue | broker | none; ver abajo), QOUT_DB (umbral de sincronización de srsUE),
-#            TRAJ_MODE (corredor por defecto | borde: peatón en el borde, plan §9), AMP_M y DWELL_S (solo borde).
+#            TRAJ_MODE (corredor por defecto | borde: peatón en el borde, plan §9), AMP_M y DWELL_S (solo borde),
+#            extensiones (docs/preregistro_extensiones.md): ESC (etiqueta), SIGMA_DB, DCORR_M (B3), DROP_DB, DROP_M (B1),
+#            PAUSE_S (B2). Sin ellas, la trayectoria y params.json quedan como antes.
 # Deja done.flag si la corrida terminó (aunque haya RLF); failed.flag con el motivo si no.
 set -uo pipefail
 [ "$(id -u)" -eq 0 ] || { echo "Ejecuta con sudo"; exit 1; }
@@ -52,9 +54,20 @@ cat > "$RUN/params.json" <<EOF
  "crossings": $CROSSINGS, "window_m": ${WINDOW_M:-null}, "fading": "$FADING", "prb": $PRB,
  "interf": "$INTERF", "load": $LOAD, "qout_db": $QOUT_DB, "traj_mode": "$TRAJ_MODE"}
 EOF
+if [ -n "${ESC:-}" ]; then  # extensiones: se agregan al mismo params.json (parse_kpi --collect las pasa a los CSV)
+  "$PY" - "$RUN/params.json" <<EOF || fail "params.json"
+import json, sys
+p = json.load(open(sys.argv[1]))
+p.update(escenario="$ESC", sigma_db=${SIGMA_DB:-6}, dcorr_m=${DCORR_M:-50}, drop_db=${DROP_DB:-0}, drop_m=${DROP_M:-20},
+         pause_s=${PAUSE_S:-0})
+json.dump(p, open(sys.argv[1], "w"))
+EOF
+fi
 
 "$PY" "$ROOT/orchestrator/trajectory.py" --speed "$SPEED" --seed "$SEED" --crossings "$CROSSINGS" \
   ${WINDOW_M:+--window "$WINDOW_M"} --mode "$TRAJ_MODE" ${AMP_M:+--amp "$AMP_M"} ${DWELL_S:+--dwell "$DWELL_S"} \
+  ${SIGMA_DB:+--sigma "$SIGMA_DB"} ${DCORR_M:+--dcorr "$DCORR_M"} ${DROP_DB:+--drop-db "$DROP_DB"} \
+  ${DROP_M:+--drop-m "$DROP_M"} ${PAUSE_S:+--pause "$PAUSE_S"} \
   --out "$RUN/traj.csv" >> "$RUN/run.txt" || fail "trajectory.py"
 for e in enb1 enb2; do
   python3 "$ROOT/orchestrator/gen_rr.py" "$CFG/rr_$e.conf.tmpl" "$RUN/rr_$e.conf" \

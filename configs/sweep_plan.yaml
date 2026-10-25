@@ -33,3 +33,8 @@ replicacion:
   configs_file: configs/replicacion_configs.yaml
   frozen_tag: replicacion-congelada
   out_dir: runs/replicacion
+# Extensiones A y B (docs/preregistro_extensiones.md): planes ext_piloto, ext_calib, ext_barrido y ext_confirm.
+extensiones:
+  configs_file: configs/extensiones.yaml
+  out_dir: runs/ext
+  tags: {prereg: prereg-extensiones-v1, escenarios: extensiones-escenarios, configs: extensiones-configs}
