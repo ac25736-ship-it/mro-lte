@@ -431,3 +431,66 @@ Duración ≈ 300 s de vaivén + ~36 s de llegada y arranque/apagado ≈ **340 s
 
 No forma parte de esta validación.
 
+
+## 10. Replicación confirmatoria de ML-robusto (preregistrada el 2026-10-25, antes de correr nada)
+
+**Justificación.** El brazo exploratorio de §8 (ML-robusto) fue el único sin fallos ni ping-pong de 1 s en la
+validación, y no tiene la fragilidad del ML principal frente a w y T_pp (bitácora del 2026-10-25). Como ese brazo se
+agregó después de ver las recomendaciones del ML y sus resultados son exploratorios, **no** se lo puede declarar
+confirmado con los mismos datos. Esta replicación lo prueba con semillas nuevas. **Los datos de validación (semillas
+1001–1010) no se reutilizan**: no entran en el análisis ni se agregan a las nuevas corridas.
+
+**Configuraciones** (`configs/replicacion_configs.yaml`, tag `replicacion-congelada`):
+- `ML-robusto`: 3 km/h 3/1/320; 30 y 45 km/h 3/1,5/160; 60 km/h 3/1/160. Son las mismas de §8, sin cambios
+  (`analysis/replicacion.py` verifica que coinciden con `validation_configs.yaml`).
+- `DEF`: 3/0/480 en todas las velocidades.
+
+**Escenario y semillas:**
+- 3, 30, 45 y 60 km/h, con la misma geometría, canal, interferencia, temporizadores y binarios que la validación (§3).
+- **Semillas 2001–2010** en las cuatro velocidades, con semillas comunes (CRN) entre las dos configuraciones.
+- 2 configuraciones × 4 velocidades × 10 semillas = **80 corridas**.
+- Las corridas se lanzan con `sweep.py --plan replicacion`, que se niega a correr si hay cambios sin commitear o si la
+  sección `replicacion` del archivo difiere de la del tag.
+
+**Hipótesis primaria (R1): no inferioridad con δ = 0,10.**
+- Para cada velocidad v ∈ {3, 30, 45, 60} y cada especificación S ∈ {(w = 0,25; T_pp = 1 s), (w = 0,5; T_pp = 1 s),
+  (w = 0,25; T_pp = 2 s)}, el límite superior conservador del IC 95 % de D = J(ML-robusto) − J(DEF) debe ser ≤ 0,10.
+- **R1 se cumple solo si se cumplen las 12 condiciones.** Es una prueba de intersección-unión, así que no requiere
+  corrección por multiplicidad. No hay agregado entre velocidades.
+- J por corrida = (fallos + w · PP_{T_pp}) / bordes, como en §1.
+
+**Hipótesis secundaria (R2):** HO/borde(ML-robusto) − HO/borde(DEF) ≤ 0,5 en cada velocidad, con la misma regla de
+decisión. No afecta a R1.
+
+**Regla de decisión (la misma de §4):**
+- D pareada por semilla.
+- Bootstrap por semilla: B = 10 000, RNG 20261021, percentiles 2,5–97,5.
+- IC t pareado con gl = n − 1 = 9.
+- Se usa el **mayor** de los dos límites superiores. Si D es constante, el IC t degenera en la media.
+- La prueba exacta de signos se informa como complemento y no entra en la decisión.
+
+**Corridas fallidas:**
+- `sweep.py` reintenta hasta 2 veces y se reanuda con el mismo comando.
+- Si una corrida no se puede completar, la semilla se excluye **en esa velocidad para las dos configuraciones** y se
+  informa (n < 10).
+
+**Se publica pase lo que pase** (`results/replicacion_resumen.txt`):
+- R1 y R2 con todas sus D e IC;
+- tabla descriptiva (fallos, PP con 1, 2 y 5 s, HO/borde e interrupción por borde con IC bootstrap);
+- límites superiores con w ∈ {0,1; 0,25; 0,5; 1} × T_pp ∈ {1, 2, 5} s (descriptivo).
+
+**Limitaciones declaradas:**
+- **Potencia a 3 km/h:** con 1 borde por corrida y 10 semillas, solo se detectan diferencias grandes.
+- **R2 a 3 km/h es ruidosa.** El número de HO por corrida varía mucho entre semillas. Al probar el código (ver abajo),
+  con 5 semillas el límite superior t superó 0,5 aunque ML-robusto hizo *menos* HO que DEF. Con 10 semillas debería
+  estrecharse, pero R2 puede fallar a 3 km/h por varianza y no por sesgo; si pasa, se informa así.
+- **Regresión a la media:** ML-robusto se eligió para replicar *porque* le fue bien en la validación. Es esperable
+  que en la replicación tenga algún evento.
+
+**Código:**
+- `analysis/replicacion.py` queda fijado en el mismo commit que este texto.
+- Antes del tag se probó solo su funcionamiento, sobre una copia de los datos de validación con las semillas
+  1001–1010. Ese resultado no se usa para nada: no es una replicación.
+
+**Tiempo:** ver `sweep.py --plan replicacion --dry-run` (80 corridas ≈ 6–7 h, además del peatón de §9, que va después
+en el mismo plan).

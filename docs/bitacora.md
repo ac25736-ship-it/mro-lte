@@ -399,3 +399,19 @@ J ≤ 0,067; RULE-mal, fuera de la meseta, tiene J de 0,13–0,23 a 30/45/60 km/
 - Agregado de ML-robusto: se usan las 5 semillas comunes a 3, 30 y 60 km/h (a 3 km/h tiene 5).
 - Interrupción por borde: un mismo hueco de ping que toca dos eventos seguidos (RLF + RLF o HO + RLF) se cuenta una
   vez. Con parse_kpi tal cual, los dos cortes largos se sumaban dos veces.
+
+## 2026-10-25 — Métricas secundarias y preregistro de la replicación (§10)
+- **Secundarias post-preregistro** (descriptivas, no cambian H1–H3): HO/borde e interrupción total por borde con IC
+  bootstrap por semilla (`results/validacion_secundarias.csv`, `results/figs/validacion_secundarias.png`).
+  - ML a 3 km/h: 5,0 HO/borde [2,5; 7,8] frente a 2,0 de DEF.
+  - RULE-mal a 30 y 60 km/h: 2,5 y 2,1 s de interrupción por borde, por los dos cortes largos.
+  - ML-robusto queda en el nivel de DEF en todas las velocidades.
+- **Replicación confirmatoria de ML-robusto frente a DEF** (plan §10): semillas 2001–2010 y 4 velocidades
+  (80 corridas). R1 = no inferioridad con δ = 0,10 bajo (w = 0,25; T_pp = 1 s), (w = 0,5; T_pp = 1 s) y
+  (w = 0,25; T_pp = 2 s), las 12 condiciones. R2 = HO/borde ≤ DEF + 0,5.
+  - Archivos: `configs/replicacion_configs.yaml` y `analysis/replicacion.py`, congelados con el tag
+    `replicacion-congelada`.
+  - El código se probó sobre una copia de los datos de validación, solo para ver que funciona. Esa prueba mostró que
+    R2 a 3 km/h es ruidosa con 5 semillas; se declaró como limitación en §10 y **no** se cambió el margen.
+- `validacion.compare()` recibe ahora δ como parámetro. Los resultados de la validación no cambian (se regeneraron y
+  salieron idénticos).
