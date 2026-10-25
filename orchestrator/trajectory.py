@@ -22,6 +22,11 @@ Modelo
   No se agrega ruido térmico (con ISD de 1 km el escenario está limitado por interferencia; ver bitácora).
 * Perfil de velocidad: dentro de una ventana ±W alrededor de cada borde (x = (k+½)·ISD) el UE se mueve a la
   velocidad del escenario; fuera de ellas (centro de celda) se mueve a max(v, v_transit) para ahorrar tiempo.
+* Modo `borde` (peatón en el borde, docs/plan_validacion.md §9): llega en tránsito (v_transit) al borde intra-eNB
+  C1–C2 y hace un vaivén a la velocidad del escenario de ±amp_m alrededor del punto de igualdad de RSRP C1 = C2 durante
+  dwell_s. El centro es el cruce de R_C1 − R_C2 más cercano al borde geométrico (ISD/2) dentro de ±150 m, calculado
+  con el canal de esa semilla (sin mirar ningún resultado); si no hay cruce, ISD/2. Un único "borde" con ventana
+  = todo el vaivén. El sombreado es una función de la posición, así que al volver a pasar por x se ve el mismo canal.
 
 Salida
 ------
@@ -59,6 +64,10 @@ class TrajParams:
     start_x_m: float | None = None # None: arranca lead_m antes de la primera ventana (attach en C1)
     lead_m: float = 150.0          # en x = 500-W-150 m, C1 domina a C2 por ≥ 13,7 dB (sin sombreado)
     tail_s: float = 3.0            # tiempo extra tras la última ventana (para capturar PP/prematuros)
+    mode: str = "corredor"         # corredor | borde (§9)
+    amp_m: float = 25.0            # borde: semiamplitud del vaivén
+    dwell_s: float = 300.0         # borde: duración del vaivén
+    borde_lead_m: float = 300.0    # borde: tramo de llegada en tránsito antes del vaivén
     extra: dict = field(default_factory=dict)
 
 
@@ -85,7 +94,55 @@ def ar1_field(rng, n, step_m, dcorr_m):
     return out
 
 
+def shadowing(p: TrajParams, gx, ks):
+    """Sombreado de cada celda virtual en la grilla gx (mismo orden de llamadas al RNG que la versión original)."""
+    rng = np.random.default_rng(p.seed)
+    A = ar1_field(rng, len(gx), p.grid_m, p.dcorr_m)
+    Sg = np.empty((len(ks), len(gx)))
+    for i in range(len(ks)):
+        Bk = ar1_field(rng, len(gx), p.grid_m, p.dcorr_m)
+        Sg[i] = p.sigma_db * (math.sqrt(p.rho_site) * A + math.sqrt(1 - p.rho_site) * Bk)
+    return Sg
+
+
+def channel(p: TrajParams, x, gx, Sg, ks):
+    """RSRP por celda física, ganancias del broker, SINR y mejor celda en las posiciones x."""
+    S = np.array([np.interp(x, gx, Sk) for Sk in Sg])
+    xk = ks * p.isd_m
+    d = np.sqrt((x[None, :] - xk[:, None]) ** 2 + p.lateral_m ** 2)
+    R = -pathloss_db(d) - S  # (n_virt, N)
+    # celda física = k mod 3; si dos celdas virtuales comparten celda física (k y k±3, ambas a ≥1,5 ISD
+    # en la zona de cambio) se suman en potencia: así la ganancia es continua y no hay saltos.
+    Rphys = np.full((N_PHYS, len(x)), -np.inf)
+    for ph in range(N_PHYS):
+        sel = (ks % N_PHYS) == ph
+        Rphys[ph] = 10 * np.log10((10 ** (R[sel] / 10)).sum(axis=0))
+    tot_db = 10 * np.log10((10 ** (Rphys / 10)).sum(axis=0))
+    G = np.clip(Rphys - tot_db + p.total_db, p.floor_db, 10.0)
+    lin = 10 ** (Rphys / 10)
+    tot = lin.sum(axis=0)
+    with np.errstate(divide="ignore"):
+        sinr = 10 * np.log10(lin / np.maximum(tot - lin, 1e-30))
+    return Rphys, G, sinr, np.argmax(Rphys, axis=0)
+
+
+def assemble(p, t, x, v, G, sinr, best, W, meta_edges, **extra):
+    meta = {"params": asdict(p), "window_m": W, "duration_s": float(t[-1]), "edges": meta_edges,
+            "doppler_hz": doppler_hz(p.speed_kmh), "n_samples": len(t), **extra}
+    cols = {"t": t, "x": x, "v_kmh": v * 3.6}
+    for ph in range(N_PHYS):
+        cols[f"g{ph}_db"] = G[ph]
+    for ph in range(N_PHYS):
+        cols[f"sinr{ph}_db"] = sinr[ph]
+    cols["best_phys"] = best
+    return cols, meta
+
+
 def build(p: TrajParams):
+    if p.mode == "borde":
+        return build_borde(p)
+    if p.mode != "corredor":
+        raise ValueError(f"modo de trayectoria desconocido: {p.mode}")
     W = p.window_m if p.window_m is not None else DEFAULT_WINDOW.get(int(p.speed_kmh), 150.0)
     W = min(W, p.isd_m / 2)
     edges = [(k + 0.5) * p.isd_m for k in range(p.crossings)]
@@ -115,35 +172,9 @@ def build(p: TrajParams):
     v = np.array(vs)
 
     # sombreado en grilla espacial (con margen) e interpolación lineal
-    rng = np.random.default_rng(p.seed)
     ks = np.arange(-1, p.crossings + 2)  # celdas virtuales (incluye la anterior al inicio y la siguiente al final)
     gx = np.arange(p.start_x_m - p.grid_m, x[-1] + 2 * p.grid_m, p.grid_m)
-    A = ar1_field(rng, len(gx), p.grid_m, p.dcorr_m)
-    S = np.empty((len(ks), len(x)))
-    for i in range(len(ks)):
-        Bk = ar1_field(rng, len(gx), p.grid_m, p.dcorr_m)
-        Sk = p.sigma_db * (math.sqrt(p.rho_site) * A + math.sqrt(1 - p.rho_site) * Bk)
-        S[i] = np.interp(x, gx, Sk)
-
-    # RSRP de cada celda virtual
-    xk = ks * p.isd_m
-    d = np.sqrt((x[None, :] - xk[:, None]) ** 2 + p.lateral_m ** 2)
-    R = -pathloss_db(d) - S  # (n_virt, N)
-
-    # celda física = k mod 3; si dos celdas virtuales comparten celda física (k y k±3, ambas a ≥1,5 ISD
-    # en la zona de cambio) se suman en potencia: así la ganancia es continua y no hay saltos.
-    Rphys = np.full((N_PHYS, len(x)), -np.inf)
-    for ph in range(N_PHYS):
-        sel = (ks % N_PHYS) == ph
-        Rphys[ph] = 10 * np.log10((10 ** (R[sel] / 10)).sum(axis=0))
-    tot_db = 10 * np.log10((10 ** (Rphys / 10)).sum(axis=0))
-    G = np.clip(Rphys - tot_db + p.total_db, p.floor_db, 10.0)
-
-    lin = 10 ** (Rphys / 10)
-    tot = lin.sum(axis=0)
-    with np.errstate(divide="ignore"):
-        sinr = 10 * np.log10(lin / np.maximum(tot - lin, 1e-30))
-    best = np.argmax(Rphys, axis=0)
+    _, G, sinr, best = channel(p, x, gx, shadowing(p, gx, ks), ks)
 
     # tiempos de los bordes y de las ventanas
     meta_edges = []
@@ -157,15 +188,53 @@ def build(p: TrajParams):
             "src_phys": src_v % N_PHYS, "dst_phys": dst_v % N_PHYS,
             "type": "intra" if (src_v % N_PHYS, dst_v % N_PHYS) == (0, 1) else "s1",
         })
-    meta = {"params": asdict(p), "window_m": W, "duration_s": float(t[-1]), "edges": meta_edges,
-            "doppler_hz": doppler_hz(p.speed_kmh), "n_samples": len(t)}
-    cols = {"t": t, "x": x, "v_kmh": v * 3.6}
-    for ph in range(N_PHYS):
-        cols[f"g{ph}_db"] = G[ph]
-    for ph in range(N_PHYS):
-        cols[f"sinr{ph}_db"] = sinr[ph]
-    cols["best_phys"] = best
-    return cols, meta
+    return assemble(p, t, x, v, G, sinr, best, W, meta_edges)
+
+
+def build_borde(p: TrajParams):
+    """Peatón en el borde (§9): llegada en tránsito y vaivén de ±amp_m alrededor del cruce de RSRP C1 = C2."""
+    e0 = 0.5 * p.isd_m
+    ks = np.arange(-1, 3)
+    gx = np.arange(-p.grid_m, p.isd_m + 2 * p.grid_m, p.grid_m)
+    Sg = shadowing(p, gx, ks)
+    xf = np.arange(e0 - 150.0, e0 + 150.0 + 1e-9, 0.5)
+    Rf = channel(p, xf, gx, Sg, ks)[0]
+    dR = Rf[0] - Rf[1]
+    idx = np.flatnonzero(np.sign(dR[:-1]) != np.sign(dR[1:]))
+    if len(idx):
+        xc = xf[idx] + 0.5 * dR[idx] / (dR[idx] - dR[idx + 1])  # interpolación lineal del cero
+        center, found = float(xc[np.argmin(np.abs(xc - e0))]), True
+    else:
+        center, found = e0, False
+    lo, hi = center - p.amp_m, center + p.amp_m
+    p.start_x_m = max(0.0, lo - p.borde_lead_m)
+    v_win, v_tr = p.speed_kmh / 3.6, max(p.speed_kmh, p.transit_kmh) / 3.6
+    xs, ts, vs = [p.start_x_m], [0.0], [v_tr]
+    while xs[-1] < lo:  # llegada en tránsito
+        xs.append(min(xs[-1] + v_tr * p.dt_s, lo))
+        ts.append(ts[-1] + p.dt_s)
+        vs.append(v_tr)
+    t_arr = ts[-1]
+    pos, direction = lo, 1.0
+    for _ in range(int(round((p.dwell_s + p.tail_s) / p.dt_s))):  # vaivén (la cola sigue el mismo movimiento)
+        pos += direction * v_win * p.dt_s
+        if pos >= hi:
+            pos, direction = 2 * hi - pos, -1.0
+        elif pos <= lo:
+            pos, direction = 2 * lo - pos, 1.0
+        xs.append(pos)
+        ts.append(ts[-1] + p.dt_s)
+        vs.append(v_win)
+    x, t, v = np.array(xs), np.array(ts), np.array(vs)
+    _, G, sinr, best = channel(p, x, gx, Sg, ks)
+    dwell = (t >= t_arr) & (t <= t_arr + p.dwell_s)
+    side = np.sign(x[dwell] - center)
+    n_cross = int((side[:-1] * side[1:] < 0).sum() + (side == 0).sum())
+    edge = {"x_m": center, "x_geom_m": e0, "t_s": t_arr + p.amp_m / v_win, "t_win_start_s": t_arr,
+            "t_win_end_s": t_arr + p.dwell_s, "src_phys": 0, "dst_phys": 1, "type": "intra"}
+    return assemble(p, t, x, v, G, sinr, best, p.amp_m, [edge],
+                    borde={"centro_m": center, "centro_por_cruce_rsrp": found, "cruces_centro": n_cross,
+                           "cruces_rsrp_en_150m": int(len(idx))})
 
 
 def write(cols, meta, out_csv: Path):
@@ -188,14 +257,18 @@ def main():
     ap.add_argument("--window", type=float, default=None)
     ap.add_argument("--transit", type=float, default=60.0)
     ap.add_argument("--dt", type=float, default=0.02)
+    ap.add_argument("--mode", choices=["corredor", "borde"], default="corredor")
+    ap.add_argument("--amp", type=float, default=25.0, help="borde: semiamplitud del vaivén (m)")
+    ap.add_argument("--dwell", type=float, default=300.0, help="borde: duración del vaivén (s)")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     p = TrajParams(speed_kmh=a.speed, seed=a.seed, crossings=a.crossings, isd_m=a.isd, sigma_db=a.sigma,
-                   dcorr_m=a.dcorr, window_m=a.window, transit_kmh=a.transit, dt_s=a.dt)
+                   dcorr_m=a.dcorr, window_m=a.window, transit_kmh=a.transit, dt_s=a.dt, mode=a.mode, amp_m=a.amp,
+                   dwell_s=a.dwell)
     cols, meta = build(p)
     write(cols, meta, a.out)
     print(f"{a.out}: {meta['duration_s']:.1f} s, {len(meta['edges'])} bordes, ventana ±{meta['window_m']:.0f} m, "
-          f"Doppler {meta['doppler_hz']:.1f} Hz")
+          f"Doppler {meta['doppler_hz']:.1f} Hz" + (f", vaivén: {meta['borde']}" if "borde" in meta else ""))
 
 
 if __name__ == "__main__":

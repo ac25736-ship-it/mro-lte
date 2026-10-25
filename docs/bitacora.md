@@ -415,3 +415,23 @@ J ≤ 0,067; RULE-mal, fuera de la meseta, tiene J de 0,13–0,23 a 30/45/60 km/
     R2 a 3 km/h es ruidosa con 5 semillas; se declaró como limitación en §10 y **no** se cambió el margen.
 - `validacion.compare()` recibe ahora δ como parámetro. Los resultados de la validación no cambian (se regeneraron y
   salieron idénticos).
+
+## 2026-10-25 — Peatón en el borde (§9.1) y plan `replicacion` en sweep.py
+- **`trajectory.py --mode borde`:** llegada en tránsito y vaivén de ±25 m a 3 km/h durante 300 s, centrado en el cruce
+  R_C1 = R_C2 de cada semilla más cercano a 500 m.
+  - Duración ≈ 321 s. En las semillas 3001–3005 el vaivén cruza el centro 5 veces y R_C2 − R_C1 oscila entre ±3 y
+    ±9 dB.
+  - El código del canal se separó en `shadowing()`/`channel()`. El modo corredor queda **idéntico byte a byte**
+    (traj.csv de 3/30/45/60 km/h comparados con `cmp`); traj.json solo suma los parámetros nuevos.
+- **Corrección a §9:** con ±25 m y 300 s hay 5 cruces del centro, no 10. Además, centrar el vaivén en el borde
+  geométrico no cruzaría el punto de igualdad en muchas semillas. Las dos cosas quedan en §9.1.
+- **`run_traj.sh`:** acepta TRAJ_MODE, AMP_M y DWELL_S, y escribe `traj_mode` en params.json.
+- **`sweep.py --plan replicacion`:** brazos `replicacion` (80 corridas) y después `peaton` (30, nombres `pb03_...`),
+  en runs/replicacion.
+  - Además del árbol limpio, exige que `arms/replicacion`, `seeds/rep` y `objective` coincidan con el tag
+    `replicacion-congelada` (probado: si se cambia un valor, sale sin correr).
+  - La validación y el barrido v1 siguen viendo 220/220 y 192/192 hechas.
+  - Dry-run: 110 corridas ≈ 9,1 h (replicación 6,2 h + peatón 2,9 h).
+- `scripts/avance_validacion.sh` acepta el plan como argumento (`replicacion`).
+- **No probado en real:** el modo borde con srsRAN (no se lanzó nada). Antes de la sesión larga conviene una corrida
+  corta del peatón con `--arm peaton --limit 1` (≈ 6 min).

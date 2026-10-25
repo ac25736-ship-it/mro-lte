@@ -3,13 +3,15 @@
 #   sudo env SPEED=60 SEED=1 OFFSET_DB=3 HYS_DB=0 TTT_MS=480 CROSSINGS=3 RUN=runs/x bash scripts/run_traj.sh
 # Variables: SPEED (km/h), SEED, OFFSET_DB, HYS_DB, TTT_MS, CROSSINGS (2), WINDOW_M (por velocidad),
 #            FADING (none por defecto | auto | modelo srsRAN; ver bitácora Fase 4), RUN (directorio de salida, obligatorio),
-#            INTERF (ue | broker | none; ver abajo), QOUT_DB (umbral de sincronización de srsUE).
+#            INTERF (ue | broker | none; ver abajo), QOUT_DB (umbral de sincronización de srsUE),
+#            TRAJ_MODE (corredor por defecto | borde: peatón en el borde, plan §9), AMP_M y DWELL_S (solo borde).
 # Deja done.flag si la corrida terminó (aunque haya RLF); failed.flag con el motivo si no.
 set -uo pipefail
 [ "$(id -u)" -eq 0 ] || { echo "Ejecuta con sudo"; exit 1; }
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 : "${RUN:?falta RUN}"; : "${SPEED:?falta SPEED}"; : "${SEED:?falta SEED}"
 OFFSET_DB="${OFFSET_DB:-3}"; HYS_DB="${HYS_DB:-0}"; TTT_MS="${TTT_MS:-480}"; CROSSINGS="${CROSSINGS:-2}"
+TRAJ_MODE="${TRAJ_MODE:-corredor}"
 FADING="${FADING:-none}"  # decisión Fase 4: sin fast fading (el fading de srsUE rompe la búsqueda de celda)
 # Interferencia de vecinas a plena carga (decisión Fase 5). INTERF:
 #   ue     (por defecto) parche srsUE patches/srsue_insync_fullload_sinr.patch: la sincronización usa
@@ -44,15 +46,16 @@ check_core || fail "núcleo Open5GS inactivo"
 if [ "$FADING" = auto ]; then
   case "$SPEED" in 3) FADING=epa7 ;; 30) FADING=eva74 ;; 60) FADING=etu149 ;; *) FADING=none ;; esac
 fi
-log "speed=$SPEED seed=$SEED offset=${OFFSET_DB}dB hys=${HYS_DB}dB ttt=${TTT_MS}ms crossings=$CROSSINGS fading=$FADING PRB=$PRB"
+log "speed=$SPEED seed=$SEED offset=${OFFSET_DB}dB hys=${HYS_DB}dB ttt=${TTT_MS}ms crossings=$CROSSINGS traj=$TRAJ_MODE fading=$FADING PRB=$PRB"
 cat > "$RUN/params.json" <<EOF
 {"speed_kmh": $SPEED, "seed": $SEED, "offset_db": $OFFSET_DB, "hys_db": $HYS_DB, "ttt_ms": $TTT_MS,
  "crossings": $CROSSINGS, "window_m": ${WINDOW_M:-null}, "fading": "$FADING", "prb": $PRB,
- "interf": "$INTERF", "load": $LOAD, "qout_db": $QOUT_DB}
+ "interf": "$INTERF", "load": $LOAD, "qout_db": $QOUT_DB, "traj_mode": "$TRAJ_MODE"}
 EOF
 
 "$PY" "$ROOT/orchestrator/trajectory.py" --speed "$SPEED" --seed "$SEED" --crossings "$CROSSINGS" \
-  ${WINDOW_M:+--window "$WINDOW_M"} --out "$RUN/traj.csv" >> "$RUN/run.txt" || fail "trajectory.py"
+  ${WINDOW_M:+--window "$WINDOW_M"} --mode "$TRAJ_MODE" ${AMP_M:+--amp "$AMP_M"} ${DWELL_S:+--dwell "$DWELL_S"} \
+  --out "$RUN/traj.csv" >> "$RUN/run.txt" || fail "trajectory.py"
 for e in enb1 enb2; do
   python3 "$ROOT/orchestrator/gen_rr.py" "$CFG/rr_$e.conf.tmpl" "$RUN/rr_$e.conf" \
     --offset-db "$OFFSET_DB" --hys-db "$HYS_DB" --ttt-ms "$TTT_MS" || fail "gen_rr $e"

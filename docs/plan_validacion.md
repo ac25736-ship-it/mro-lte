@@ -403,7 +403,7 @@ velocidad. Si el ML queda peor que DEF (H1 falla), se informa así.
 - La sección `configs` de `configs/validation_configs.yaml` (tag `validacion-congelada`) no cambió. ML-robusto está en
   la sección separada `exploratory` (tag `validacion-exploratoria`).
 
-## 9. Propuesta (no implementada): peatón que permanece en el borde — tercera sesión
+## 9. Peatón que permanece en el borde — propuesta original (implementada en §9.1)
 
 **Objetivo.** Medir el ping-pong a 3 km/h, que con la geometría actual no se puede observar (§3).
 
@@ -431,6 +431,52 @@ Duración ≈ 300 s de vaivén + ~36 s de llegada y arranque/apagado ≈ **340 s
 
 No forma parte de esta validación.
 
+
+### 9.1 Implementación y preregistro del diseño mínimo (2026-10-25, antes de correr nada)
+
+Se implementó después de la validación, como estaba previsto, en el mismo plan de corridas que la replicación (§10),
+que va primero: `sweep.py --plan replicacion`, brazo `peaton`. **Es solo descriptivo: no tiene hipótesis ni
+criterio de éxito.**
+
+**Dos correcciones a la propuesta de arriba:**
+1. **La cuenta de cruces estaba mal.** A 3 km/h (0,83 m/s), en 300 s se recorren 250 m. Con ±25 m, eso son **5 cruces
+   del centro (2,5 idas y vueltas)**, no 10. Se mantienen ±25 m y 300 s, como en la propuesta, y se corrige la cuenta.
+2. **Centro del vaivén.** Con σ = 6 dB, el punto donde R_C1 = R_C2 se reparte ±150 m alrededor del borde geométrico
+   (500 m). Un vaivén de ±25 m sobre los 500 m no cruzaría ese punto en muchas semillas. Por eso el vaivén se centra
+   en el cruce de R_C1 − R_C2 **más cercano a 500 m dentro de ±150 m**, calculado con el canal de esa semilla (sin
+   mirar ningún resultado). Si no hay cruce, se usa 500 m. Se registra en `traj.json` (`borde.centro_m`).
+
+**Trayectoria** (`orchestrator/trajectory.py --mode borde`):
+- Arranca 300 m antes del extremo inferior del vaivén, donde C1 domina por 18–31 dB en las semillas 3001–3005.
+- Llega en tránsito a 60 km/h y hace el vaivén a 3 km/h durante 300 s, más 3 s de cola.
+- Dura ≈ 321 s por corrida.
+- El sombreado es función de la posición: al pasar de nuevo por un punto se ve el mismo canal.
+- En las 5 semillas, R_C2 − R_C1 recorre dentro del vaivén rangos de [−2,9; +3,6] a [−7,2; +9,1] dB.
+- Un único "borde" (intra-eNB), cuya ventana es todo el vaivén. Por eso los KPI "por borde" son **por corrida
+  de 300 s**.
+- El modo `corredor` no cambió: se verificó que las trayectorias salen idénticas byte a byte en 3, 30, 45 y 60 km/h.
+
+**Diseño** (`configs/replicacion_configs.yaml`, sección `peaton`; semillas **3001–3005**, CRN entre configuraciones):
+
+| ID | offset / hys / TTT | Margen |
+|---|---|---|
+| M0 | 0 / 0 / 160 | 0 dB |
+| M1 | 1 / 0 / 160 | 1 dB |
+| M2 | 2 / 0 / 160 | 2 dB |
+| M3 | 3 / 0 / 160 | 3 dB |
+| DEF | 3 / 0 / 480 | 3 dB |
+| ML | 0 / 0 / 640 (ML principal a 3 km/h) | 0 dB |
+
+6 configuraciones × 5 semillas = **30 corridas** ≈ 2,9 h.
+
+**Métricas** (`analysis/replicacion.py`, sección del peatón; media por corrida e IC 95 % bootstrap por semilla):
+- HO exitosos;
+- PP con T_pp = 1, 2 y 5 s;
+- fallos (tardío, prematuro y a celda equivocada);
+- interrupción total en ms (huecos de ping de HO y RLF, sin contar dos veces un mismo hueco).
+
+**Qué se espera ver (sin criterio de éxito):** que los HO y el PP bajen al aumentar el margen y el TTT. También se
+contrasta lo que vio la validación a 3 km/h: la oscilación lenta del ML (0/0/640) y que J no la registre.
 
 ## 10. Replicación confirmatoria de ML-robusto (preregistrada el 2026-10-25, antes de correr nada)
 

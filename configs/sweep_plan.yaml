@@ -28,3 +28,8 @@ validation:
   configs_file: configs/validation_configs.yaml
   out_dir: runs/validation
   trajectory_extra: {crossings: {45: 3}, window_m: {45: 350}}   # 45 km/h no está en el barrido
+# Fase 6b: replicación confirmatoria (plan §10) y peatón en el borde (§9), en un mismo plan; la replicación primero.
+replicacion:
+  configs_file: configs/replicacion_configs.yaml
+  frozen_tag: replicacion-congelada
+  out_dir: runs/replicacion
