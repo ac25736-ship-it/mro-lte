@@ -466,3 +466,14 @@ J ≤ 0,067; RULE-mal, fuera de la meseta, tiene J de 0,13–0,23 a 30/45/60 km/
 - **Falta antes del tag `extensiones-configs`:** un script de reentrenamiento (ML-robusto) y la RULE offline sobre los
   barridos nuevos, commiteados antes de que termine `ext_barrido`.
 - **Para lanzar:** tag `prereg-extensiones-v1` → `sweep.py --plan replicacion` (9,1 h) → `ext_piloto` y `ext_calib`.
+
+## 2026-10-25 — Tag prereg-extensiones-v1 y script del paso 5 (no se corrió nada)
+- **Tag `prereg-extensiones-v1` → `4327fed`** (preregistro v3 + `configs/extensiones.yaml`). `ext_piloto --dry-run`
+  ya pasa la comprobación de congelamiento.
+- **Organización:** el grupo decidió que cada integrante hace su propia experimentación. Esto se trabaja en la rama
+  `alex/decision-r1`, sin pasar por main.
+- **`analysis/ext_ml.py` + `ext_ml_sintetico.py`:** reentrenamiento (GB + indicadores de escenario), ML-robusto por
+  condición y RULE-def offline. Prueba sintética 9/9 OK en 31 s. Adenda 1 del preregistro: con media grilla, las
+  combinaciones no medidas que visita la RULE se completan con la predicción del modelo.
+- **Sigue:** `sudo .venv/bin/python orchestrator/sweep.py --plan replicacion` (9,1 h; necesita sudo con contraseña),
+  después `--plan ext_piloto` (0,8 h) y `--plan ext_calib`.

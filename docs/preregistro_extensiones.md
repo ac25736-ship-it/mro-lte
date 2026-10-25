@@ -317,3 +317,19 @@ este texto y recién después lanzar la replicación congelada.
 - **Completados:** semillas, hiperparámetros, unidades, frecuencia del broker y parámetros del peatón.
 - **Carga recalculada:** la v1 subestimaba la etapa de validación y replicación (480 corridas, no 240–300) y la
   calibración (hasta 220, no 80–110).
+
+## Adenda 1 (2026-10-25, después del tag `prereg-extensiones-v1` y antes de correr nada)
+
+El script del paso 5 (§2.3) quedó escrito y probado con barridos sintéticos: `analysis/ext_ml.py`, con la prueba
+`analysis/ext_ml_sintetico.py` (9/9 chequeos OK). Implementa §2.3 tal cual:
+- GB de `ml_train.py` con los indicadores B1/B2/B3;
+- bootstrap de 200 réplicas estratificado por velocidad, escenario y borde;
+- P90 de J con el desempate de ML-robusto y la mezcla de bordes de cada condición;
+- RULE-def con `mro_rule.run()` sobre los KPI medidos.
+
+**Caso que el preregistro no cubría:** si se aplica el recorte de media grilla (§8) y la RULE visita una combinación
+que no se midió, usa la predicción media del modelo final para esa combinación y se marca `medido = False` en
+`results/ext_rule_trayectorias.csv`. Se fija ahora, sin datos. No afecta a la grilla completa.
+
+`ext_ml.py --write-confirm` escribe la sección `confirm` de `configs/extensiones.yaml`. Después hay que commitear y
+crear el tag `extensiones-configs` antes de `--plan ext_confirm`.
