@@ -1,4 +1,4 @@
-# Propuesta: cómo se interpreta R1 (§10) — PENDIENTE DE APROBACIÓN DEL GRUPO
+# Propuesta: cómo se interpreta R1 (§10) — ADOPTADAS D1, D2, D3 y D5 (2026-10-25); D4 sustituida por docs/preregistro_extensiones.md
 
 Fecha: 2026-10-25. Responde a la "decisión pendiente sobre R1" de `HANDOFF.md` §1.
 **No modifica §10, `analysis/replicacion.py`, `configs/replicacion_configs.yaml` ni los tags.** Cuando el grupo la
