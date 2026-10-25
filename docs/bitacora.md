@@ -452,3 +452,17 @@ J ≤ 0,067; RULE-mal, fuera de la meseta, tiene J de 0,13–0,23 a 30/45/60 km/
     con una sola etapa confirmatoria.
   - Quedan 6 decisiones `[DECIDIR]` (§9). **No se corrió nada.** Al aprobarlo: tag `prereg-extensiones-v1` y después
     `sweep.py --plan replicacion`.
+
+## 2026-10-25 — Preregistro de extensiones v3: decisiones y código (no se corrió nada)
+- **Decisiones de §9** (delegadas por Alex): (1) ML-robusto; (2) una sola etapa confirmatoria; (3) la caída de B1
+  empieza en el punto de igualdad de RSRP; (4) Holm sobre el p exacto de signos; (5) w = 0,5 solo se informa;
+  (6) media grilla en tablero de ajedrez como recorte.
+- **Código de §7:** `configs/extensiones.yaml`; B1 y B2 en `trajectory.py`; pase de variables en `run_traj.sh`; planes
+  `ext_*` y `--write-calibrated` en `sweep.py`; `analysis/extensiones.py`; `analysis/extensiones_sintetico.py`.
+  - **Regresión:** el corredor (3/30/45/60 km/h, semilla 2001) y el borde (semilla 3001) salen idénticos byte a byte
+    con `cmp`. El dry-run de `full`, `mini`, `validation` y `replicacion` sale idéntico al de la versión anterior.
+  - **Prueba sintética:** 9/9 casos OK.
+  - **Dry-run:** piloto 20 corridas ≈ 0,8 h; calibración ≈ 1,1 h por intensidad a 3 km/h y ≈ 0,7 h a 30 km/h.
+- **Falta antes del tag `extensiones-configs`:** un script de reentrenamiento (ML-robusto) y la RULE offline sobre los
+  barridos nuevos, commiteados antes de que termine `ext_barrido`.
+- **Para lanzar:** tag `prereg-extensiones-v1` → `sweep.py --plan replicacion` (9,1 h) → `ext_piloto` y `ext_calib`.

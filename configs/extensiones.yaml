@@ -1,0 +1,50 @@
+# Extensiones A (velocidades altas) y B (escenarios urbanos): docs/preregistro_extensiones.md.
+# offset_db y hys_db en dB reales (gen_rr.py escribe 2×dB en el rr.conf); ttt_ms en ms.
+# Congelamiento (sweep.py compara cada sección con la de su tag y se niega a correr si difiere):
+#   objective, def_config, conditions, candidates, seeds, calibration, grid -> tag prereg-extensiones-v1
+#   calibrated (A aprobadas en el piloto e intensidad elegida en B, §2.2/§3.2) -> tag extensiones-escenarios
+#   confirm (configuraciones ML y RULE por condición, §2.3)                  -> tag extensiones-configs
+# Las secciones `calibrated` y `confirm` se agregan después de su paso; hasta entonces son null.
+objective:
+  w: 0.25                  # J = (fallos + w · PP_{T_pp}) / bordes, fallos = tardíos + prematuros + a celda equivocada
+  t_pp_s: 1
+  delta: 0.10              # HB3: límite superior conservador ≤ δ
+  alpha: 0.05              # Holm dentro de cada familia (HA1, HA2, HB1, HB2) sobre p_signos_A_menor
+  n_min: 5                 # < 5 semillas completas en los tres brazos: hipótesis no cumplida (p = 1 para Holm)
+  w_robustez: 0.5          # superioridad con w = 0,5: solo se informa
+def_config: {offset_db: 3, hys_db: 0, ttt_ms: 480}   # a3_offset = 6 -> 3 dB reales
+# Condiciones: geometría del corredor (canal base: σ 6 dB, d_corr 50 m, ρ 0,5, sin fast fading, Qout −8 dB).
+conditions:
+  A90:    {ext: A, speed: 90,  crossings: 3, window_m: 500}
+  A120:   {ext: A, speed: 120, crossings: 3, window_m: 500}
+  B1_v3:  {ext: B, scenario: B1, speed: 3,  crossings: 1, window_m: 150}
+  B2_v3:  {ext: B, scenario: B2, speed: 3,  crossings: 1, window_m: 150}
+  B3_v3:  {ext: B, scenario: B3, speed: 3,  crossings: 1, window_m: 150}
+  B1_v30: {ext: B, scenario: B1, speed: 30, crossings: 3, window_m: 200}
+  B2_v30: {ext: B, scenario: B2, speed: 30, crossings: 3, window_m: 200}
+  B3_v30: {ext: B, scenario: B3, speed: 30, crossings: 3, window_m: 200}
+# Intensidades candidatas de B, en el orden de calibración (de la más suave a la más fuerte, §3.1).
+candidates:
+  B1: [{drop_db: 10, drop_m: 20}, {drop_db: 10, drop_m: 10}, {drop_db: 15, drop_m: 20}, {drop_db: 15, drop_m: 10},
+       {drop_db: 20, drop_m: 20}, {drop_db: 20, drop_m: 10}]
+  B2: [{pause_s: 5}, {pause_s: 10}, {pause_s: 20}]
+  B3: [{sigma_db: 8, dcorr_m: 50}, {sigma_db: 8, dcorr_m: 20}]
+seeds:
+  piloto: [4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4009, 4010]
+  calibracion: [4101, 4102, 4103, 4104, 4105, 4106, 4107, 4108, 4109, 4110]
+  barrido: {A90: 5001, A120: 5002, B1_v3: 5011, B2_v3: 5012, B3_v3: 5013, B1_v30: 5021, B2_v30: 5022, B3_v30: 5023}
+  confirm: [6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6009, 6010]
+calibration: {min_runs_with_event: 7, runs: 10}   # DEF con ≥ 1 fallo o PP (1 s) en ≥ 7 de 10 corridas
+grid:
+  offset_db: [0, 2, 4, 6]
+  hys_db: [0, 1, 2, 3]
+  ttt_ms: [128, 256, 480, 640]
+# Recorte preregistrado (§8). No se congela: se activa solo con una entrada previa en la bitácora.
+recorte:
+  b_scenario: null         # 1: nombre del escenario B que se barre (p. ej. B1); null = todos
+  half_grid_b: false       # 2: tablero de ajedrez (i_offset + i_hys + i_TTT par, 32 combinaciones) en la extensión B
+# Paso 3 (tag extensiones-escenarios): condición -> {} (A aprobada en el piloto), intensidad elegida (B) o null
+# (descartada). Lo escribe `sweep.py --plan ext_calib --write-calibrated` a partir de los resúmenes.
+calibrated: null
+# Paso 5 (tag extensiones-configs): condición -> {ML: {offset_db, hys_db, ttt_ms}, RULE: {...}}.
+confirm: null

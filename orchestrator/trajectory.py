@@ -27,6 +27,13 @@ Modelo
   dwell_s. El centro es el cruce de R_C1 − R_C2 más cercano al borde geométrico (ISD/2) dentro de ±150 m, calculado
   con el canal de esa semilla (sin mirar ningún resultado); si no hay cruce, ISD/2. Un único "borde" con ventana
   = todo el vaivén. El sombreado es una función de la posición, así que al volver a pasar por x se ve el mismo canal.
+* Escenarios urbanos de las extensiones (docs/preregistro_extensiones.md §3.1), en el modo corredor. En cada borde se
+  calcula el punto de igualdad de RSRP origen = destino (el cruce más cercano al borde geométrico dentro de ±150 m, como
+  en el modo `borde`; si no hay cruce, el borde geométrico):
+  - B1 esquina (drop_db > 0): la celda VIRTUAL de origen pierde drop_db dB de forma lineal en drop_m m a partir de ese
+    punto y queda atenuada desde ahí (el sitio que quedó detrás de la esquina no vuelve).
+  - B2 parada (pause_s > 0): el UE se detiene pause_s s en ese punto y sigue a la misma velocidad.
+  Con drop_db = pause_s = 0 (por defecto) el modo corredor es idéntico byte a byte a la versión anterior.
 
 Salida
 ------
@@ -68,6 +75,9 @@ class TrajParams:
     amp_m: float = 25.0            # borde: semiamplitud del vaivén
     dwell_s: float = 300.0         # borde: duración del vaivén
     borde_lead_m: float = 300.0    # borde: tramo de llegada en tránsito antes del vaivén
+    drop_db: float = 0.0           # B1 esquina: caída de la celda de origen (0 = sin esquina)
+    drop_m: float = 20.0           # B1 esquina: distancia en que se completa la caída
+    pause_s: float = 0.0           # B2 parada: tiempo detenido en el punto de igualdad de RSRP (0 = sin parada)
     extra: dict = field(default_factory=dict)
 
 
@@ -105,12 +115,15 @@ def shadowing(p: TrajParams, gx, ks):
     return Sg
 
 
-def channel(p: TrajParams, x, gx, Sg, ks):
-    """RSRP por celda física, ganancias del broker, SINR y mejor celda en las posiciones x."""
+def channel(p: TrajParams, x, gx, Sg, ks, att=None):
+    """RSRP por celda física, ganancias del broker, SINR y mejor celda en las posiciones x.
+    att: atenuación extra por celda virtual (n_virt, N) en dB (B1 esquina); None = ninguna."""
     S = np.array([np.interp(x, gx, Sk) for Sk in Sg])
     xk = ks * p.isd_m
     d = np.sqrt((x[None, :] - xk[:, None]) ** 2 + p.lateral_m ** 2)
     R = -pathloss_db(d) - S  # (n_virt, N)
+    if att is not None:
+        R = R - att
     # celda física = k mod 3; si dos celdas virtuales comparten celda física (k y k±3, ambas a ≥1,5 ISD
     # en la zona de cambio) se suman en potencia: así la ganancia es continua y no hay saltos.
     Rphys = np.full((N_PHYS, len(x)), -np.inf)
@@ -124,6 +137,18 @@ def channel(p: TrajParams, x, gx, Sg, ks):
     with np.errstate(divide="ignore"):
         sinr = 10 * np.log10(lin / np.maximum(tot - lin, 1e-30))
     return Rphys, G, sinr, np.argmax(Rphys, axis=0)
+
+
+def rsrp_crossing(p: TrajParams, gx, Sg, ks, e0, a, b):
+    """Cruce de R_a − R_b (celdas físicas) más cercano a e0 dentro de ±150 m: (x, encontrado, n_cruces)."""
+    xf = np.arange(e0 - 150.0, e0 + 150.0 + 1e-9, 0.5)
+    Rf = channel(p, xf, gx, Sg, ks)[0]
+    dR = Rf[a] - Rf[b]
+    idx = np.flatnonzero(np.sign(dR[:-1]) != np.sign(dR[1:]))
+    if len(idx):
+        xc = xf[idx] + 0.5 * dR[idx] / (dR[idx] - dR[idx + 1])  # interpolación lineal del cero
+        return float(xc[np.argmin(np.abs(xc - e0))]), True, int(len(idx))
+    return e0, False, 0
 
 
 def assemble(p, t, x, v, G, sinr, best, W, meta_edges, **extra):
@@ -174,7 +199,35 @@ def build(p: TrajParams):
     # sombreado en grilla espacial (con margen) e interpolación lineal
     ks = np.arange(-1, p.crossings + 2)  # celdas virtuales (incluye la anterior al inicio y la siguiente al final)
     gx = np.arange(p.start_x_m - p.grid_m, x[-1] + 2 * p.grid_m, p.grid_m)
-    _, G, sinr, best = channel(p, x, gx, shadowing(p, gx, ks), ks)
+    extra = {}
+    if p.drop_db == 0 and p.pause_s == 0:
+        _, G, sinr, best = channel(p, x, gx, shadowing(p, gx, ks), ks)
+    else:  # escenarios urbanos (§3.1): mismo sombreado y misma grilla que el corredor de esa semilla
+        Sg = shadowing(p, gx, ks)
+        eq = [rsrp_crossing(p, gx, Sg, ks, e, i % N_PHYS, (i + 1) % N_PHYS) for i, e in enumerate(edges)]
+        x_eq = [c[0] for c in eq]
+        if p.pause_s > 0:  # mismos pasos de avance; se intercalan muestras detenidas en cada punto de igualdad
+            n_pause, pending = int(round(p.pause_s / p.dt_s)), list(x_eq)
+            xs2, ts2, vs2 = [xs[0]], [ts[0]], [vs[0]]
+            for xi, vi in zip(xs[1:], vs[1:]):
+                xs2.append(xi)
+                ts2.append(ts2[-1] + p.dt_s)
+                vs2.append(vi)
+                while pending and xi >= pending[0]:
+                    pending.pop(0)
+                    for _ in range(n_pause):
+                        xs2.append(xi)
+                        ts2.append(ts2[-1] + p.dt_s)
+                        vs2.append(0.0)
+            x, t, v = np.array(xs2), np.array(ts2), np.array(vs2)
+        att = None
+        if p.drop_db > 0:
+            att = np.zeros((len(ks), len(x)))
+            for i, xe in enumerate(x_eq):  # celda virtual de origen del borde i: k = i (fila i + 1 de ks)
+                att[i + 1] = p.drop_db * np.clip((x - xe) / p.drop_m, 0.0, 1.0)
+        _, G, sinr, best = channel(p, x, gx, Sg, ks, att)
+        extra["escenario"] = {"drop_db": p.drop_db, "drop_m": p.drop_m, "pause_s": p.pause_s, "x_eq_m": x_eq,
+                              "x_eq_por_cruce_rsrp": [c[1] for c in eq]}
 
     # tiempos de los bordes y de las ventanas
     meta_edges = []
@@ -188,7 +241,9 @@ def build(p: TrajParams):
             "src_phys": src_v % N_PHYS, "dst_phys": dst_v % N_PHYS,
             "type": "intra" if (src_v % N_PHYS, dst_v % N_PHYS) == (0, 1) else "s1",
         })
-    return assemble(p, t, x, v, G, sinr, best, W, meta_edges)
+        if "escenario" in extra:
+            meta_edges[-1]["x_eq_m"] = extra["escenario"]["x_eq_m"][i]
+    return assemble(p, t, x, v, G, sinr, best, W, meta_edges, **extra)
 
 
 def build_borde(p: TrajParams):
@@ -197,15 +252,7 @@ def build_borde(p: TrajParams):
     ks = np.arange(-1, 3)
     gx = np.arange(-p.grid_m, p.isd_m + 2 * p.grid_m, p.grid_m)
     Sg = shadowing(p, gx, ks)
-    xf = np.arange(e0 - 150.0, e0 + 150.0 + 1e-9, 0.5)
-    Rf = channel(p, xf, gx, Sg, ks)[0]
-    dR = Rf[0] - Rf[1]
-    idx = np.flatnonzero(np.sign(dR[:-1]) != np.sign(dR[1:]))
-    if len(idx):
-        xc = xf[idx] + 0.5 * dR[idx] / (dR[idx] - dR[idx + 1])  # interpolación lineal del cero
-        center, found = float(xc[np.argmin(np.abs(xc - e0))]), True
-    else:
-        center, found = e0, False
+    center, found, n_rsrp = rsrp_crossing(p, gx, Sg, ks, e0, 0, 1)
     lo, hi = center - p.amp_m, center + p.amp_m
     p.start_x_m = max(0.0, lo - p.borde_lead_m)
     v_win, v_tr = p.speed_kmh / 3.6, max(p.speed_kmh, p.transit_kmh) / 3.6
@@ -234,7 +281,7 @@ def build_borde(p: TrajParams):
             "t_win_end_s": t_arr + p.dwell_s, "src_phys": 0, "dst_phys": 1, "type": "intra"}
     return assemble(p, t, x, v, G, sinr, best, p.amp_m, [edge],
                     borde={"centro_m": center, "centro_por_cruce_rsrp": found, "cruces_centro": n_cross,
-                           "cruces_rsrp_en_150m": int(len(idx))})
+                           "cruces_rsrp_en_150m": n_rsrp})
 
 
 def write(cols, meta, out_csv: Path):
@@ -260,15 +307,19 @@ def main():
     ap.add_argument("--mode", choices=["corredor", "borde"], default="corredor")
     ap.add_argument("--amp", type=float, default=25.0, help="borde: semiamplitud del vaivén (m)")
     ap.add_argument("--dwell", type=float, default=300.0, help="borde: duración del vaivén (s)")
+    ap.add_argument("--drop-db", type=float, default=0.0, help="B1 esquina: caída de la celda de origen (dB)")
+    ap.add_argument("--drop-m", type=float, default=20.0, help="B1 esquina: distancia de la caída (m)")
+    ap.add_argument("--pause", type=float, default=0.0, help="B2 parada: tiempo detenido en el borde (s)")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     p = TrajParams(speed_kmh=a.speed, seed=a.seed, crossings=a.crossings, isd_m=a.isd, sigma_db=a.sigma,
                    dcorr_m=a.dcorr, window_m=a.window, transit_kmh=a.transit, dt_s=a.dt, mode=a.mode, amp_m=a.amp,
-                   dwell_s=a.dwell)
+                   dwell_s=a.dwell, drop_db=a.drop_db, drop_m=a.drop_m, pause_s=a.pause)
     cols, meta = build(p)
     write(cols, meta, a.out)
     print(f"{a.out}: {meta['duration_s']:.1f} s, {len(meta['edges'])} bordes, ventana ±{meta['window_m']:.0f} m, "
-          f"Doppler {meta['doppler_hz']:.1f} Hz" + (f", vaivén: {meta['borde']}" if "borde" in meta else ""))
+          f"Doppler {meta['doppler_hz']:.1f} Hz" + (f", vaivén: {meta['borde']}" if "borde" in meta else "")
+          + (f", escenario: {meta['escenario']}" if "escenario" in meta else ""))
 
 
 if __name__ == "__main__":
