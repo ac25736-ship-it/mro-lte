@@ -1,0 +1,195 @@
+== Tabla por configuración y velocidad (J con w = 0,25, T_pp = 1 s)
+    config  velocidad  offset_db  hys_db  ttt_ms  corridas  bordes     J  fallos  tardios  prematuros  erroneos  rlf_otro  pp1  pp2  pp5  fallos_borde_hi   hof  hof_hi  ho_borde  interrupcion_ms_borde  interrupcion_max_ms  interrupcion_ho_mediana_ms  en_meseta
+       DEF          3      3.000   0.000     480        10      10 0.000       0        0           0         0         0    0    0    0            0.369 0.000   0.161     2.000                145.235               98.962                      67.961       True
+       DEF         30      3.000   0.000     480        10      30 0.000       0        0           0         0         0    0    1    5            0.123 0.000   0.088     1.333                 95.123               87.202                      67.949       True
+       DEF         45      3.000   0.000     480        10      30 0.000       0        0           0         0         0    0    1    4            0.123 0.000   0.092     1.267                 92.597               96.275                      74.421       True
+       DEF         60      3.000   0.000     480        10      30 0.067       2        2           0         0         0    0    2    5            0.241 0.050   0.165     1.267                109.795              484.192                      74.085       True
+  RULE-mal          3      6.000   0.000     480        10      10 0.000       0        0           0         0         0    0    0    0            0.369 0.000   0.278     1.000                 71.263               89.089                      67.966      False
+  RULE-mal         30      4.000   1.000     480        10      30 0.133       4        4           0         0         0    0    0    1            0.341 0.125   0.281     0.933               2529.094            72714.828                      74.497      False
+  RULE-mal         45      4.000   1.000     480        10      30 0.167       5        5           0         0         0    0    0    0            0.389 0.147   0.301     0.967                126.303              527.054                      69.495      False
+  RULE-mal         60      4.000   1.000     480        10      30 0.233       7        7           0         0         0    0    0    0            0.481 0.233   0.409     0.767               2094.312            58878.463                      74.283      False
+  RULE-def         30      2.000   1.000     480         5      15 0.000       0        0           0         0         0    0    1    4            0.246 0.000   0.155     1.400                101.163               89.272                      74.053       True
+  RULE-def         60      2.000   1.000     480         5      15 0.067       1        1           0         0         0    0    0    0            0.371 0.067   0.298     0.933                 70.049               96.978                      67.847       True
+        ML          3      0.000   0.000     640        10      10 0.000       0        0           0         0         0    0    0    3            0.369 0.000   0.071     5.000                362.202               95.429                      68.641       True
+        ML         30      2.000   0.000     160        10      30 0.000       0        0           0         0         0    0    5   12            0.123 0.000   0.071     1.667                117.425               96.806                      71.306       True
+        ML         45      2.000   0.000     160        10      30 0.017       0        0           0         0         0    2    9   21            0.123 0.000   0.062     1.933                139.285               96.541                      74.243       True
+        ML         60      2.000   0.000     160        10      30 0.033       0        0           0         0         1    4   13   28            0.123 0.000   0.057     2.133                224.823             2312.599                      68.361       True
+       OG1          3      3.500   0.500     320         5       5 0.000       0        0           0         0         0    0    0    0            0.738 0.000   0.324     1.600                119.661               89.028                      71.773       True
+       OG1         30      3.500   0.500     320         5      15 0.000       0        0           0         0         0    0    0    3            0.246 0.000   0.168     1.267                 91.697               89.043                      73.922       True
+       OG1         45      3.500   0.500     320         5      15 0.000       0        0           0         0         0    0    0    1            0.246 0.000   0.184     1.133                 82.093               86.413                      74.919       True
+       OG1         60      3.500   0.500     320         5      15 0.000       0        0           0         0         0    0    0    0            0.246 0.000   0.204     1.000                 71.072               86.970                      67.947       True
+       OG2          3      1.000   1.500     160         5       5 0.000       0        0           0         0         0    0    0    0            0.738 0.000   0.243     2.400                172.205               89.119                      67.930       True
+       OG2         30      1.000   1.500     160         5      15 0.000       0        0           0         0         0    0    2    5            0.246 0.000   0.143     1.533                114.398              106.041                      75.001       True
+       OG2         45      1.000   1.500     160         5      15 0.000       0        0           0         0         0    0    3    7            0.246 0.000   0.133     1.667                115.568               76.525                      67.965       True
+       OG2         60      1.000   1.500     160         5      15 0.000       0        0           0         0         0    0    2    7            0.246 0.000   0.143     1.533                107.893               96.623                      74.824       True
+    REF-SS          3      3.000   0.000     480         5       5 0.000       0        0           0         0         0    0    0    0            0.738 0.000   0.243     2.400                173.567               98.962                      67.961       True
+    REF-SS         30      3.000   0.000     320         5      15 0.000       0        0           0         0         0    0    1    4            0.246 0.000   0.155     1.400                102.503               96.816                      68.579       True
+    REF-SS         45      3.000   0.000     320         5      15 0.000       0        0           0         0         0    0    2    5            0.246 0.000   0.143     1.533                113.075               96.283                      73.971       True
+    REF-SS         60      3.000   0.000     256         5      15 0.000       0        0           0         0         0    0    2    5            0.246 0.000   0.155     1.400                 94.501               76.415                      67.940       True
+ML-robusto          3      3.000   1.000     320         5       5 0.000       0        0           0         0         0    0    0    0            0.738 0.000   0.324     1.600                114.715               95.982                      67.899       True
+ML-robusto         30      3.000   1.500     160        10      30 0.000       0        0           0         0         0    0    0    3            0.123 0.000   0.102     1.133                 81.442               96.330                      69.590       True
+ML-robusto         45      3.000   1.500     160        10      30 0.000       0        0           0         0         0    0    1    4            0.123 0.000   0.092     1.267                 92.918               96.505                      71.856       True
+ML-robusto         60      3.000   1.000     160        10      30 0.000       0        0           0         0         0    0    3    6            0.123 0.000   0.092     1.267                133.786             1420.605                      68.097       True
+
+== Comparaciones pareadas (D = J(A) − J(B); δ = 0,10; límite superior = máx(bootstrap, t))
+      familia          A        B velocidad  n_semillas  D_media  boot_lo  boot_hi   t_lo   t_hi  lim_sup_conservador  no_inferior  superior  p_signos_A_menor  p_signos_no_inf  n_D_neg  n_D_cero  n_D_pos
+confirmatorio         ML      DEF         3          10    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.001        0        10        0
+confirmatorio         ML      DEF        30          10    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.001        0        10        0
+confirmatorio         ML      DEF        45          10    0.017    0.000    0.042 -0.008  0.042                0.042         True     False             1.000            0.001        0         8        2
+confirmatorio         ML      DEF        60          10   -0.033   -0.142    0.067 -0.160  0.093                0.093         True     False             0.375            0.015        2         6        2
+confirmatorio         ML      DEF   3/30/60          10   -0.014   -0.057    0.029 -0.068  0.040                0.040         True     False             0.375            0.002        2         6        2
+confirmatorio         ML RULE-mal         3          10    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.001        0        10        0
+confirmatorio         ML RULE-mal        30          10   -0.133   -0.267    0.000 -0.300  0.033                0.033         True     False             0.125            0.001        3         7        0
+confirmatorio         ML RULE-mal        45          10   -0.150   -0.292   -0.025 -0.320  0.020                0.020         True     False             0.062            0.001        4         5        1
+confirmatorio         ML RULE-mal        60          10   -0.200   -0.392   -0.025 -0.425  0.025                0.025         True     False             0.055            0.009        5         3        2
+confirmatorio         ML RULE-mal   3/30/60          10   -0.143   -0.243   -0.050 -0.278 -0.008               -0.008         True      True             0.027            0.002        6         2        2
+ exploratorio ML-robusto      DEF         3           5    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.031        0         5        0
+ exploratorio ML-robusto      DEF        30          10    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.001        0        10        0
+ exploratorio ML-robusto      DEF        45          10    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.001        0        10        0
+ exploratorio ML-robusto      DEF        60          10   -0.067   -0.167    0.000 -0.167  0.034                0.034         True     False             0.250            0.001        2         8        0
+ exploratorio ML-robusto      DEF   3/30/60           5   -0.029   -0.086    0.000 -0.108  0.051                0.051         True     False             0.500            0.031        1         4        0
+ exploratorio ML-robusto RULE-mal         3           5    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.031        0         5        0
+ exploratorio ML-robusto RULE-mal        30          10   -0.133   -0.267    0.000 -0.300  0.033                0.033         True     False             0.125            0.001        3         7        0
+ exploratorio ML-robusto RULE-mal        45          10   -0.167   -0.300   -0.033 -0.335  0.002                0.002         True     False             0.062            0.001        4         6        0
+ exploratorio ML-robusto RULE-mal        60          10   -0.233   -0.400   -0.100 -0.430 -0.037               -0.037         True      True             0.031            0.001        5         5        0
+ exploratorio ML-robusto RULE-mal   3/30/60           5   -0.171   -0.314   -0.029 -0.403  0.060                0.060         True     False             0.125            0.031        3         2        0
+ exploratorio ML-robusto       ML         3           5    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.031        0         5        0
+ exploratorio ML-robusto       ML        30          10    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.001        0        10        0
+ exploratorio ML-robusto       ML        45          10   -0.017   -0.042    0.000 -0.042  0.008                0.008         True     False             0.250            0.001        2         8        0
+ exploratorio ML-robusto       ML        60          10   -0.033   -0.083    0.000 -0.091  0.024                0.024         True     False             0.250            0.001        2         8        0
+ exploratorio ML-robusto       ML   3/30/60           5   -0.007   -0.021    0.000 -0.027  0.013                0.013         True     False             0.500            0.031        1         4        0
+  descriptivo         ML      OG1         3           5    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.031        0         5        0
+  descriptivo         ML      OG1        30           5    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.031        0         5        0
+  descriptivo         ML      OG1        45           5    0.017    0.000    0.050 -0.030  0.063                0.063         True     False             1.000            0.031        0         4        1
+  descriptivo         ML      OG1        60           5    0.017    0.000    0.050 -0.030  0.063                0.063         True     False             1.000            0.031        0         4        1
+  descriptivo         ML      OG2         3           5    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.031        0         5        0
+  descriptivo         ML      OG2        30           5    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.031        0         5        0
+  descriptivo         ML      OG2        45           5    0.017    0.000    0.050 -0.030  0.063                0.063         True     False             1.000            0.031        0         4        1
+  descriptivo         ML      OG2        60           5    0.017    0.000    0.050 -0.030  0.063                0.063         True     False             1.000            0.031        0         4        1
+  descriptivo         ML   REF-SS         3           5    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.031        0         5        0
+  descriptivo         ML   REF-SS        30           5    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.031        0         5        0
+  descriptivo         ML   REF-SS        45           5    0.017    0.000    0.050 -0.030  0.063                0.063         True     False             1.000            0.031        0         4        1
+  descriptivo         ML   REF-SS        60           5    0.017    0.000    0.050 -0.030  0.063                0.063         True     False             1.000            0.031        0         4        1
+  descriptivo   RULE-def      DEF        30           5    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.031        0         5        0
+  descriptivo   RULE-def      DEF        60           5    0.000    0.000    0.000  0.000  0.000                0.000         True     False             1.000            0.031        0         5        0
+
+H1 (no inferioridad a 3, 30 y 60 km/h frente a DEF y RULE-mal): SE CUMPLE
+H2 (no inferioridad a 45 km/h): SE CUMPLE
+
+== H3: J observada de OG1/OG2 frente al intervalo de predicción del 95 % del GB
+config  velocidad  offset_db  hys_db  ttt_ms  corridas  J_obs  J_pred_media  IP95_lo  IP95_hi  dentro
+   OG1          3      3.500   0.500     320         5  0.000         0.000    0.000    0.000    True
+   OG1         30      3.500   0.500     320         5  0.000         0.001    0.000    0.017    True
+   OG1         45      3.500   0.500     320         5  0.000         0.001    0.000    0.017    True
+   OG1         60      3.500   0.500     320         5  0.000         0.001    0.000    0.017    True
+   OG2          3      1.000   1.500     160         5  0.000         0.000    0.000    0.000    True
+   OG2         30      1.000   1.500     160         5  0.000         0.001    0.000    0.017    True
+   OG2         45      1.000   1.500     160         5  0.000         0.001    0.000    0.000    True
+   OG2         60      1.000   1.500     160         5  0.000         0.001    0.000    0.000    True
+H3: SE CUMPLE (8/8 dentro)
+
+== Sensibilidad (w, T_pp, w por tipo de borde)
+ variante     w  w_intra  w_s1  t_pp_s  velocidad ml_recomendado cambia_recomendacion  n_empate                       ranking_J  lim_sup_ML_DEF  lim_sup_ML_RULE    H1    H2
+        w 0.100      NaN   NaN       1          3        1/0/320                 True       457 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000  True  True
+        w 0.100      NaN   NaN       1         30        2/0/160                False       329 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033  True  True
+        w 0.100      NaN   NaN       1         45        2/0/160                False       329 DEF = OG1 = OG2 < ML < RULE-mal           0.017            0.009  True  True
+        w 0.100      NaN   NaN       1         60        2/0/160                False       268 OG1 = OG2 < ML < DEF < RULE-mal           0.055           -0.014  True  True
+        w 0.250      NaN   NaN       1          3        0/0/640                False       417 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000  True  True
+        w 0.250      NaN   NaN       1         30        2/0/160                False       329 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033  True  True
+        w 0.250      NaN   NaN       1         45        2/0/160                False       329 DEF = OG1 = OG2 < ML < RULE-mal           0.042            0.020  True  True
+        w 0.250      NaN   NaN       1         60        2/0/160                False       262 OG1 = OG2 < ML < DEF < RULE-mal           0.093            0.025  True  True
+        w 0.500      NaN   NaN       1          3        2/0/320                 True       411 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False  True
+        w 0.500      NaN   NaN       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False  True
+        w 0.500      NaN   NaN       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.084            0.043 False  True
+        w 0.500      NaN   NaN       1         60        2/0/160                False       262 OG1 = OG2 < DEF = ML < RULE-mal           0.169            0.097 False  True
+        w 1.000      NaN   NaN       1          3        2/0/320                 True       407 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False False
+        w 1.000      NaN   NaN       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False False
+        w 1.000      NaN   NaN       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.167            0.096 False False
+        w 1.000      NaN   NaN       1         60        2/0/160                False       262 OG1 = OG2 < DEF < ML < RULE-mal           0.337            0.256 False False
+      tpp 0.250      NaN   NaN       2          3        0/0/640                 None       417 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False False
+      tpp 0.250      NaN   NaN       2         30        2/0/160                 None       329 OG1 < DEF < OG2 < ML < RULE-mal           0.084            0.087 False False
+      tpp 0.250      NaN   NaN       2         45        2/0/160                 None       329 OG1 < DEF < OG2 < ML < RULE-mal           0.134            0.089 False False
+      tpp 0.250      NaN   NaN       2         60        2/0/160                 None       262 OG1 < OG2 < DEF < ML < RULE-mal           0.171            0.095 False False
+      tpp 0.250      NaN   NaN       5          3        0/0/640                 None       417 DEF = RULE-mal = OG1 = OG2 < ML           0.161            0.161 False False
+      tpp 0.250      NaN   NaN       5         30        2/0/160                 None       329 DEF < OG1 < OG2 < ML < RULE-mal           0.138            0.139 False False
+      tpp 0.250      NaN   NaN       5         45        2/0/160                 None       329 OG1 < DEF < OG2 < RULE-mal < ML           0.279            0.225 False False
+      tpp 0.250      NaN   NaN       5         60        2/0/160                 None       262 OG1 < DEF < OG2 < RULE-mal = ML           0.328            0.247 False False
+     wsep   NaN    0.750 0.250       1          3        2/0/320                 True       407 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False  True
+     wsep   NaN    0.750 0.250       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False  True
+     wsep   NaN    0.750 0.250       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.042            0.020 False  True
+     wsep   NaN    0.750 0.250       1         60        2/0/160                False       262 OG1 = OG2 < ML < DEF < RULE-mal           0.123            0.056 False  True
+wsep_grid   NaN    0.100 0.100       1          3        1/0/320                 True       457 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000  True  True
+wsep_grid   NaN    0.100 0.100       1         30        2/0/160                False       329 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033  True  True
+wsep_grid   NaN    0.100 0.100       1         45        2/0/160                False       329 DEF = OG1 = OG2 < ML < RULE-mal           0.017            0.009  True  True
+wsep_grid   NaN    0.100 0.100       1         60        2/0/160                False       268 OG1 = OG2 < ML < DEF < RULE-mal           0.055           -0.014  True  True
+wsep_grid   NaN    0.100 0.250       1          3        1/0/320                 True       457 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000  True  True
+wsep_grid   NaN    0.100 0.250       1         30        2/0/160                False       329 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033  True  True
+wsep_grid   NaN    0.100 0.250       1         45        2/0/160                False       329 DEF = OG1 = OG2 < ML < RULE-mal           0.042            0.020  True  True
+wsep_grid   NaN    0.100 0.250       1         60        2/0/160                False       262 OG1 = OG2 < ML < DEF < RULE-mal           0.086            0.017  True  True
+wsep_grid   NaN    0.100 0.500       1          3        1/0/320                 True       457 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False  True
+wsep_grid   NaN    0.100 0.500       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False  True
+wsep_grid   NaN    0.100 0.500       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.084            0.043 False  True
+wsep_grid   NaN    0.100 0.500       1         60        2/0/160                False       262 OG1 = OG2 < ML < DEF < RULE-mal           0.150            0.076 False  True
+wsep_grid   NaN    0.100 1.000       1          3        1/0/320                 True       457 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False False
+wsep_grid   NaN    0.100 1.000       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False False
+wsep_grid   NaN    0.100 1.000       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.167            0.096 False False
+wsep_grid   NaN    0.100 1.000       1         60        2/0/160                False       262 OG1 = OG2 < DEF < ML < RULE-mal           0.299            0.212 False False
+wsep_grid   NaN    0.250 0.100       1          3        0/0/640                False       417 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000  True  True
+wsep_grid   NaN    0.250 0.100       1         30        2/0/160                False       329 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033  True  True
+wsep_grid   NaN    0.250 0.100       1         45        2/0/160                False       329 DEF = OG1 = OG2 < ML < RULE-mal           0.017            0.009  True  True
+wsep_grid   NaN    0.250 0.100       1         60        2/0/160                False       262 OG1 = OG2 < ML < DEF < RULE-mal           0.062           -0.005  True  True
+wsep_grid   NaN    0.250 0.250       1          3        0/0/640                False       417 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000  True  True
+wsep_grid   NaN    0.250 0.250       1         30        2/0/160                False       329 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033  True  True
+wsep_grid   NaN    0.250 0.250       1         45        2/0/160                False       329 DEF = OG1 = OG2 < ML < RULE-mal           0.042            0.020  True  True
+wsep_grid   NaN    0.250 0.250       1         60        2/0/160                False       262 OG1 = OG2 < ML < DEF < RULE-mal           0.093            0.025  True  True
+wsep_grid   NaN    0.250 0.500       1          3        0/0/640                False       417 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False  True
+wsep_grid   NaN    0.250 0.500       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False  True
+wsep_grid   NaN    0.250 0.500       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.084            0.043 False  True
+wsep_grid   NaN    0.250 0.500       1         60        2/0/160                False       262 OG1 = OG2 < ML < DEF < RULE-mal           0.157            0.083 False  True
+wsep_grid   NaN    0.250 1.000       1          3        0/0/640                False       417 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False False
+wsep_grid   NaN    0.250 1.000       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False False
+wsep_grid   NaN    0.250 1.000       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.167            0.096 False False
+wsep_grid   NaN    0.250 1.000       1         60        2/0/160                False       262 OG1 = OG2 < DEF < ML < RULE-mal           0.304            0.218 False False
+wsep_grid   NaN    0.500 0.100       1          3        2/0/320                 True       411 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000  True  True
+wsep_grid   NaN    0.500 0.100       1         30        2/0/160                False       329 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033  True  True
+wsep_grid   NaN    0.500 0.100       1         45        2/0/160                False       329 DEF = OG1 = OG2 < ML < RULE-mal           0.017            0.009  True  True
+wsep_grid   NaN    0.500 0.100       1         60        2/0/160                False       262 OG1 = OG2 < ML < DEF < RULE-mal           0.078            0.011  True  True
+wsep_grid   NaN    0.500 0.250       1          3        2/0/320                 True       411 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False  True
+wsep_grid   NaN    0.500 0.250       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False  True
+wsep_grid   NaN    0.500 0.250       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.042            0.020 False  True
+wsep_grid   NaN    0.500 0.250       1         60        2/0/160                False       262 OG1 = OG2 < ML < DEF < RULE-mal           0.107            0.040 False  True
+wsep_grid   NaN    0.500 0.500       1          3        2/0/320                 True       411 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False  True
+wsep_grid   NaN    0.500 0.500       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False  True
+wsep_grid   NaN    0.500 0.500       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.084            0.043 False  True
+wsep_grid   NaN    0.500 0.500       1         60        2/0/160                False       262 OG1 = OG2 < DEF = ML < RULE-mal           0.169            0.097 False  True
+wsep_grid   NaN    0.500 1.000       1          3        2/0/320                 True       411 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False False
+wsep_grid   NaN    0.500 1.000       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False False
+wsep_grid   NaN    0.500 1.000       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.167            0.096 False False
+wsep_grid   NaN    0.500 1.000       1         60        2/0/160                False       262 OG1 = OG2 < DEF < ML < RULE-mal           0.314            0.230 False False
+wsep_grid   NaN    1.000 0.100       1          3        2/0/320                 True       407 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False  True
+wsep_grid   NaN    1.000 0.100       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False  True
+wsep_grid   NaN    1.000 0.100       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.017            0.009 False  True
+wsep_grid   NaN    1.000 0.100       1         60        2/0/160                False       262 OG1 = OG2 < ML < DEF < RULE-mal           0.115            0.046 False  True
+wsep_grid   NaN    1.000 0.250       1          3        2/0/320                 True       407 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False  True
+wsep_grid   NaN    1.000 0.250       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False  True
+wsep_grid   NaN    1.000 0.250       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.042            0.020 False  True
+wsep_grid   NaN    1.000 0.250       1         60        2/0/160                False       262 OG1 = OG2 < ML < DEF < RULE-mal           0.142            0.074 False  True
+wsep_grid   NaN    1.000 0.500       1          3        2/0/320                 True       407 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False  True
+wsep_grid   NaN    1.000 0.500       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False  True
+wsep_grid   NaN    1.000 0.500       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.084            0.043 False  True
+wsep_grid   NaN    1.000 0.500       1         60        2/0/160                False       262 OG1 = OG2 < DEF < ML < RULE-mal           0.198            0.128 False  True
+wsep_grid   NaN    1.000 1.000       1          3        2/0/320                 True       407 DEF = RULE-mal = ML = OG1 = OG2           0.000            0.000 False False
+wsep_grid   NaN    1.000 1.000       1         30        2/0/160                False       333 DEF = ML = OG1 = OG2 < RULE-mal           0.000            0.033 False False
+wsep_grid   NaN    1.000 1.000       1         45        2/0/160                False       333 DEF = OG1 = OG2 < ML < RULE-mal           0.167            0.096 False False
+wsep_grid   NaN    1.000 1.000       1         60        2/0/160                False       262 OG1 = OG2 < DEF < ML < RULE-mal           0.337            0.256 False False
+
+== Recorrido de RULE (results/mro_rule_trayectorias.csv, filas finales)
+  inicio  speed_kmh  iter   final       parada
+RULE-def          3     0 2/1/480 convergencia
+RULE-def         30     0 2/1/480 convergencia
+RULE-def         60     0 2/1/480 convergencia
+RULE-def         45     0 2/1/480 convergencia
+RULE-mal          3     0 6/0/480 convergencia
+RULE-mal         30     1 4/1/480 convergencia
+RULE-mal         60     1 4/1/480 convergencia
+RULE-mal         45     1 4/1/480 convergencia
