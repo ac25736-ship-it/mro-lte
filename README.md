@@ -4,6 +4,8 @@ Optimización del handover (A3: offset, histéresis, TTT) con aprendizaje autom�
 emulada en software: **srsRAN 4G 23.11** (srsENB + srsUE, radios ZeroMQ) + **Open5GS 2.8** (EPC) + un broker
 **GNU Radio** headless que combina 3 celdas (2 eNB) con ganancias controladas por XML-RPC.
 
+> **Equipo: empezar por [`HANDOFF.md`](HANDOFF.md)** (estado, instalación, reglas y reparto).
+>
 > Bitácora técnica, decisiones y problemas: `docs/bitacora.md`. Versiones exactas: `docs/versiones.md`.
 
 ## Estructura
@@ -28,7 +30,7 @@ bash scripts/mongo_docker.sh                               # MongoDB 7.0 en Dock
 sudo bash scripts/setup_open5gs.sh                         # MME: PLMN 001-01, TAC 7; deshabilita mongod nativo
 bash scripts/add_subscriber.sh                             # USIM de prueba en el HSS
 bash scripts/build_srsran.sh                               # srsRAN 23.11 con ZMQ (-DENABLE_WERROR=OFF)
-bash scripts/setup_python.sh                               # .venv con pandas/sklearn/...
+bash scripts/setup_python.sh                               # .venv (Python >= 3.12; en 22.04 usa uv)
 sudo bash scripts/setup_sudo_window.sh                     # opcional: ventana sudo compartida (15 min)
 powerprofilesctl set performance                           # recomendado durante las corridas
 ```
