@@ -499,3 +499,14 @@ J ≤ 0,067; RULE-mal, fuera de la meseta, tiene J de 0,13–0,23 a 30/45/60 km/
   margen: M0 14,2 → M3 2,6, y DEF igual a M3. ML (0/0/640) hace 12,2 HO por corrida, con 0,6 PP de 5 s.
 - Archivos: `data/replicacion*.csv`, `results/replicacion_*.csv` y `results/replicacion_resumen.txt`.
 - **Sigue:** `--plan ext_piloto` (0,8 h) y `--plan ext_calib`.
+
+## 2026-10-26 — Piloto de la extensión A (§2.2): A90 y A120 aprobadas
+- `sweep.py --plan ext_piloto` en `4730f0d`, 14:04–14:49: **20/20 OK**, solo DEF, semillas 4001–4010.
+- **Criterios de infraestructura:** A90 10/10 y A120 10/10 corridas válidas. `late_steps` = 0 en las 20 (a 120 km/h:
+  0/4652 pasos). Duración de la trayectoria como la prevista (93 s a 120 km/h). → **Las dos condiciones siguen.**
+  Resumen: `results/ext_piloto_resumen.json`.
+- **Nota de transparencia:** al revisar la salud de la primera corrida (`v120_..._s4001_A120`) se contaron por error
+  las líneas con "HO" de `ue_stdout.txt` (6). §2.2 dice que en el piloto no se mira ningún KPI de movilidad. Fue una
+  sola corrida de DEF, no se calcularon fallos, PP ni J, y no entra en ninguna decisión (los criterios del piloto son
+  de infraestructura). No se repitió.
+- La calibración de B (`ext_calib`) arrancó encadenada a las 14:49.

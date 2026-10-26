@@ -1,0 +1,134 @@
+{
+  "A90": {
+    "corridas": [
+      {
+        "run": "v90_o3_h0_t480_s4001_A90",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v90_o3_h0_t480_s4002_A90",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v90_o3_h0_t480_s4003_A90",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v90_o3_h0_t480_s4004_A90",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v90_o3_h0_t480_s4005_A90",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v90_o3_h0_t480_s4006_A90",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v90_o3_h0_t480_s4007_A90",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v90_o3_h0_t480_s4008_A90",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v90_o3_h0_t480_s4009_A90",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v90_o3_h0_t480_s4010_A90",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      }
+    ],
+    "ok": 10,
+    "aprobada": true
+  },
+  "A120": {
+    "corridas": [
+      {
+        "run": "v120_o3_h0_t480_s4001_A120",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v120_o3_h0_t480_s4002_A120",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v120_o3_h0_t480_s4003_A120",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v120_o3_h0_t480_s4004_A120",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v120_o3_h0_t480_s4005_A120",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v120_o3_h0_t480_s4006_A120",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v120_o3_h0_t480_s4007_A120",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v120_o3_h0_t480_s4008_A120",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v120_o3_h0_t480_s4009_A120",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      },
+      {
+        "run": "v120_o3_h0_t480_s4010_A120",
+        "done": true,
+        "late_frac": 0.0,
+        "ok": true
+      }
+    ],
+    "ok": 10,
+    "aprobada": true
+  }
+}
