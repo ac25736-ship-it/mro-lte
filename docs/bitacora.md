@@ -477,3 +477,25 @@ J ≤ 0,067; RULE-mal, fuera de la meseta, tiene J de 0,13–0,23 a 30/45/60 km/
   combinaciones no medidas que visita la RULE se completan con la predicción del modelo.
 - **Sigue:** `sudo .venv/bin/python orchestrator/sweep.py --plan replicacion` (9,1 h; necesita sudo con contraseña),
   después `--plan ext_piloto` (0,8 h) y `--plan ext_calib`.
+
+## 2026-10-26 — Replicación confirmatoria (§10): R1 y R2 se cumplen
+- **Sesión:** `sweep.py --plan replicacion` en `3975f12`, en dos tramos: 2026-10-25 17:54–23:33 (73 corridas,
+  pausada con runs/STOP por apagado de la PC) y 2026-10-26 07:28–10:52 (37). **110/110 OK, 0 fallidas, 0 reintentos.**
+- **Análisis congelado** (`analysis/replicacion.py`, idéntico al tag `replicacion-congelada`), con D1–D3 y D5:
+  - Semillas excluidas: ninguna (n = 10 en las 4 velocidades).
+  - **R1 SE CUMPLE (12/12).** Límite superior conservador de D = J(ML-robusto) − J(DEF): 3 y 30 km/h → 0,000;
+    45 km/h → 0,042; 60 km/h → −0,010 (w = 0,25; T_pp = 1 s), −0,007 (w = 0,5) y −0,010 (T_pp = 2 s).
+  - **R2 SE CUMPLE:** HO/borde ML − DEF ≤ 0,5 en las 4 velocidades. Límites: 0,203 / 0,030 / 0,126 / 0,367. A 3 km/h
+    no hizo falta la limitación declarada.
+- **Eventos** (D2: `rlf_otro` aparte; hubo 0 en ambos brazos):
+  - DEF: 45 km/h, 1 HO tardío (con caída); 60 km/h, 4 HO tardíos (3 con caída) y 1 PP de 1 s.
+  - ML-robusto: **0 fallos y 0 PP de 1 s en las 4 velocidades.**
+- **Superioridad (exploratoria, no preregistrada en §10):**
+  - A 60 km/h el límite superior conservador queda < 0 en las 3 especificaciones (`superior = True`).
+  - La prueba exacta de signos da p = 0,0625: 4 semillas con D < 0 y 6 con D = 0, y con 4 semillas el mínimo posible
+    es 1/16. Se informa como "reducción observada, no concluyente por la prueba de signos".
+- **Descriptivo:** ML-robusto a 30 km/h tuvo una interrupción máxima de 1415 ms sin fallo ni PP; queda en la tabla.
+- **Peatón en el borde (§9.1, descriptivo):** 0 fallos en todas las configuraciones. Los HO por corrida bajan con el
+  margen: M0 14,2 → M3 2,6, y DEF igual a M3. ML (0/0/640) hace 12,2 HO por corrida, con 0,6 PP de 5 s.
+- Archivos: `data/replicacion*.csv`, `results/replicacion_*.csv` y `results/replicacion_resumen.txt`.
+- **Sigue:** `--plan ext_piloto` (0,8 h) y `--plan ext_calib`.
