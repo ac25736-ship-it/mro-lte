@@ -45,6 +45,14 @@ recorte:
   half_grid_b: false       # 2: tablero de ajedrez (i_offset + i_hys + i_TTT par, 32 combinaciones) en la extensión B
 # Paso 3 (tag extensiones-escenarios): condición -> {} (A aprobada en el piloto), intensidad elegida (B) o null
 # (descartada). Lo escribe `sweep.py --plan ext_calib --write-calibrated` a partir de los resúmenes.
-calibrated: null
+calibrated:
+  A90: {}
+  A120: {}
+  B1_v3: null
+  B2_v3: null
+  B3_v3: null
+  B1_v30: {drop_db: 15, drop_m: 10}
+  B2_v30: null
+  B3_v30: null
 # Paso 5 (tag extensiones-configs): condición -> {ML: {offset_db, hys_db, ttt_ms}, RULE: {...}}.
 confirm: null

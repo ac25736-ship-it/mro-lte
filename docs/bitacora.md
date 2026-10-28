@@ -510,3 +510,30 @@ J ≤ 0,067; RULE-mal, fuera de la meseta, tiene J de 0,13–0,23 a 30/45/60 km/
   sola corrida de DEF, no se calcularon fallos, PP ni J, y no entra en ninguna decisión (los criterios del piloto son
   de infraestructura). No se repitió.
 - La calibración de B (`ext_calib`) arrancó encadenada a las 14:49.
+
+## 2026-10-27 — Calibración de la extensión B (§3.2) y tag extensiones-escenarios
+- `sweep.py --plan ext_calib`, en dos tramos: 2026-10-26 14:49–2026-10-27 00:40 (pausada con runs/STOP por apagado)
+  y 2026-10-27 07:25–16:32. **190 corridas de DEF, todas OK** (semillas 4101–4110), en el orden preregistrado y con
+  parada en la primera intensidad que cumple (≥ 7/10 corridas con algún fallo o PP de 1 s).
+- Veredictos (corridas con evento / 10):
+
+| Condición | Intensidades probadas | Resultado |
+|---|---|---|
+| B1_v3 esquina | d10L20 0 · d10L10 0 · d15L20 0 · d15L10 0 · d20L20 0 · d20L10 0 | descartada |
+| B2_v3 parada | p5 0 · p10 0 · p20 0 | descartada |
+| B3_v3 σ 8 dB | c50 0 · c20 0 | descartada |
+| **B1_v30 esquina** | d10L20 0 · d10L10 2 · d15L20 0 · **d15L10 8** | **15 dB en 10 m** |
+| B2_v30 parada | p5 0 · p10 0 · p20 0 | descartada |
+| B3_v30 σ 8 dB | c50 1 · c20 4 | descartada |
+
+- **Lectura:**
+  - A 3 km/h DEF no falla con ninguno de los tres escenarios, lo que es coherente con J = 0 en la replicación. A paso
+    de peatón, el A3 por defecto se dispara mucho antes de que la SINR llegue a Qout. En B1_v3 se verificó que la
+    caída sí se aplica: la SINR de C1 baja de 0 a −21 dB en 20 m.
+  - La parada en el borde no provoca fallos ni PP a ninguna velocidad.
+  - En la esquina a 30 km/h manda la pendiente de la caída: 1,5 dB/m alcanza; 0,75 y 1 dB/m no.
+- **Pasan al barrido: A90, A120 y B1_v30** (3 condiciones × 64 = 192 corridas, ≈ 9,5 h). Las familias de Holm
+  quedan HA1/HA2 con m = 2 y HB1/HB2 con m = 1.
+- `--write-calibrated` → sección `calibrated` de `configs/extensiones.yaml`. Resumen: `results/ext_calib_resumen.json`.
+- Nota operativa: el vigilante de esta sesión usaba `pgrep -f` con un patrón que también coincidía con su propia
+  línea de comando, así que no avisó el fin. No afectó a ninguna corrida.

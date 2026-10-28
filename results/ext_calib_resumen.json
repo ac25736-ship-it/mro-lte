@@ -1,0 +1,215 @@
+{
+  "B1_v3": {
+    "candidatos": [
+      {
+        "intensidad": {
+          "drop_db": 10,
+          "drop_m": 20
+        },
+        "etiqueta": "B1d10L20",
+        "completas": 10,
+        "con_evento": 0
+      },
+      {
+        "intensidad": {
+          "drop_db": 10,
+          "drop_m": 10
+        },
+        "etiqueta": "B1d10L10",
+        "completas": 10,
+        "con_evento": 0
+      },
+      {
+        "intensidad": {
+          "drop_db": 15,
+          "drop_m": 20
+        },
+        "etiqueta": "B1d15L20",
+        "completas": 10,
+        "con_evento": 0
+      },
+      {
+        "intensidad": {
+          "drop_db": 15,
+          "drop_m": 10
+        },
+        "etiqueta": "B1d15L10",
+        "completas": 10,
+        "con_evento": 0
+      },
+      {
+        "intensidad": {
+          "drop_db": 20,
+          "drop_m": 20
+        },
+        "etiqueta": "B1d20L20",
+        "completas": 10,
+        "con_evento": 0
+      },
+      {
+        "intensidad": {
+          "drop_db": 20,
+          "drop_m": 10
+        },
+        "etiqueta": "B1d20L10",
+        "completas": 10,
+        "con_evento": 0
+      }
+    ],
+    "elegida": null,
+    "completa": true
+  },
+  "B2_v3": {
+    "candidatos": [
+      {
+        "intensidad": {
+          "pause_s": 5
+        },
+        "etiqueta": "B2p5",
+        "completas": 10,
+        "con_evento": 0
+      },
+      {
+        "intensidad": {
+          "pause_s": 10
+        },
+        "etiqueta": "B2p10",
+        "completas": 10,
+        "con_evento": 0
+      },
+      {
+        "intensidad": {
+          "pause_s": 20
+        },
+        "etiqueta": "B2p20",
+        "completas": 10,
+        "con_evento": 0
+      }
+    ],
+    "elegida": null,
+    "completa": true
+  },
+  "B3_v3": {
+    "candidatos": [
+      {
+        "intensidad": {
+          "sigma_db": 8,
+          "dcorr_m": 50
+        },
+        "etiqueta": "B3s8c50",
+        "completas": 10,
+        "con_evento": 0
+      },
+      {
+        "intensidad": {
+          "sigma_db": 8,
+          "dcorr_m": 20
+        },
+        "etiqueta": "B3s8c20",
+        "completas": 10,
+        "con_evento": 0
+      }
+    ],
+    "elegida": null,
+    "completa": true
+  },
+  "B1_v30": {
+    "candidatos": [
+      {
+        "intensidad": {
+          "drop_db": 10,
+          "drop_m": 20
+        },
+        "etiqueta": "B1d10L20",
+        "completas": 10,
+        "con_evento": 0
+      },
+      {
+        "intensidad": {
+          "drop_db": 10,
+          "drop_m": 10
+        },
+        "etiqueta": "B1d10L10",
+        "completas": 10,
+        "con_evento": 2
+      },
+      {
+        "intensidad": {
+          "drop_db": 15,
+          "drop_m": 20
+        },
+        "etiqueta": "B1d15L20",
+        "completas": 10,
+        "con_evento": 0
+      },
+      {
+        "intensidad": {
+          "drop_db": 15,
+          "drop_m": 10
+        },
+        "etiqueta": "B1d15L10",
+        "completas": 10,
+        "con_evento": 8
+      }
+    ],
+    "elegida": {
+      "drop_db": 15,
+      "drop_m": 10
+    },
+    "completa": true
+  },
+  "B2_v30": {
+    "candidatos": [
+      {
+        "intensidad": {
+          "pause_s": 5
+        },
+        "etiqueta": "B2p5",
+        "completas": 10,
+        "con_evento": 0
+      },
+      {
+        "intensidad": {
+          "pause_s": 10
+        },
+        "etiqueta": "B2p10",
+        "completas": 10,
+        "con_evento": 0
+      },
+      {
+        "intensidad": {
+          "pause_s": 20
+        },
+        "etiqueta": "B2p20",
+        "completas": 10,
+        "con_evento": 0
+      }
+    ],
+    "elegida": null,
+    "completa": true
+  },
+  "B3_v30": {
+    "candidatos": [
+      {
+        "intensidad": {
+          "sigma_db": 8,
+          "dcorr_m": 50
+        },
+        "etiqueta": "B3s8c50",
+        "completas": 10,
+        "con_evento": 1
+      },
+      {
+        "intensidad": {
+          "sigma_db": 8,
+          "dcorr_m": 20
+        },
+        "etiqueta": "B3s8c20",
+        "completas": 10,
+        "con_evento": 4
+      }
+    ],
+    "elegida": null,
+    "completa": true
+  }
+}
