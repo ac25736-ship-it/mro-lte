@@ -558,3 +558,30 @@ J ≤ 0,067; RULE-mal, fuera de la meseta, tiene J de 0,13–0,23 a 30/45/60 km/
 - Los valores de P90 J son predicciones del modelo (pre-confirmatorias); la comparación se decide en `ext_confirm`.
 - `--write-confirm` → sección `confirm` de `configs/extensiones.yaml`. Detalle en `results/ext_ml_recomendaciones.csv`,
   `results/ext_rule_trayectorias.csv` y `results/ext_ml_meta.json`.
+
+## 2026-10-29 — Etapa confirmatoria de las extensiones (§4, §5)
+- `sweep.py --plan ext_confirm` desde el tag `extensiones-configs` (a7098e3): 07:13–11:35 (4,37 h). **90/90 corridas
+  OK** (DEF, ML y RULE × A90, A120 y B1_v30 × semillas 6001–6010). Ninguna semilla excluida.
+  El intento del 2026-10-28 20:49 no llegó a correr (sudo sin terminal); no generó corridas.
+- `parse_kpi.py --collect runs/ext/confirm` → `data/ext_confirm{,_edges,_events}.csv` (90 corridas, 270 bordes,
+  341 eventos). `analysis/extensiones.py` sin cambios.
+- **Hipótesis (w = 0,25; Holm):**
+
+| Familia | Condición | D media | Signos −/0/+ | p Holm | Resultado |
+|---|---|---|---|---|---|
+| HA1 (ML−DEF) | A90 | −0,200 | 5/5/0 | 0,031 | se cumple |
+| HA1 (ML−DEF) | A120 | −0,317 | 8/1/1 | 0,008 | se cumple |
+| HA2 (ML−RULE) | A90 | −0,133 | 4/6/0 | 0,063 | no se cumple |
+| HA2 (ML−RULE) | A120 | −0,325 | 8/1/1 | 0,008 | se cumple |
+| HB1 (ML−DEF) | B1_v30 | −0,567 | 9/1/0 | 0,002 | se cumple |
+| HB2 (ML−RULE) | B1_v30 | −0,375 | 8/2/0 | 0,004 | se cumple |
+| HB3 (no inferioridad) | B1_v30 | lím. sup. −0,370 | | | se cumple |
+
+  Robustez (w = 0,5): ML−DEF superior en las tres condiciones.
+- **Eventos (30 bordes por brazo; fallos ML/RULE/DEF):** A90 0/4/6, A120 0/10/10, B1_v30 0/11/17. Todos los fallos son
+  HO tardíos. Interrupción por borde: ML 81–96 ms frente a 155–278 ms de DEF.
+- **PP:** con T_pp = 1 s, ML/DEF = 0/0 (A90), 2/0 (A120) y 0/0 (B1_v30). Con ventanas de 2 y 5 s el ML tiene más PP
+  (A90: 6 y 8 frente a 0 y 1; A120: 4 y 10 frente a 2 y 5) y más HO por borde (1,07–1,33 frente a 0,57–0,93). El ML
+  cambia fallos por PP de 1 s pocas veces; se informa así, sin reinterpretar J.
+- Lectura (§5): "En A90, A120 y B1_v30, el ML reduce J frente a la configuración por defecto." Salidas en
+  `results/extensiones_{comparaciones,tabla}.csv` y `results/extensiones_resumen.txt`.

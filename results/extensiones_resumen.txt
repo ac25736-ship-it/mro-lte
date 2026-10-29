@@ -1,0 +1,34 @@
+Condiciones descartadas en el piloto o la calibración: ['B1_v3', 'B2_v3', 'B3_v3', 'B2_v30', 'B3_v30']
+Semillas excluidas por corrida incompleta: ninguna
+
+== Comparaciones (D = J(ML) − J(B); superioridad: p de signos con Holm < α; HB3: lím. sup. ≤ δ)
+familia condicion      w    B  n_semillas  D_media  boot_hi    t_hi  lim_sup_conservador  p_signos_A_menor  n_D_neg  n_D_cero  n_D_pos      p  no_inferior  p_holm  superior
+    HA1       A90 0.2500  DEF          10  -0.2000  -0.0667 -0.0333              -0.0333            0.0312        5         5        0 0.0312         True  0.0312      True
+    HA2       A90 0.2500 RULE          10  -0.1333  -0.0333 -0.0102              -0.0102            0.0625        4         6        0 0.0625         True  0.0625     False
+  HA1_w       A90 0.5000  DEF          10  -0.2000  -0.0667 -0.0333              -0.0333            0.0312        5         5        0 0.0312         True  0.0312      True
+    HA1      A120 0.2500  DEF          10  -0.3167  -0.1833 -0.1557              -0.1557            0.0039        8         1        1 0.0039         True  0.0078      True
+    HA2      A120 0.2500 RULE          10  -0.3250  -0.1833 -0.1553              -0.1553            0.0039        8         1        1 0.0039         True  0.0078      True
+  HA1_w      A120 0.5000  DEF          10  -0.3000  -0.1500 -0.1333              -0.1333            0.0039        8         1        1 0.0039         True  0.0078      True
+    HB1    B1_v30 0.2500  DEF          10  -0.5667  -0.4000 -0.3704              -0.3704            0.0020        9         1        0 0.0020         True  0.0020      True
+    HB2    B1_v30 0.2500 RULE          10  -0.3750  -0.2083 -0.1738              -0.1738            0.0039        8         2        0 0.0039         True  0.0039      True
+  HB1_w    B1_v30 0.5000  DEF          10  -0.5667  -0.4000 -0.3704              -0.3704            0.0020        9         1        0 0.0020         True  0.0020      True
+HA1: superioridad en 2/2 condiciones (A90, A120)
+HB1: superioridad en 1/1 condiciones (B1_v30)
+HB3: no inferioridad en 1/1 condiciones
+
+== Tabla descriptiva (J con el w primario)
+condicion brazo  offset_db  hys_db  ttt_ms  corridas  bordes      J  fallos  tardios  prematuros  erroneos  rlf_otro  pp1  pp2  pp5  ho_borde  interrupcion_ms_borde
+      A90   DEF     3.0000  0.0000     480        10      30 0.2000       6        6           0         0         0    0    0    1    0.9333               154.5893
+      A90    ML     3.0000  1.0000     160        10      30 0.0000       0        0           0         0         0    0    6    8    1.3333                95.2069
+      A90  RULE     2.0000  0.0000     480        10      30 0.1333       4        4           0         0         0    0    7   12    1.3333               151.9458
+     A120   DEF     3.0000  0.0000     480        10      30 0.3333      10       10           0         0         0    0    2    5    0.8667               196.3493
+     A120    ML     2.5000  1.0000     160        10      30 0.0167       0        0           0         0         0    2    4   10    1.3333                96.2633
+     A120  RULE     2.0000  1.0000     480        10      30 0.3417      10       10           0         0         0    1    2    5    0.8667               195.3169
+   B1_v30   DEF     3.0000  0.0000     480        10      30 0.5667      17       17           0         0         0    0    0    0    0.5667               277.6865
+   B1_v30    ML     3.0000  1.0000     160        10      30 0.0000       0        0           0         0         0    0    0    1    1.0667                81.0543
+   B1_v30  RULE     2.0000  0.0000     480        10      30 0.3750      11       11           0         0         1    1    3    5    1.1000               266.6047
+
+== Lectura (§5)
+- En A90, el ML reduce J frente a la configuración por defecto (fallos ML/DEF = 0/6, PP(1 s) ML/DEF = 0/0).
+- En A120, el ML reduce J frente a la configuración por defecto (fallos ML/DEF = 0/10, PP(1 s) ML/DEF = 2/0).
+- En B1_v30, el ML reduce J frente a la configuración por defecto (fallos ML/DEF = 0/17, PP(1 s) ML/DEF = 0/0).
