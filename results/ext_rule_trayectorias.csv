@@ -1,0 +1,6 @@
+condicion,iter,offset_db,hys_db,ttt_ms,margen_db,L,P,J,accion,medido,final,parada
+A90,0,2,1,480,3,0.3333,0.0000,0.3333,bajar margen,True,2/0/480,convergencia
+A90,1,2,0,480,2,0.0000,0.0000,0.0000,convergió,True,2/0/480,convergencia
+A120,0,2,1,480,3,0.0000,0.0000,0.0000,convergió,True,2/1/480,convergencia
+B1_v30,0,2,1,480,3,0.3333,0.0000,0.3333,bajar margen,True,2/0/480,convergencia
+B1_v30,1,2,0,480,2,0.0000,0.0000,0.0000,convergió,True,2/0/480,convergencia

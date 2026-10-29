@@ -55,4 +55,7 @@ calibrated:
   B2_v30: null
   B3_v30: null
 # Paso 5 (tag extensiones-configs): condición -> {ML: {offset_db, hys_db, ttt_ms}, RULE: {...}}.
-confirm: null
+confirm:
+  A90: {ML: {offset_db: 3, hys_db: 1, ttt_ms: 160}, RULE: {offset_db: 2, hys_db: 0, ttt_ms: 480}}
+  A120: {ML: {offset_db: 2.5, hys_db: 1, ttt_ms: 160}, RULE: {offset_db: 2, hys_db: 1, ttt_ms: 480}}
+  B1_v30: {ML: {offset_db: 3, hys_db: 1, ttt_ms: 160}, RULE: {offset_db: 2, hys_db: 0, ttt_ms: 480}}

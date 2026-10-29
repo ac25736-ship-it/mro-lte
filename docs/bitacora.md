@@ -537,3 +537,24 @@ J ≤ 0,067; RULE-mal, fuera de la meseta, tiene J de 0,13–0,23 a 30/45/60 km/
 - `--write-calibrated` → sección `calibrated` de `configs/extensiones.yaml`. Resumen: `results/ext_calib_resumen.json`.
 - Nota operativa: el vigilante de esta sesión usaba `pgrep -f` con un patrón que también coincidía con su propia
   línea de comando, así que no avisó el fin. No afectó a ninguna corrida.
+
+## 2026-10-28 — Barrido de las extensiones (§2.3) y tag extensiones-configs
+- `sweep.py --plan ext_barrido` desde el tag `extensiones-escenarios` (5169e69): 2026-10-28 10:12–19:37 (9,42 h).
+  **192/192 corridas OK** (A90 s5001, A120 s5002, B1_v30 d15L10 s5021; 64 combinaciones cada una, CRN).
+- `parse_kpi.py --collect runs/ext/barrido` → `data/ext_barrido{,_edges,_events}.csv` (192 corridas, 576 bordes,
+  693 eventos).
+- Paso 5 (`analysis/ext_ml.py`, sin cambios desde 3975f12): 1024 bordes de entrenamiento (448 del barrido v1 + 192
+  por condición), 200 réplicas bootstrap, w = 0,25.
+
+| Condición | ML (offset/hys/TTT) | P90 J ML | RULE | P90 J RULE | P90 J DEF |
+|---|---|---|---|---|---|
+| A90 | 3/1/160 | 0,005 | 2/0/480 | 0,023 | 0,145 |
+| A120 | 2,5/1/160 | 0,008 | 2/1/480 | 0,246 | 0,239 |
+| B1_v30 | 3/1/160 | 0,004 | 2/0/480 | 0,148 | 0,315 |
+
+- RULE: en A90 y B1_v30 baja el margen una vez (L = 1/3 en 2/1/480) y converge en 2/0/480. En A120 converge en el
+  punto de partida, porque el barrido no tuvo HO tardíos en 2/1/480 (L = 0), aunque el modelo predice P(tardío) = 0,14.
+  Todas las combinaciones visitadas fueron medidas.
+- Los valores de P90 J son predicciones del modelo (pre-confirmatorias); la comparación se decide en `ext_confirm`.
+- `--write-confirm` → sección `confirm` de `configs/extensiones.yaml`. Detalle en `results/ext_ml_recomendaciones.csv`,
+  `results/ext_rule_trayectorias.csv` y `results/ext_ml_meta.json`.

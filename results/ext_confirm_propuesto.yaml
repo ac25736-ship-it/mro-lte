@@ -1,0 +1,4 @@
+confirm:
+  A90: {ML: {offset_db: 3, hys_db: 1, ttt_ms: 160}, RULE: {offset_db: 2, hys_db: 0, ttt_ms: 480}}
+  A120: {ML: {offset_db: 2.5, hys_db: 1, ttt_ms: 160}, RULE: {offset_db: 2, hys_db: 1, ttt_ms: 480}}
+  B1_v30: {ML: {offset_db: 3, hys_db: 1, ttt_ms: 160}, RULE: {offset_db: 2, hys_db: 0, ttt_ms: 480}}
