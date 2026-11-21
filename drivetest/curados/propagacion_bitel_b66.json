@@ -1,0 +1,56 @@
+{
+  "okumura_b66_30oct": {
+    "N": 5698,
+    "A_dbm": -37.55,
+    "B_db_por_dec": -20.5,
+    "exponente_n": 2.05,
+    "sigma_db": 9.53,
+    "d_min_m": 51,
+    "d_max_m": 617
+  },
+  "caminando_bitel_b66_02nov": {
+    "N": 5078,
+    "A_dbm": -39.6,
+    "B_db_por_dec": -19.69,
+    "exponente_n": 1.969,
+    "sigma_db": 9.97,
+    "d_min_m": 51,
+    "d_max_m": 670
+  },
+  "autocorr_residuo_vs_m": {
+    "0": 0.995,
+    "5": 0.934,
+    "10": 0.89,
+    "15": 0.846,
+    "20": 0.802,
+    "25": 0.749,
+    "30": 0.688,
+    "35": 0.643,
+    "40": 0.602,
+    "45": 0.538,
+    "50": 0.506,
+    "55": 0.453,
+    "60": 0.392,
+    "65": 0.362,
+    "70": 0.3,
+    "75": 0.267,
+    "80": 0.224,
+    "85": 0.19,
+    "90": 0.182,
+    "95": 0.174,
+    "100": 0.185
+  },
+  "distancia_decorrelacion_m_1_e": 65,
+  "enb_vecino_mas_cercano_m": {
+    "min": 238,
+    "mediana": 292,
+    "max": 466
+  },
+  "hata_vs_medido_paradas": {
+    "N": 12,
+    "error_medio_db": 7.42,
+    "error_std_db": 7.2,
+    "nota": "error = medido - Hata; positivo = Hata subestima el RSRP"
+  },
+  "nota": "n ~ 2 es bajo para urbano: rango corto (50-670 m) y sin patron de antena por sector; esa ganancia queda dentro de sigma. Posiciones de eNB estimadas con error mediano 12-60 m."
+}

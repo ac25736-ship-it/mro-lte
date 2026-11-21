@@ -1,0 +1,53 @@
+{
+  "run": "20261118_100824",
+  "cfg": {
+    "a3_db": 1.0,
+    "hys_db": 0.0,
+    "ttt_ms": 128,
+    "carga": "ninguna",
+    "modo": "s1"
+  },
+  "umbral_db": 1.0,
+  "escenario": "a3-2_hys-0_ttt-128_medio_esc_s1",
+  "inicio_utc": "2026-11-18T10:08:24",
+  "inicio_local": "18/11/2026 05:08:24",
+  "sellada": {
+    "p": 0.9956,
+    "rrc_ms": 1.06,
+    "ttt_ef_s": 0.14,
+    "n_eval": 17982,
+    "sellada_utc": "2026-11-18T10:08:58.494",
+    "sellada_local": "05:08:58.494",
+    "ventana": [
+      "2026-11-18T10:08:39.855",
+      "2026-11-18T10:08:58.458"
+    ],
+    "avisos": [
+      "RRC 1.06 ms fuera del rango de entrenamiento (1.87–83.02 ms)"
+    ],
+    "dominio": true
+  },
+  "cancelada": false,
+  "ram_min_mb": 2401,
+  "temp_max_c": 79.75,
+  "duracion_total_s": 165.7,
+  "estado": "ok",
+  "ho": 8,
+  "ho_ue": 8,
+  "s1": "8/8",
+  "duracion_s": 161,
+  "rrc_final_ms": 1.06,
+  "hubo_ho": 1,
+  "ttt_ef_final_s": 0.14,
+  "contadores": {
+    "a3_cumplida": 1275,
+    "a3_eval": 129226,
+    "informes": 8,
+    "vecinas": 658,
+    "ho_ue": 8
+  },
+  "clase_mro": "ping-pong",
+  "prediccion": 1,
+  "acierto": 1,
+  "califica": true
+}

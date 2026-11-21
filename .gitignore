@@ -1,7 +1,9 @@
-runs/
-.venv/
 __pycache__/
+*.pyc
+.venv/
+# corridas nuevas de la demo (logs del banco de ~70 MB); las de referencia están en datos/demo_runs/
+codigo/demo_vivo/runs/
+*.log
+*.log.gz
 *.pcap
-third_party/
 *.pcapng
-.ctxt

@@ -1,0 +1,51 @@
+{
+  "run": "20261118_101651",
+  "cfg": {
+    "a3_db": 3.0,
+    "hys_db": 0.0,
+    "ttt_ms": 480,
+    "carga": "alta",
+    "modo": "s1"
+  },
+  "umbral_db": 3.0,
+  "escenario": "a3-6_hys-0_ttt-480_medio_esc_s1",
+  "inicio_utc": "2026-11-18T10:16:51",
+  "inicio_local": "18/11/2026 05:16:51",
+  "sellada": {
+    "p": 0.0602,
+    "rrc_ms": 59.6,
+    "ttt_ef_s": 28.61,
+    "n_eval": 330,
+    "sellada_utc": "2026-11-18T10:20:15.455",
+    "sellada_local": "05:20:15.455",
+    "ventana": [
+      "2026-11-18T10:19:56.607",
+      "2026-11-18T10:20:15.149"
+    ],
+    "avisos": [],
+    "dominio": true
+  },
+  "cancelada": false,
+  "ram_min_mb": 2430,
+  "temp_max_c": 46.75,
+  "duracion_total_s": 334.5,
+  "estado": "ok",
+  "ho": 0,
+  "ho_ue": 0,
+  "s1": "0/0",
+  "duracion_s": 332,
+  "rrc_final_ms": 30.97,
+  "hubo_ho": 0,
+  "ttt_ef_final_s": 14.87,
+  "contadores": {
+    "a3_cumplida": 71,
+    "a3_eval": 2609,
+    "informes": 0,
+    "vecinas": 19,
+    "ho_ue": 0
+  },
+  "clase_mro": "tardío: A3 cumplida 71 veces, 0 informes",
+  "prediccion": 0,
+  "acierto": 1,
+  "califica": true
+}

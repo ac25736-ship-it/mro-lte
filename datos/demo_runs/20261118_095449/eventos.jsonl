@@ -1,0 +1,581 @@
+{"tipo": "inicio", "run": "20261118_095449", "t": "2026-11-18T09:54:49.849", "t_rel": 0.001, "cfg": {"a3_db": 1.0, "hys_db": 0.0, "ttt_ms": 128, "carga": "ninguna", "modo": "s1"}, "umbral_db": 1.0, "escenario": "a3-2_hys-0_ttt-128_medio_esc_s1", "id": 2, "modelo": {"cv_accuracy": 0.8887, "cv_auc": 0.9683, "rrc_rango": [1.87, 83.02], "filas": 318}, "dominio": true, "ram_mb": 4986, "temp_c": 43.5}
+{"tipo": "fase", "run": "20261118_095449", "t": "2026-11-18T09:54:49.849", "t_rel": 0.001, "fase": "nucleo"}
+{"tipo": "orq", "run": "20261118_095449", "t": "2026-11-18T09:54:49.909", "t_rel": 0.06, "texto": "[04:54:49] 1 escenarios · salida en /home/alex/g11/demo_vivo/runs/20261118_095449/banco"}
+{"tipo": "orq", "run": "20261118_095449", "t": "2026-11-18T09:54:49.909", "t_rel": 0.06, "texto": "[04:54:49] [1/1] a3-2_hys-0_ttt-128_medio_esc_s1"}
+{"tipo": "carpeta", "run": "20261118_095449", "t": "2026-11-18T09:54:50.101", "t_rel": 0.252, "ruta": "/home/alex/g11/demo_vivo/runs/20261118_095449/banco/002_a3-2_hys-0_ttt-128_medio_esc_s1"}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:54:52.358", "t_rel": 2.509, "fuente": "enb1", "texto": "eNodeB started"}
+{"tipo": "fase", "run": "20261118_095449", "t": "2026-11-18T09:54:52.358", "t_rel": 2.509, "fase": "enb"}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:54:53.361", "t_rel": 3.512, "fuente": "enb2", "texto": "eNodeB started"}
+{"tipo": "fase", "run": "20261118_095449", "t": "2026-11-18T09:54:55.615", "t_rel": 5.766, "fase": "broker"}
+{"tipo": "fase", "run": "20261118_095449", "t": "2026-11-18T09:55:01.626", "t_rel": 11.777, "fase": "attach"}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:02.628", "t_rel": 12.779, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=59.73", "t_log": 12.693}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:02.879", "t_rel": 13.03, "fuente": "ue", "texto": "Network attach successful. IP: 10.45.0.34"}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:02.880", "t_rel": 13.031, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=53.7", "t_log": 12.924}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:02.882", "t_rel": 13.033, "ms": 1.07, "t_log": 13.023, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:02.882", "t_rel": 13.034, "a3_cumplida": 0, "a3_eval": 95, "informes": 0, "vecinas": 2, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:03.904", "t_rel": 14.055, "ms": 1.07, "t_log": 14.043, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:03.904", "t_rel": 14.055, "a3_cumplida": 0, "a3_eval": 1069, "informes": 0, "vecinas": 7, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:04.924", "t_rel": 15.075, "ms": 1.07, "t_log": 15.069, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:04.924", "t_rel": 15.075, "a3_cumplida": 0, "a3_eval": 2047, "informes": 0, "vecinas": 12, "ho_ue": 0}
+{"tipo": "fase", "run": "20261118_095449", "t": "2026-11-18T09:55:05.174", "t_rel": 15.325, "fase": "calentamiento"}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:05.174", "t_rel": 15.325, "t_log": 15.135, "g0": 1.0, "g1": 0.5, "servidora": 1, "margen_db": -6.02}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:05.946", "t_rel": 16.097, "ms": 1.07, "t_log": 16.083, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:05.946", "t_rel": 16.097, "a3_cumplida": 0, "a3_eval": 3019, "informes": 0, "vecinas": 16, "ho_ue": 0}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:06.707", "t_rel": 16.858, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=59.75", "t_log": 16.614}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:06.962", "t_rel": 17.114, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=53.7", "t_log": 16.932}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:06.967", "t_rel": 17.118, "ms": 1.07, "t_log": 17.104, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:06.967", "t_rel": 17.118, "a3_cumplida": 0, "a3_eval": 3997, "informes": 0, "vecinas": 21, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:07.988", "t_rel": 18.139, "ms": 1.06, "t_log": 18.125, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:07.988", "t_rel": 18.139, "a3_cumplida": 0, "a3_eval": 4976, "informes": 0, "vecinas": 26, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:09.009", "t_rel": 19.16, "ms": 1.06, "t_log": 19.153, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:09.009", "t_rel": 19.161, "a3_cumplida": 0, "a3_eval": 5961, "informes": 0, "vecinas": 31, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:10.030", "t_rel": 20.181, "ms": 1.07, "t_log": 20.174, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:10.030", "t_rel": 20.181, "a3_cumplida": 0, "a3_eval": 6938, "informes": 0, "vecinas": 36, "ho_ue": 0}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:10.790", "t_rel": 20.942, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=59.74", "t_log": 20.684}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:11.048", "t_rel": 21.199, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=53.7", "t_log": 21.109}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:11.051", "t_rel": 21.202, "ms": 1.07, "t_log": 21.196, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:11.051", "t_rel": 21.203, "a3_cumplida": 0, "a3_eval": 7916, "informes": 0, "vecinas": 41, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:12.073", "t_rel": 22.224, "ms": 1.07, "t_log": 22.218, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:12.073", "t_rel": 22.224, "a3_cumplida": 0, "a3_eval": 8894, "informes": 0, "vecinas": 46, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:13.095", "t_rel": 23.246, "ms": 1.07, "t_log": 23.238, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:13.095", "t_rel": 23.246, "a3_cumplida": 0, "a3_eval": 9872, "informes": 0, "vecinas": 51, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:14.116", "t_rel": 24.267, "ms": 1.07, "t_log": 24.259, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:14.116", "t_rel": 24.267, "a3_cumplida": 0, "a3_eval": 10851, "informes": 0, "vecinas": 56, "ho_ue": 0}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:14.877", "t_rel": 25.028, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=59.74", "t_log": 24.777}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:15.133", "t_rel": 25.284, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=53.7", "t_log": 25.075}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:15.138", "t_rel": 25.289, "ms": 1.07, "t_log": 25.275, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:15.138", "t_rel": 25.289, "a3_cumplida": 0, "a3_eval": 11823, "informes": 0, "vecinas": 60, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:16.159", "t_rel": 26.31, "ms": 1.07, "t_log": 26.295, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:16.159", "t_rel": 26.31, "a3_cumplida": 0, "a3_eval": 12801, "informes": 0, "vecinas": 65, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:17.180", "t_rel": 27.331, "ms": 1.06, "t_log": 27.322, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:17.180", "t_rel": 27.331, "a3_cumplida": 0, "a3_eval": 13787, "informes": 0, "vecinas": 70, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:18.201", "t_rel": 28.353, "ms": 1.06, "t_log": 28.342, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:18.201", "t_rel": 28.353, "a3_cumplida": 0, "a3_eval": 14765, "informes": 0, "vecinas": 75, "ho_ue": 0}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:18.994", "t_rel": 29.145, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=59.74", "t_log": 28.867}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:19.251", "t_rel": 29.402, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=53.7", "t_log": 29.248}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:19.255", "t_rel": 29.406, "ms": 1.06, "t_log": 29.395, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:19.255", "t_rel": 29.406, "a3_cumplida": 0, "a3_eval": 15774, "informes": 0, "vecinas": 80, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:20.277", "t_rel": 30.429, "ms": 1.06, "t_log": 30.416, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:20.277", "t_rel": 30.429, "a3_cumplida": 0, "a3_eval": 16752, "informes": 0, "vecinas": 85, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:21.299", "t_rel": 31.451, "ms": 1.07, "t_log": 31.438, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:21.300", "t_rel": 31.451, "a3_cumplida": 0, "a3_eval": 17730, "informes": 0, "vecinas": 90, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:22.320", "t_rel": 32.472, "ms": 1.06, "t_log": 32.459, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:22.320", "t_rel": 32.472, "a3_cumplida": 0, "a3_eval": 18709, "informes": 0, "vecinas": 95, "ho_ue": 0}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:23.081", "t_rel": 33.232, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=59.76", "t_log": 32.981}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:23.339", "t_rel": 33.49, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=53.6", "t_log": 33.423}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:23.341", "t_rel": 33.492, "ms": 1.06, "t_log": 33.482, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:23.341", "t_rel": 33.492, "a3_cumplida": 0, "a3_eval": 19687, "informes": 0, "vecinas": 100, "ho_ue": 0}
+{"tipo": "prediccion_sellada", "run": "20261118_095449", "t": "2026-11-18T09:55:23.622", "t_rel": 33.773, "p": 0.9956, "rrc_ms": 1.06, "ttt_ef_s": 0.14, "n_eval": 17826, "sellada_utc": "2026-11-18T09:55:23.622", "sellada_local": "04:55:23.622", "ventana": ["2026-11-18T09:55:04.981", "2026-11-18T09:55:23.588"], "avisos": ["RRC 1.06 ms fuera del rango de entrenamiento (1.87–83.02 ms)"], "dominio": true}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:24.423", "t_rel": 34.574, "ms": 1.07, "t_log": 34.565, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:24.423", "t_rel": 34.574, "a3_cumplida": 0, "a3_eval": 20726, "informes": 0, "vecinas": 105, "ho_ue": 0}
+{"tipo": "fase", "run": "20261118_095449", "t": "2026-11-18T09:55:25.182", "t_rel": 35.334, "fase": "movimiento"}
+{"tipo": "marca", "run": "20261118_095449", "t": "2026-11-18T09:55:25.183", "t_rel": 35.334, "que": "movimiento", "t_log": 35.154}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:25.183", "t_rel": 35.334, "t_log": 35.158, "g0": 0.9812, "g1": 0.5125, "servidora": 1, "margen_db": -5.64}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:25.438", "t_rel": 35.589, "t_log": 35.41, "g0": 0.9625, "g1": 0.525, "servidora": 1, "margen_db": -5.26}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:25.444", "t_rel": 35.595, "ms": 1.07, "t_log": 35.588, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:25.444", "t_rel": 35.595, "a3_cumplida": 0, "a3_eval": 21704, "informes": 0, "vecinas": 110, "ho_ue": 0}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:25.463", "t_rel": 35.614, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:25.713", "t_rel": 35.865, "t_log": 35.663, "g0": 0.9437, "g1": 0.5375, "servidora": 1, "margen_db": -4.89}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:25.969", "t_rel": 36.12, "t_log": 35.916, "g0": 0.925, "g1": 0.55, "servidora": 1, "margen_db": -4.52}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:26.224", "t_rel": 36.375, "t_log": 36.169, "g0": 0.9062, "g1": 0.5625, "servidora": 1, "margen_db": -4.14}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:26.479", "t_rel": 36.63, "t_log": 36.421, "g0": 0.8875, "g1": 0.575, "servidora": 1, "margen_db": -3.77}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:26.486", "t_rel": 36.637, "ms": 1.07, "t_log": 36.627, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:26.486", "t_rel": 36.637, "a3_cumplida": 0, "a3_eval": 22698, "informes": 0, "vecinas": 115, "ho_ue": 0}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:26.736", "t_rel": 36.887, "t_log": 36.674, "g0": 0.8687, "g1": 0.5875, "servidora": 1, "margen_db": -3.4}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:26.991", "t_rel": 37.142, "t_log": 36.927, "g0": 0.85, "g1": 0.6, "servidora": 1, "margen_db": -3.03}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:27.246", "t_rel": 37.397, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.37", "t_log": 37.137}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:27.501", "t_rel": 37.652, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 37.393}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:27.507", "t_rel": 37.658, "ms": 1.07, "t_log": 37.648, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:27.507", "t_rel": 37.658, "a3_cumplida": 0, "a3_eval": 23676, "informes": 0, "vecinas": 120, "ho_ue": 0}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:27.529", "t_rel": 37.681, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:28.551", "t_rel": 38.702, "ms": 1.06, "t_log": 38.69, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:28.551", "t_rel": 38.702, "a3_cumplida": 0, "a3_eval": 24669, "informes": 0, "vecinas": 125, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:29.572", "t_rel": 39.724, "ms": 1.07, "t_log": 39.711, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:29.573", "t_rel": 39.724, "a3_cumplida": 0, "a3_eval": 25640, "informes": 0, "vecinas": 130, "ho_ue": 0}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:29.591", "t_rel": 39.742, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:30.612", "t_rel": 40.763, "ms": 1.07, "t_log": 40.749, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:30.612", "t_rel": 40.763, "a3_cumplida": 0, "a3_eval": 26634, "informes": 0, "vecinas": 135, "ho_ue": 0}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:31.373", "t_rel": 41.524, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.35", "t_log": 41.263}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:31.629", "t_rel": 41.78, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 41.58}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:31.634", "t_rel": 41.786, "ms": 1.07, "t_log": 41.777, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:31.635", "t_rel": 41.786, "a3_cumplida": 0, "a3_eval": 27621, "informes": 0, "vecinas": 139, "ho_ue": 0}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:31.659", "t_rel": 41.81, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:32.681", "t_rel": 42.832, "ms": 1.07, "t_log": 42.822, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:32.681", "t_rel": 42.832, "a3_cumplida": 0, "a3_eval": 28622, "informes": 0, "vecinas": 144, "ho_ue": 0}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:33.702", "t_rel": 43.853, "ms": 1.07, "t_log": 43.843, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:33.702", "t_rel": 43.853, "a3_cumplida": 0, "a3_eval": 29600, "informes": 0, "vecinas": 149, "ho_ue": 0}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:33.722", "t_rel": 43.873, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:34.743", "t_rel": 44.894, "ms": 1.07, "t_log": 44.888, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:34.743", "t_rel": 44.895, "a3_cumplida": 0, "a3_eval": 30601, "informes": 0, "vecinas": 154, "ho_ue": 0}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:35.504", "t_rel": 45.655, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.36", "t_log": 45.396}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:35.760", "t_rel": 45.911, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 45.754}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:35.764", "t_rel": 45.915, "ms": 1.07, "t_log": 45.902, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:35.764", "t_rel": 45.916, "a3_cumplida": 0, "a3_eval": 31572, "informes": 0, "vecinas": 159, "ho_ue": 0}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:35.784", "t_rel": 45.935, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:36.805", "t_rel": 46.956, "ms": 1.07, "t_log": 46.949, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:36.805", "t_rel": 46.956, "a3_cumplida": 0, "a3_eval": 32573, "informes": 0, "vecinas": 164, "ho_ue": 0}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:37.055", "t_rel": 47.206, "t_log": 47.19, "g0": 0.8, "g1": 0.6571, "servidora": 1, "margen_db": -1.71}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:37.310", "t_rel": 47.461, "t_log": 47.335, "g0": 0.75, "g1": 0.7143, "servidora": 1, "margen_db": -0.42}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:37.566", "t_rel": 47.717, "t_log": 47.48, "g0": 0.7, "g1": 0.7714, "servidora": 1, "margen_db": 0.84}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:37.566", "t_rel": 47.717, "t_log": 47.627, "g0": 0.65, "g1": 0.8286, "servidora": 1, "margen_db": 2.11}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:37.820", "t_rel": 47.971, "t_log": 47.772, "g0": 0.6, "g1": 0.8857, "servidora": 1, "margen_db": 3.38}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:37.820", "t_rel": 47.972, "t_log": 47.918, "g0": 0.55, "g1": 0.9429, "servidora": 1, "margen_db": 4.68}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:37.823", "t_rel": 47.974, "fuente": "ue", "texto": "eventA3 pci=2 enter_condition=1", "t_log": 47.818}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:37.826", "t_rel": 47.977, "fuente": "ue", "texto": "Tx measurementReport", "t_log": 47.952}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:37.831", "t_rel": 47.982, "ms": 1.07, "t_log": 47.964, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:37.831", "t_rel": 47.982, "a3_cumplida": 141, "a3_eval": 33548, "informes": 1, "vecinas": 169, "ho_ue": 0}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:37.856", "t_rel": 48.007, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "ho_ue", "run": "20261118_095449", "t": "2026-11-18T09:55:38.106", "t_rel": 48.257, "n": 1}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:38.106", "t_rel": 48.257, "t_log": 48.065, "g0": 0.5, "g1": 1.0, "servidora": 1, "margen_db": 6.02}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:38.107", "t_rel": 48.259, "fuente": "ue", "texto": "Received HO command → PCell=2", "t_log": 47.988}
+{"tipo": "ho", "run": "20261118_095449", "t": "2026-11-18T09:55:38.109", "t_rel": 48.26, "t_log": 48.038, "pci": 2, "texto": "HO successful → PCI 2"}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:38.109", "t_rel": 48.26, "t_log": 48.038, "g0": 0.5, "g1": 1.0, "servidora": 2, "margen_db": -6.02}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:55:38.113", "t_rel": 48.264, "fuente": "enb1", "texto": "HO Required (s1_source_ho_st)", "t_log": 47.972}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:55:38.113", "t_rel": 48.264, "fuente": "enb1", "texto": "Starting S1 Handover", "t_log": 47.972}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:55:38.113", "t_rel": 48.264, "fuente": "enb2", "texto": "successfully handovered (destino)", "t_log": 48.044}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:38.882", "t_rel": 49.033, "ms": 1.07, "t_log": 49.02, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:38.882", "t_rel": 49.033, "a3_cumplida": 162, "a3_eval": 34554, "informes": 1, "vecinas": 174, "ho_ue": 1}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:39.643", "t_rel": 49.794, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=2 rsrp=59.74", "t_log": 49.533}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:39.901", "t_rel": 50.052, "fuente": "ue", "texto": "Found neighbour cell PCI=1 RSRP=53.7", "t_log": 49.948}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:39.905", "t_rel": 50.057, "ms": 1.07, "t_log": 50.048, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:39.905", "t_rel": 50.057, "a3_cumplida": 162, "a3_eval": 35541, "informes": 1, "vecinas": 179, "ho_ue": 1}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:39.929", "t_rel": 50.08, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:40.953", "t_rel": 51.104, "ms": 1.07, "t_log": 51.091, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:40.953", "t_rel": 51.104, "a3_cumplida": 162, "a3_eval": 36542, "informes": 1, "vecinas": 184, "ho_ue": 1}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:41.976", "t_rel": 52.127, "ms": 1.07, "t_log": 52.119, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:41.976", "t_rel": 52.127, "a3_cumplida": 162, "a3_eval": 37527, "informes": 1, "vecinas": 189, "ho_ue": 1}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:41.997", "t_rel": 52.148, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:43.021", "t_rel": 53.172, "ms": 1.07, "t_log": 53.162, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:43.021", "t_rel": 53.173, "a3_cumplida": 162, "a3_eval": 38526, "informes": 1, "vecinas": 194, "ho_ue": 1}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:43.783", "t_rel": 53.934, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=2 rsrp=59.73", "t_log": 53.685}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:44.042", "t_rel": 54.193, "fuente": "ue", "texto": "Found neighbour cell PCI=1 RSRP=53.7", "t_log": 54.12}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:44.045", "t_rel": 54.196, "ms": 1.07, "t_log": 54.181, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:44.045", "t_rel": 54.196, "a3_cumplida": 162, "a3_eval": 39504, "informes": 1, "vecinas": 199, "ho_ue": 1}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:44.066", "t_rel": 54.217, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:45.089", "t_rel": 55.24, "ms": 1.07, "t_log": 55.227, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:45.089", "t_rel": 55.241, "a3_cumplida": 162, "a3_eval": 40505, "informes": 1, "vecinas": 204, "ho_ue": 1}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:46.113", "t_rel": 56.264, "ms": 1.07, "t_log": 56.255, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:46.113", "t_rel": 56.264, "a3_cumplida": 162, "a3_eval": 41491, "informes": 1, "vecinas": 209, "ho_ue": 1}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:46.135", "t_rel": 56.287, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:47.157", "t_rel": 57.309, "ms": 1.06, "t_log": 57.298, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:47.157", "t_rel": 57.309, "a3_cumplida": 162, "a3_eval": 42492, "informes": 1, "vecinas": 214, "ho_ue": 1}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:47.919", "t_rel": 58.07, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=2 rsrp=59.71", "t_log": 57.815}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:48.174", "t_rel": 58.325, "t_log": 58.22, "g0": 0.55, "g1": 0.9429, "servidora": 2, "margen_db": -4.68}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:48.175", "t_rel": 58.326, "fuente": "ue", "texto": "Found neighbour cell PCI=1 RSRP=53.7", "t_log": 58.086}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:48.180", "t_rel": 58.331, "ms": 1.06, "t_log": 58.319, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:48.180", "t_rel": 58.331, "a3_cumplida": 162, "a3_eval": 43470, "informes": 1, "vecinas": 219, "ho_ue": 1}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:48.199", "t_rel": 58.351, "p": 0.9956, "rrc_ms": 1.06}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:48.450", "t_rel": 58.601, "t_log": 58.366, "g0": 0.6, "g1": 0.8857, "servidora": 2, "margen_db": -3.38}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:48.450", "t_rel": 58.601, "t_log": 58.512, "g0": 0.65, "g1": 0.8286, "servidora": 2, "margen_db": -2.11}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:48.705", "t_rel": 58.856, "t_log": 58.657, "g0": 0.7, "g1": 0.7714, "servidora": 2, "margen_db": -0.84}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:48.705", "t_rel": 58.856, "t_log": 58.803, "g0": 0.75, "g1": 0.7143, "servidora": 2, "margen_db": 0.42}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:48.960", "t_rel": 59.111, "t_log": 58.948, "g0": 0.8, "g1": 0.6571, "servidora": 2, "margen_db": 1.71}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:48.960", "t_rel": 59.111, "t_log": 59.1, "g0": 0.85, "g1": 0.6, "servidora": 2, "margen_db": 3.03}
+{"tipo": "ho_ue", "run": "20261118_095449", "t": "2026-11-18T09:55:49.215", "t_rel": 59.366, "n": 2}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:49.216", "t_rel": 59.367, "fuente": "ue", "texto": "eventA3 pci=1 enter_condition=1", "t_log": 59.13}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:49.218", "t_rel": 59.37, "fuente": "ue", "texto": "Tx measurementReport", "t_log": 59.263}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:49.219", "t_rel": 59.37, "fuente": "ue", "texto": "Received HO command → PCell=1", "t_log": 59.298}
+{"tipo": "ho", "run": "20261118_095449", "t": "2026-11-18T09:55:49.220", "t_rel": 59.371, "t_log": 59.338, "pci": 1, "texto": "HO successful → PCI 1"}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:49.220", "t_rel": 59.371, "t_log": 59.338, "g0": 0.85, "g1": 0.6, "servidora": 1, "margen_db": -3.03}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:55:49.221", "t_rel": 59.373, "fuente": "enb2", "texto": "HO Required (s1_source_ho_st)", "t_log": 59.284}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:55:49.221", "t_rel": 59.373, "fuente": "enb2", "texto": "Starting S1 Handover", "t_log": 59.284}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:49.223", "t_rel": 59.375, "ms": 1.06, "t_log": 59.359, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:49.223", "t_rel": 59.375, "a3_cumplida": 324, "a3_eval": 44466, "informes": 2, "vecinas": 224, "ho_ue": 2}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:55:49.733", "t_rel": 59.884, "fuente": "enb1", "texto": "successfully handovered (destino)", "t_log": 59.343}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:50.244", "t_rel": 60.395, "ms": 1.06, "t_log": 60.383, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:50.244", "t_rel": 60.396, "a3_cumplida": 324, "a3_eval": 45444, "informes": 2, "vecinas": 229, "ho_ue": 2}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:50.265", "t_rel": 60.416, "p": 0.9956, "rrc_ms": 1.06}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:51.287", "t_rel": 61.438, "ms": 1.06, "t_log": 61.427, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:51.287", "t_rel": 61.438, "a3_cumplida": 324, "a3_eval": 46445, "informes": 2, "vecinas": 234, "ho_ue": 2}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:52.047", "t_rel": 62.198, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.38", "t_log": 61.951}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:52.303", "t_rel": 62.455, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 62.293}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:52.308", "t_rel": 62.459, "ms": 1.06, "t_log": 62.447, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:52.308", "t_rel": 62.459, "a3_cumplida": 324, "a3_eval": 47424, "informes": 2, "vecinas": 239, "ho_ue": 2}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:52.328", "t_rel": 62.479, "p": 0.9956, "rrc_ms": 1.06}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:53.349", "t_rel": 63.5, "ms": 1.06, "t_log": 63.491, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:53.349", "t_rel": 63.5, "a3_cumplida": 324, "a3_eval": 48424, "informes": 2, "vecinas": 244, "ho_ue": 2}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:54.369", "t_rel": 64.52, "ms": 1.06, "t_log": 64.512, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:54.369", "t_rel": 64.52, "a3_cumplida": 324, "a3_eval": 49403, "informes": 2, "vecinas": 249, "ho_ue": 2}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:54.389", "t_rel": 64.54, "p": 0.9956, "rrc_ms": 1.06}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:55.410", "t_rel": 65.562, "ms": 1.06, "t_log": 65.55, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:55.410", "t_rel": 65.562, "a3_cumplida": 324, "a3_eval": 50396, "informes": 2, "vecinas": 254, "ho_ue": 2}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:56.171", "t_rel": 66.322, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.37", "t_log": 66.083}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:56.428", "t_rel": 66.579, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 66.467}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:56.431", "t_rel": 66.583, "ms": 1.06, "t_log": 66.57, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:56.432", "t_rel": 66.583, "a3_cumplida": 324, "a3_eval": 51375, "informes": 2, "vecinas": 259, "ho_ue": 2}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:56.451", "t_rel": 66.602, "p": 0.9956, "rrc_ms": 1.06}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:57.471", "t_rel": 67.623, "ms": 1.06, "t_log": 67.609, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:57.472", "t_rel": 67.623, "a3_cumplida": 324, "a3_eval": 52368, "informes": 2, "vecinas": 264, "ho_ue": 2}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:58.492", "t_rel": 68.644, "ms": 1.06, "t_log": 68.631, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:58.493", "t_rel": 68.644, "a3_cumplida": 324, "a3_eval": 53347, "informes": 2, "vecinas": 269, "ho_ue": 2}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:55:58.511", "t_rel": 68.662, "p": 0.9956, "rrc_ms": 1.06}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:59.272", "t_rel": 69.423, "t_log": 69.255, "g0": 0.8, "g1": 0.6571, "servidora": 1, "margen_db": -1.71}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:59.272", "t_rel": 69.423, "t_log": 69.4, "g0": 0.75, "g1": 0.7143, "servidora": 1, "margen_db": -0.42}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:59.527", "t_rel": 69.678, "t_log": 69.545, "g0": 0.7, "g1": 0.7714, "servidora": 1, "margen_db": 0.84}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:55:59.533", "t_rel": 69.684, "ms": 1.06, "t_log": 69.674, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:55:59.533", "t_rel": 69.684, "a3_cumplida": 324, "a3_eval": 54347, "informes": 2, "vecinas": 274, "ho_ue": 2}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:59.784", "t_rel": 69.935, "t_log": 69.691, "g0": 0.65, "g1": 0.8286, "servidora": 1, "margen_db": 2.11}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:55:59.784", "t_rel": 69.935, "t_log": 69.836, "g0": 0.6, "g1": 0.8857, "servidora": 1, "margen_db": 3.38}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:55:59.786", "t_rel": 69.938, "fuente": "ue", "texto": "eventA3 pci=2 enter_condition=1", "t_log": 69.807}
+{"tipo": "ho_ue", "run": "20261118_095449", "t": "2026-11-18T09:56:00.039", "t_rel": 70.19, "n": 3}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:00.039", "t_rel": 70.19, "t_log": 69.981, "g0": 0.55, "g1": 0.9429, "servidora": 1, "margen_db": 4.68}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:00.039", "t_rel": 70.19, "t_log": 70.127, "g0": 0.5, "g1": 1.0, "servidora": 1, "margen_db": 6.02}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:00.040", "t_rel": 70.191, "fuente": "ue", "texto": "Tx measurementReport", "t_log": 69.94}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:00.040", "t_rel": 70.191, "fuente": "ue", "texto": "Received HO command → PCell=2", "t_log": 69.965}
+{"tipo": "ho", "run": "20261118_095449", "t": "2026-11-18T09:56:00.041", "t_rel": 70.192, "t_log": 70.005, "pci": 2, "texto": "HO successful → PCI 2"}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:00.041", "t_rel": 70.192, "t_log": 70.005, "g0": 0.5, "g1": 1.0, "servidora": 2, "margen_db": -6.02}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:00.044", "t_rel": 70.195, "fuente": "enb1", "texto": "HO Required (s1_source_ho_st)", "t_log": 69.952}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:00.044", "t_rel": 70.195, "fuente": "enb1", "texto": "Starting S1 Handover", "t_log": 69.952}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:00.297", "t_rel": 70.448, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=2 rsrp=59.72", "t_log": 70.196}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:00.301", "t_rel": 70.452, "fuente": "enb2", "texto": "successfully handovered (destino)", "t_log": 70.011}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:00.552", "t_rel": 70.703, "fuente": "ue", "texto": "Found neighbour cell PCI=1 RSRP=53.7", "t_log": 70.458}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:00.558", "t_rel": 70.709, "ms": 1.06, "t_log": 70.699, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:00.558", "t_rel": 70.709, "a3_cumplida": 477, "a3_eval": 55328, "informes": 3, "vecinas": 280, "ho_ue": 3}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:00.577", "t_rel": 70.728, "p": 0.9956, "rrc_ms": 1.06}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:01.598", "t_rel": 71.749, "ms": 1.06, "t_log": 71.737, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:01.598", "t_rel": 71.749, "a3_cumplida": 477, "a3_eval": 56321, "informes": 3, "vecinas": 285, "ho_ue": 3}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:02.619", "t_rel": 72.77, "ms": 1.07, "t_log": 72.757, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:02.619", "t_rel": 72.77, "a3_cumplida": 477, "a3_eval": 57300, "informes": 3, "vecinas": 290, "ho_ue": 3}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:02.638", "t_rel": 72.79, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:03.660", "t_rel": 73.811, "ms": 1.07, "t_log": 73.801, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:03.660", "t_rel": 73.811, "a3_cumplida": 477, "a3_eval": 58301, "informes": 3, "vecinas": 295, "ho_ue": 3}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:04.421", "t_rel": 74.572, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=2 rsrp=59.71", "t_log": 74.332}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:04.676", "t_rel": 74.827, "fuente": "ue", "texto": "Found neighbour cell PCI=1 RSRP=53.8", "t_log": 74.634}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:04.681", "t_rel": 74.832, "ms": 1.07, "t_log": 74.819, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:04.681", "t_rel": 74.832, "a3_cumplida": 477, "a3_eval": 59272, "informes": 3, "vecinas": 299, "ho_ue": 3}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:04.700", "t_rel": 74.852, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:05.721", "t_rel": 75.872, "ms": 1.07, "t_log": 75.864, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:05.721", "t_rel": 75.873, "a3_cumplida": 477, "a3_eval": 60273, "informes": 3, "vecinas": 304, "ho_ue": 3}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:06.742", "t_rel": 76.893, "ms": 1.07, "t_log": 76.886, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:06.742", "t_rel": 76.893, "a3_cumplida": 477, "a3_eval": 61252, "informes": 3, "vecinas": 309, "ho_ue": 3}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:06.762", "t_rel": 76.913, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:07.784", "t_rel": 77.935, "ms": 1.07, "t_log": 77.925, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:07.784", "t_rel": 77.935, "a3_cumplida": 477, "a3_eval": 62245, "informes": 3, "vecinas": 314, "ho_ue": 3}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:08.544", "t_rel": 78.696, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=2 rsrp=59.72", "t_log": 78.449}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:08.801", "t_rel": 78.952, "fuente": "ue", "texto": "Found neighbour cell PCI=1 RSRP=53.7", "t_log": 78.812}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:08.805", "t_rel": 78.956, "ms": 1.06, "t_log": 78.945, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:08.805", "t_rel": 78.957, "a3_cumplida": 477, "a3_eval": 63224, "informes": 3, "vecinas": 319, "ho_ue": 3}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:08.826", "t_rel": 78.977, "p": 0.9956, "rrc_ms": 1.06}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:09.848", "t_rel": 79.999, "ms": 1.06, "t_log": 79.989, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:09.848", "t_rel": 79.999, "a3_cumplida": 477, "a3_eval": 64224, "informes": 3, "vecinas": 324, "ho_ue": 3}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:10.353", "t_rel": 80.505, "t_log": 80.282, "g0": 0.55, "g1": 0.9429, "servidora": 2, "margen_db": -4.68}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:10.353", "t_rel": 80.505, "t_log": 80.427, "g0": 0.6, "g1": 0.8857, "servidora": 2, "margen_db": -3.38}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:10.609", "t_rel": 80.76, "t_log": 80.573, "g0": 0.65, "g1": 0.8286, "servidora": 2, "margen_db": -2.11}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:10.609", "t_rel": 80.76, "t_log": 80.718, "g0": 0.7, "g1": 0.7714, "servidora": 2, "margen_db": -0.84}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:10.863", "t_rel": 81.015, "t_log": 80.864, "g0": 0.75, "g1": 0.7143, "servidora": 2, "margen_db": 0.42}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:10.864", "t_rel": 81.015, "t_log": 81.009, "g0": 0.8, "g1": 0.6571, "servidora": 2, "margen_db": 1.71}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:10.870", "t_rel": 81.021, "ms": 1.06, "t_log": 81.011, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:10.870", "t_rel": 81.022, "a3_cumplida": 477, "a3_eval": 65203, "informes": 3, "vecinas": 329, "ho_ue": 3}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:10.892", "t_rel": 81.043, "p": 0.9956, "rrc_ms": 1.06}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:11.143", "t_rel": 81.294, "t_log": 81.155, "g0": 0.85, "g1": 0.6, "servidora": 2, "margen_db": 3.03}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:11.146", "t_rel": 81.297, "fuente": "ue", "texto": "eventA3 pci=1 enter_condition=1", "t_log": 81.183}
+{"tipo": "ho_ue", "run": "20261118_095449", "t": "2026-11-18T09:56:11.398", "t_rel": 81.549, "n": 4}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:11.399", "t_rel": 81.551, "fuente": "ue", "texto": "Tx measurementReport", "t_log": 81.317}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:11.400", "t_rel": 81.551, "fuente": "ue", "texto": "Received HO command → PCell=1", "t_log": 81.349}
+{"tipo": "ho", "run": "20261118_095449", "t": "2026-11-18T09:56:11.401", "t_rel": 81.552, "t_log": 81.391, "pci": 1, "texto": "HO successful → PCI 1"}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:11.401", "t_rel": 81.552, "t_log": 81.391, "g0": 0.85, "g1": 0.6, "servidora": 1, "margen_db": -3.03}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:11.404", "t_rel": 81.555, "fuente": "enb1", "texto": "successfully handovered (destino)", "t_log": 81.396}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:11.404", "t_rel": 81.555, "fuente": "enb2", "texto": "HO Required (s1_source_ho_st)", "t_log": 81.337}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:11.404", "t_rel": 81.556, "fuente": "enb2", "texto": "Starting S1 Handover", "t_log": 81.337}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:11.916", "t_rel": 82.067, "ms": 1.07, "t_log": 82.053, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:11.916", "t_rel": 82.067, "a3_cumplida": 636, "a3_eval": 66198, "informes": 4, "vecinas": 335, "ho_ue": 4}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:12.677", "t_rel": 82.828, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.37", "t_log": 82.586}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:12.932", "t_rel": 83.083, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 82.885}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:12.938", "t_rel": 83.089, "ms": 1.07, "t_log": 83.075, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:12.938", "t_rel": 83.089, "a3_cumplida": 636, "a3_eval": 67177, "informes": 4, "vecinas": 339, "ho_ue": 4}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:12.959", "t_rel": 83.11, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:13.981", "t_rel": 84.133, "ms": 1.07, "t_log": 84.12, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:13.982", "t_rel": 84.133, "a3_cumplida": 636, "a3_eval": 68178, "informes": 4, "vecinas": 344, "ho_ue": 4}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:15.003", "t_rel": 85.154, "ms": 1.07, "t_log": 85.14, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:15.003", "t_rel": 85.154, "a3_cumplida": 636, "a3_eval": 69156, "informes": 4, "vecinas": 349, "ho_ue": 4}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:15.027", "t_rel": 85.178, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:16.048", "t_rel": 86.2, "ms": 1.07, "t_log": 86.19, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:16.049", "t_rel": 86.2, "a3_cumplida": 636, "a3_eval": 70162, "informes": 4, "vecinas": 354, "ho_ue": 4}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:16.809", "t_rel": 86.961, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.37", "t_log": 86.718}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:17.066", "t_rel": 87.217, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 87.059}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:17.070", "t_rel": 87.221, "ms": 1.07, "t_log": 87.212, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:17.070", "t_rel": 87.222, "a3_cumplida": 636, "a3_eval": 71141, "informes": 4, "vecinas": 359, "ho_ue": 4}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:17.090", "t_rel": 87.241, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:18.112", "t_rel": 88.263, "ms": 1.07, "t_log": 88.251, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:18.112", "t_rel": 88.263, "a3_cumplida": 636, "a3_eval": 72134, "informes": 4, "vecinas": 364, "ho_ue": 4}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:19.135", "t_rel": 89.286, "ms": 1.07, "t_log": 89.274, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:19.135", "t_rel": 89.286, "a3_cumplida": 636, "a3_eval": 73112, "informes": 4, "vecinas": 369, "ho_ue": 4}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:19.158", "t_rel": 89.309, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:20.180", "t_rel": 90.331, "ms": 1.07, "t_log": 90.319, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:20.180", "t_rel": 90.331, "a3_cumplida": 636, "a3_eval": 74113, "informes": 4, "vecinas": 374, "ho_ue": 4}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:20.941", "t_rel": 91.093, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.37", "t_log": 90.855}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:21.196", "t_rel": 91.347, "t_log": 91.31, "g0": 0.8, "g1": 0.6571, "servidora": 1, "margen_db": -1.71}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:21.199", "t_rel": 91.35, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 91.238}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:21.202", "t_rel": 91.353, "ms": 1.07, "t_log": 91.339, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:21.202", "t_rel": 91.353, "a3_cumplida": 636, "a3_eval": 75092, "informes": 4, "vecinas": 379, "ho_ue": 4}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:21.221", "t_rel": 91.372, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:21.472", "t_rel": 91.623, "t_log": 91.456, "g0": 0.75, "g1": 0.7143, "servidora": 1, "margen_db": -0.42}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:21.472", "t_rel": 91.623, "t_log": 91.601, "g0": 0.7, "g1": 0.7714, "servidora": 1, "margen_db": 0.84}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:21.727", "t_rel": 91.878, "t_log": 91.746, "g0": 0.65, "g1": 0.8286, "servidora": 1, "margen_db": 2.11}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:21.731", "t_rel": 91.882, "fuente": "ue", "texto": "eventA3 pci=2 enter_condition=1", "t_log": 91.864}
+{"tipo": "ho_ue", "run": "20261118_095449", "t": "2026-11-18T09:56:21.982", "t_rel": 92.133, "n": 5}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:21.982", "t_rel": 92.133, "t_log": 91.892, "g0": 0.6, "g1": 0.8857, "servidora": 1, "margen_db": 3.38}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:21.982", "t_rel": 92.133, "t_log": 92.037, "g0": 0.55, "g1": 0.9429, "servidora": 1, "margen_db": 4.68}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:21.985", "t_rel": 92.136, "fuente": "ue", "texto": "Tx measurementReport", "t_log": 91.997}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:21.985", "t_rel": 92.136, "fuente": "ue", "texto": "Received HO command → PCell=2", "t_log": 92.022}
+{"tipo": "ho", "run": "20261118_095449", "t": "2026-11-18T09:56:21.986", "t_rel": 92.137, "t_log": 92.065, "pci": 2, "texto": "HO successful → PCI 2"}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:21.986", "t_rel": 92.137, "t_log": 92.065, "g0": 0.55, "g1": 0.9429, "servidora": 2, "margen_db": -4.68}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:21.987", "t_rel": 92.138, "fuente": "enb1", "texto": "HO Required (s1_source_ho_st)", "t_log": 92.011}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:21.987", "t_rel": 92.138, "fuente": "enb1", "texto": "Starting S1 Handover", "t_log": 92.011}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:21.988", "t_rel": 92.14, "fuente": "enb2", "texto": "successfully handovered (destino)", "t_log": 92.07}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:22.239", "t_rel": 92.39, "t_log": 92.183, "g0": 0.5, "g1": 1.0, "servidora": 2, "margen_db": -6.02}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:22.245", "t_rel": 92.396, "ms": 1.07, "t_log": 92.387, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:22.245", "t_rel": 92.397, "a3_cumplida": 788, "a3_eval": 76094, "informes": 5, "vecinas": 385, "ho_ue": 5}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:23.266", "t_rel": 93.417, "ms": 1.07, "t_log": 93.411, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:23.266", "t_rel": 93.417, "a3_cumplida": 788, "a3_eval": 77072, "informes": 5, "vecinas": 390, "ho_ue": 5}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:23.285", "t_rel": 93.436, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:24.306", "t_rel": 94.457, "ms": 1.07, "t_log": 94.45, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:24.306", "t_rel": 94.457, "a3_cumplida": 788, "a3_eval": 78066, "informes": 5, "vecinas": 395, "ho_ue": 5}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:25.067", "t_rel": 95.218, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=2 rsrp=59.74", "t_log": 94.975}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:25.322", "t_rel": 95.473, "fuente": "ue", "texto": "Found neighbour cell PCI=1 RSRP=53.7", "t_log": 95.233}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:25.327", "t_rel": 95.478, "ms": 1.07, "t_log": 95.466, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:25.327", "t_rel": 95.478, "a3_cumplida": 788, "a3_eval": 79037, "informes": 5, "vecinas": 400, "ho_ue": 5}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:25.347", "t_rel": 95.498, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:26.367", "t_rel": 96.518, "ms": 1.07, "t_log": 96.511, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:26.367", "t_rel": 96.518, "a3_cumplida": 788, "a3_eval": 80037, "informes": 5, "vecinas": 405, "ho_ue": 5}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:27.388", "t_rel": 97.539, "ms": 1.07, "t_log": 97.525, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:27.388", "t_rel": 97.539, "a3_cumplida": 788, "a3_eval": 81009, "informes": 5, "vecinas": 409, "ho_ue": 5}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:27.412", "t_rel": 97.563, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:28.433", "t_rel": 98.584, "ms": 1.07, "t_log": 98.577, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:28.433", "t_rel": 98.585, "a3_cumplida": 788, "a3_eval": 82017, "informes": 5, "vecinas": 415, "ho_ue": 5}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:29.194", "t_rel": 99.345, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=2 rsrp=59.72", "t_log": 99.088}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:29.450", "t_rel": 99.601, "fuente": "ue", "texto": "Found neighbour cell PCI=1 RSRP=53.7", "t_log": 99.409}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:29.454", "t_rel": 99.605, "ms": 1.07, "t_log": 99.591, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:29.454", "t_rel": 99.606, "a3_cumplida": 788, "a3_eval": 82988, "informes": 5, "vecinas": 419, "ho_ue": 5}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:29.474", "t_rel": 99.625, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:30.495", "t_rel": 100.646, "ms": 1.07, "t_log": 100.639, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:30.495", "t_rel": 100.646, "a3_cumplida": 788, "a3_eval": 83989, "informes": 5, "vecinas": 424, "ho_ue": 5}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:31.517", "t_rel": 101.668, "ms": 1.07, "t_log": 101.655, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:31.517", "t_rel": 101.668, "a3_cumplida": 788, "a3_eval": 84960, "informes": 5, "vecinas": 429, "ho_ue": 5}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:31.541", "t_rel": 101.692, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:32.301", "t_rel": 102.453, "t_log": 102.34, "g0": 0.55, "g1": 0.9429, "servidora": 2, "margen_db": -4.68}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:32.557", "t_rel": 102.708, "t_log": 102.485, "g0": 0.6, "g1": 0.8857, "servidora": 2, "margen_db": -3.38}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:32.557", "t_rel": 102.708, "t_log": 102.63, "g0": 0.65, "g1": 0.8286, "servidora": 2, "margen_db": -2.11}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:32.563", "t_rel": 102.714, "ms": 1.07, "t_log": 102.701, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:32.563", "t_rel": 102.714, "a3_cumplida": 788, "a3_eval": 85961, "informes": 5, "vecinas": 434, "ho_ue": 5}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:32.814", "t_rel": 102.965, "t_log": 102.775, "g0": 0.7, "g1": 0.7714, "servidora": 2, "margen_db": -0.84}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:32.814", "t_rel": 102.965, "t_log": 102.92, "g0": 0.75, "g1": 0.7143, "servidora": 2, "margen_db": 0.42}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:33.070", "t_rel": 103.221, "t_log": 103.065, "g0": 0.8, "g1": 0.6571, "servidora": 2, "margen_db": 1.71}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:33.070", "t_rel": 103.221, "t_log": 103.21, "g0": 0.85, "g1": 0.6, "servidora": 2, "margen_db": 3.03}
+{"tipo": "ho_ue", "run": "20261118_095449", "t": "2026-11-18T09:56:33.325", "t_rel": 103.476, "n": 6}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:33.326", "t_rel": 103.477, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=2 rsrp=55.73", "t_log": 103.232}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:33.326", "t_rel": 103.477, "fuente": "ue", "texto": "eventA3 pci=1 enter_condition=1", "t_log": 103.232}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:33.328", "t_rel": 103.479, "fuente": "ue", "texto": "Tx measurementReport", "t_log": 103.365}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:33.329", "t_rel": 103.48, "fuente": "ue", "texto": "Received HO command → PCell=1", "t_log": 103.398}
+{"tipo": "ho", "run": "20261118_095449", "t": "2026-11-18T09:56:33.330", "t_rel": 103.481, "t_log": 103.44, "pci": 1, "texto": "HO successful → PCI 1"}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:33.330", "t_rel": 103.481, "t_log": 103.44, "g0": 0.85, "g1": 0.6, "servidora": 1, "margen_db": -3.03}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:33.332", "t_rel": 103.483, "fuente": "enb2", "texto": "HO Required (s1_source_ho_st)", "t_log": 103.387}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:33.332", "t_rel": 103.483, "fuente": "enb2", "texto": "Starting S1 Handover", "t_log": 103.387}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:33.583", "t_rel": 103.734, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.2", "t_log": 103.473}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:33.587", "t_rel": 103.738, "fuente": "enb1", "texto": "successfully handovered (destino)", "t_log": 103.446}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:33.589", "t_rel": 103.741, "ms": 1.07, "t_log": 103.73, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:33.590", "t_rel": 103.741, "a3_cumplida": 947, "a3_eval": 86942, "informes": 6, "vecinas": 440, "ho_ue": 6}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:33.611", "t_rel": 103.762, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:34.633", "t_rel": 104.784, "ms": 1.07, "t_log": 104.776, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:34.633", "t_rel": 104.784, "a3_cumplida": 947, "a3_eval": 87943, "informes": 6, "vecinas": 445, "ho_ue": 6}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:35.654", "t_rel": 105.805, "ms": 1.07, "t_log": 105.792, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:35.655", "t_rel": 105.806, "a3_cumplida": 947, "a3_eval": 88913, "informes": 6, "vecinas": 450, "ho_ue": 6}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:35.677", "t_rel": 105.828, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:36.700", "t_rel": 106.851, "ms": 1.07, "t_log": 106.844, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:36.700", "t_rel": 106.851, "a3_cumplida": 947, "a3_eval": 89922, "informes": 6, "vecinas": 455, "ho_ue": 6}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:37.461", "t_rel": 107.612, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.40", "t_log": 107.351}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:37.717", "t_rel": 107.868, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 107.653}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:37.723", "t_rel": 107.874, "ms": 1.07, "t_log": 107.866, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:37.723", "t_rel": 107.874, "a3_cumplida": 947, "a3_eval": 90900, "informes": 6, "vecinas": 460, "ho_ue": 6}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:37.747", "t_rel": 107.898, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:38.770", "t_rel": 108.922, "ms": 1.06, "t_log": 108.911, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:38.771", "t_rel": 108.922, "a3_cumplida": 947, "a3_eval": 91901, "informes": 6, "vecinas": 465, "ho_ue": 6}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:39.794", "t_rel": 109.945, "ms": 1.07, "t_log": 109.932, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:39.794", "t_rel": 109.945, "a3_cumplida": 947, "a3_eval": 92880, "informes": 6, "vecinas": 469, "ho_ue": 6}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:39.819", "t_rel": 109.97, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:40.842", "t_rel": 110.993, "ms": 1.06, "t_log": 110.985, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:40.842", "t_rel": 110.993, "a3_cumplida": 947, "a3_eval": 93888, "informes": 6, "vecinas": 474, "ho_ue": 6}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:41.602", "t_rel": 111.753, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.38", "t_log": 111.506}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:41.858", "t_rel": 112.009, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.2", "t_log": 111.828}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:41.862", "t_rel": 112.013, "ms": 1.06, "t_log": 112.006, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:41.862", "t_rel": 112.014, "a3_cumplida": 947, "a3_eval": 94867, "informes": 6, "vecinas": 479, "ho_ue": 6}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:41.882", "t_rel": 112.033, "p": 0.9956, "rrc_ms": 1.06}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:42.903", "t_rel": 113.054, "ms": 1.06, "t_log": 113.043, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:42.903", "t_rel": 113.054, "a3_cumplida": 947, "a3_eval": 95861, "informes": 6, "vecinas": 484, "ho_ue": 6}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:43.408", "t_rel": 113.56, "t_log": 113.365, "g0": 0.8, "g1": 0.6571, "servidora": 1, "margen_db": -1.71}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:43.408", "t_rel": 113.56, "t_log": 113.511, "g0": 0.75, "g1": 0.7143, "servidora": 1, "margen_db": -0.42}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:43.663", "t_rel": 113.814, "t_log": 113.656, "g0": 0.7, "g1": 0.7714, "servidora": 1, "margen_db": 0.84}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:43.663", "t_rel": 113.815, "t_log": 113.801, "g0": 0.65, "g1": 0.8286, "servidora": 1, "margen_db": 2.11}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:43.918", "t_rel": 114.069, "t_log": 113.947, "g0": 0.6, "g1": 0.8857, "servidora": 1, "margen_db": 3.38}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:43.920", "t_rel": 114.072, "fuente": "ue", "texto": "eventA3 pci=2 enter_condition=1", "t_log": 113.914}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:43.923", "t_rel": 114.074, "fuente": "ue", "texto": "Tx measurementReport", "t_log": 114.047}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:43.923", "t_rel": 114.074, "fuente": "enb1", "texto": "HO Required (s1_source_ho_st)", "t_log": 114.059}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:43.923", "t_rel": 114.074, "fuente": "enb1", "texto": "Starting S1 Handover", "t_log": 114.059}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:43.926", "t_rel": 114.077, "ms": 1.06, "t_log": 114.067, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:43.926", "t_rel": 114.077, "a3_cumplida": 1094, "a3_eval": 96842, "informes": 7, "vecinas": 489, "ho_ue": 6}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:43.945", "t_rel": 114.096, "p": 0.9956, "rrc_ms": 1.06}
+{"tipo": "ho_ue", "run": "20261118_095449", "t": "2026-11-18T09:56:44.195", "t_rel": 114.347, "n": 7}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:44.196", "t_rel": 114.347, "t_log": 114.093, "g0": 0.55, "g1": 0.9429, "servidora": 1, "margen_db": 4.68}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:44.196", "t_rel": 114.347, "t_log": 114.238, "g0": 0.5, "g1": 1.0, "servidora": 1, "margen_db": 6.02}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:44.197", "t_rel": 114.348, "fuente": "ue", "texto": "Received HO command → PCell=2", "t_log": 114.071}
+{"tipo": "ho", "run": "20261118_095449", "t": "2026-11-18T09:56:44.197", "t_rel": 114.348, "t_log": 114.113, "pci": 2, "texto": "HO successful → PCI 2"}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:44.197", "t_rel": 114.349, "t_log": 114.113, "g0": 0.5, "g1": 1.0, "servidora": 2, "margen_db": -6.02}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:44.201", "t_rel": 114.353, "fuente": "enb2", "texto": "successfully handovered (destino)", "t_log": 114.119}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:44.968", "t_rel": 115.119, "ms": 1.06, "t_log": 115.11, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:44.968", "t_rel": 115.119, "a3_cumplida": 1098, "a3_eval": 97841, "informes": 7, "vecinas": 495, "ho_ue": 7}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:45.729", "t_rel": 115.88, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=2 rsrp=59.72", "t_log": 115.637}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:45.986", "t_rel": 116.138, "fuente": "ue", "texto": "Found neighbour cell PCI=1 RSRP=53.7", "t_log": 116.02}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:45.990", "t_rel": 116.141, "ms": 1.06, "t_log": 116.129, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:45.990", "t_rel": 116.141, "a3_cumplida": 1098, "a3_eval": 98820, "informes": 7, "vecinas": 500, "ho_ue": 7}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:46.009", "t_rel": 116.16, "p": 0.9956, "rrc_ms": 1.06}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:47.030", "t_rel": 117.181, "ms": 1.07, "t_log": 117.172, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:47.030", "t_rel": 117.182, "a3_cumplida": 1098, "a3_eval": 99820, "informes": 7, "vecinas": 505, "ho_ue": 7}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:48.051", "t_rel": 118.202, "ms": 1.07, "t_log": 118.194, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:48.051", "t_rel": 118.202, "a3_cumplida": 1098, "a3_eval": 100796, "informes": 7, "vecinas": 510, "ho_ue": 7}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:48.070", "t_rel": 118.221, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:49.092", "t_rel": 119.243, "ms": 1.07, "t_log": 119.232, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:49.092", "t_rel": 119.243, "a3_cumplida": 1098, "a3_eval": 101789, "informes": 7, "vecinas": 515, "ho_ue": 7}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:49.852", "t_rel": 120.004, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=2 rsrp=59.72", "t_log": 119.752}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:50.110", "t_rel": 120.262, "fuente": "ue", "texto": "Found neighbour cell PCI=1 RSRP=53.8", "t_log": 120.2}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:50.113", "t_rel": 120.264, "ms": 1.07, "t_log": 120.254, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:50.113", "t_rel": 120.265, "a3_cumplida": 1098, "a3_eval": 102768, "informes": 7, "vecinas": 520, "ho_ue": 7}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:50.133", "t_rel": 120.285, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:51.155", "t_rel": 121.306, "ms": 1.07, "t_log": 121.297, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:51.155", "t_rel": 121.306, "a3_cumplida": 1098, "a3_eval": 103769, "informes": 7, "vecinas": 525, "ho_ue": 7}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:52.182", "t_rel": 122.333, "ms": 1.07, "t_log": 122.323, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:52.182", "t_rel": 122.333, "a3_cumplida": 1098, "a3_eval": 104755, "informes": 7, "vecinas": 530, "ho_ue": 7}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:52.201", "t_rel": 122.352, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:53.223", "t_rel": 123.374, "ms": 1.07, "t_log": 123.36, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:53.223", "t_rel": 123.374, "a3_cumplida": 1098, "a3_eval": 105748, "informes": 7, "vecinas": 535, "ho_ue": 7}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:53.984", "t_rel": 124.135, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=2 rsrp=59.74", "t_log": 123.881}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:54.240", "t_rel": 124.391, "fuente": "ue", "texto": "Found neighbour cell PCI=1 RSRP=53.7", "t_log": 124.165}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:54.245", "t_rel": 124.396, "ms": 1.07, "t_log": 124.382, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:54.245", "t_rel": 124.396, "a3_cumplida": 1098, "a3_eval": 106727, "informes": 7, "vecinas": 540, "ho_ue": 7}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:54.265", "t_rel": 124.416, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:54.515", "t_rel": 124.666, "t_log": 124.394, "g0": 0.55, "g1": 0.9429, "servidora": 2, "margen_db": -4.68}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:54.515", "t_rel": 124.666, "t_log": 124.54, "g0": 0.6, "g1": 0.8857, "servidora": 2, "margen_db": -3.38}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:54.770", "t_rel": 124.922, "t_log": 124.685, "g0": 0.65, "g1": 0.8286, "servidora": 2, "margen_db": -2.11}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:54.771", "t_rel": 124.922, "t_log": 124.831, "g0": 0.7, "g1": 0.7714, "servidora": 2, "margen_db": -0.84}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:55.026", "t_rel": 125.177, "t_log": 124.977, "g0": 0.75, "g1": 0.7143, "servidora": 2, "margen_db": 0.42}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:55.026", "t_rel": 125.177, "t_log": 125.122, "g0": 0.8, "g1": 0.6571, "servidora": 2, "margen_db": 1.71}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:55.280", "t_rel": 125.432, "t_log": 125.268, "g0": 0.85, "g1": 0.6, "servidora": 2, "margen_db": 3.03}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:55.283", "t_rel": 125.434, "fuente": "ue", "texto": "eventA3 pci=1 enter_condition=1", "t_log": 125.301}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:55.287", "t_rel": 125.438, "ms": 1.07, "t_log": 125.426, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:55.287", "t_rel": 125.438, "a3_cumplida": 1218, "a3_eval": 107727, "informes": 7, "vecinas": 545, "ho_ue": 7}
+{"tipo": "ho_ue", "run": "20261118_095449", "t": "2026-11-18T09:56:55.537", "t_rel": 125.689, "n": 8}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:55.538", "t_rel": 125.689, "fuente": "ue", "texto": "Tx measurementReport", "t_log": 125.434}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:55.539", "t_rel": 125.69, "fuente": "ue", "texto": "Received HO command → PCell=1", "t_log": 125.466}
+{"tipo": "ho", "run": "20261118_095449", "t": "2026-11-18T09:56:55.540", "t_rel": 125.691, "t_log": 125.509, "pci": 1, "texto": "HO successful → PCI 1"}
+{"tipo": "margen", "run": "20261118_095449", "t": "2026-11-18T09:56:55.540", "t_rel": 125.691, "t_log": 125.509, "g0": 0.85, "g1": 0.6, "servidora": 1, "margen_db": -3.03}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:55.544", "t_rel": 125.695, "fuente": "enb2", "texto": "HO Required (s1_source_ho_st)", "t_log": 125.455}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:55.544", "t_rel": 125.695, "fuente": "enb2", "texto": "Starting S1 Handover", "t_log": 125.455}
+{"tipo": "s1", "run": "20261118_095449", "t": "2026-11-18T09:56:56.056", "t_rel": 126.207, "fuente": "enb1", "texto": "successfully handovered (destino)", "t_log": 125.514}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:56.312", "t_rel": 126.464, "ms": 1.07, "t_log": 126.451, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:56.313", "t_rel": 126.464, "a3_cumplida": 1257, "a3_eval": 108708, "informes": 8, "vecinas": 550, "ho_ue": 8}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:56.333", "t_rel": 126.484, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:57.357", "t_rel": 127.508, "ms": 1.07, "t_log": 127.496, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:57.357", "t_rel": 127.508, "a3_cumplida": 1257, "a3_eval": 109709, "informes": 8, "vecinas": 555, "ho_ue": 8}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:58.118", "t_rel": 128.269, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.37", "t_log": 128.015}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:56:58.378", "t_rel": 128.529, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 128.461}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:58.381", "t_rel": 128.532, "ms": 1.07, "t_log": 128.524, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:58.381", "t_rel": 128.532, "a3_cumplida": 1257, "a3_eval": 110695, "informes": 8, "vecinas": 560, "ho_ue": 8}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:56:58.403", "t_rel": 128.554, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:56:59.424", "t_rel": 129.575, "ms": 1.07, "t_log": 129.568, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:56:59.424", "t_rel": 129.575, "a3_cumplida": 1257, "a3_eval": 111696, "informes": 8, "vecinas": 565, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:00.445", "t_rel": 130.596, "ms": 1.07, "t_log": 130.588, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:00.445", "t_rel": 130.596, "a3_cumplida": 1257, "a3_eval": 112675, "informes": 8, "vecinas": 570, "ho_ue": 8}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:57:00.464", "t_rel": 130.615, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:01.486", "t_rel": 131.637, "ms": 1.07, "t_log": 131.624, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:01.486", "t_rel": 131.638, "a3_cumplida": 1257, "a3_eval": 113668, "informes": 8, "vecinas": 575, "ho_ue": 8}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:57:02.246", "t_rel": 132.398, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.35", "t_log": 132.146}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:57:02.502", "t_rel": 132.653, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 132.426}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:02.507", "t_rel": 132.658, "ms": 1.07, "t_log": 132.646, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:02.507", "t_rel": 132.658, "a3_cumplida": 1257, "a3_eval": 114647, "informes": 8, "vecinas": 580, "ho_ue": 8}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:57:02.526", "t_rel": 132.677, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:03.547", "t_rel": 133.698, "ms": 1.07, "t_log": 133.691, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:03.547", "t_rel": 133.698, "a3_cumplida": 1257, "a3_eval": 115647, "informes": 8, "vecinas": 585, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:04.570", "t_rel": 134.721, "ms": 1.07, "t_log": 134.712, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:04.570", "t_rel": 134.721, "a3_cumplida": 1257, "a3_eval": 116627, "informes": 8, "vecinas": 589, "ho_ue": 8}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:57:04.593", "t_rel": 134.744, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:05.617", "t_rel": 135.768, "ms": 1.07, "t_log": 135.758, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:05.617", "t_rel": 135.768, "a3_cumplida": 1257, "a3_eval": 117627, "informes": 8, "vecinas": 594, "ho_ue": 8}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:57:06.378", "t_rel": 136.529, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.36", "t_log": 136.28}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:57:06.634", "t_rel": 136.785, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 136.601}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:06.639", "t_rel": 136.79, "ms": 1.07, "t_log": 136.78, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:06.639", "t_rel": 136.79, "a3_cumplida": 1257, "a3_eval": 118606, "informes": 8, "vecinas": 599, "ho_ue": 8}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:57:06.663", "t_rel": 136.814, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:07.686", "t_rel": 137.837, "ms": 1.07, "t_log": 137.824, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:07.686", "t_rel": 137.837, "a3_cumplida": 1257, "a3_eval": 119607, "informes": 8, "vecinas": 604, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:08.707", "t_rel": 138.859, "ms": 1.07, "t_log": 138.847, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:08.708", "t_rel": 138.859, "a3_cumplida": 1257, "a3_eval": 120585, "informes": 8, "vecinas": 609, "ho_ue": 8}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:57:08.728", "t_rel": 138.879, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:09.750", "t_rel": 139.901, "ms": 1.06, "t_log": 139.89, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:09.750", "t_rel": 139.901, "a3_cumplida": 1257, "a3_eval": 121586, "informes": 8, "vecinas": 614, "ho_ue": 8}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:57:10.511", "t_rel": 140.662, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.41", "t_log": 140.414}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:57:10.768", "t_rel": 140.919, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 140.777}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:10.772", "t_rel": 140.923, "ms": 1.07, "t_log": 140.913, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:10.772", "t_rel": 140.923, "a3_cumplida": 1257, "a3_eval": 122565, "informes": 8, "vecinas": 619, "ho_ue": 8}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:57:10.791", "t_rel": 140.942, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:11.813", "t_rel": 141.964, "ms": 1.07, "t_log": 141.951, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:11.813", "t_rel": 141.964, "a3_cumplida": 1257, "a3_eval": 123558, "informes": 8, "vecinas": 624, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:12.834", "t_rel": 142.985, "ms": 1.07, "t_log": 142.975, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:12.834", "t_rel": 142.985, "a3_cumplida": 1257, "a3_eval": 124537, "informes": 8, "vecinas": 629, "ho_ue": 8}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:57:12.853", "t_rel": 143.005, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:13.875", "t_rel": 144.026, "ms": 1.07, "t_log": 144.014, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:13.875", "t_rel": 144.026, "a3_cumplida": 1257, "a3_eval": 125530, "informes": 8, "vecinas": 634, "ho_ue": 8}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:57:14.637", "t_rel": 144.788, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.36", "t_log": 144.535}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:57:14.894", "t_rel": 145.045, "fuente": "ue", "texto": "Found neighbour cell PCI=2 RSRP=55.3", "t_log": 144.964}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:14.897", "t_rel": 145.049, "ms": 1.07, "t_log": 145.037, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:14.898", "t_rel": 145.049, "a3_cumplida": 1257, "a3_eval": 126508, "informes": 8, "vecinas": 639, "ho_ue": 8}
+{"tipo": "prediccion_vivo", "run": "20261118_095449", "t": "2026-11-18T09:57:14.921", "t_rel": 145.072, "p": 0.9956, "rrc_ms": 1.07}
+{"tipo": "fase", "run": "20261118_095449", "t": "2026-11-18T09:57:15.427", "t_rel": 145.578, "fase": "cierre"}
+{"tipo": "orq", "run": "20261118_095449", "t": "2026-11-18T09:57:15.480", "t_rel": 145.631, "texto": "[04:57:15]    · ping detenido"}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:15.944", "t_rel": 146.095, "ms": 1.07, "t_log": 146.083, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:15.944", "t_rel": 146.095, "a3_cumplida": 1257, "a3_eval": 127509, "informes": 8, "vecinas": 644, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:16.959", "t_rel": 147.11, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:16.959", "t_rel": 147.111, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 648, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:17.963", "t_rel": 148.115, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:17.964", "t_rel": 148.115, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 653, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:18.966", "t_rel": 149.117, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:18.966", "t_rel": 149.117, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:19.969", "t_rel": 150.12, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:19.969", "t_rel": 150.12, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "orq", "run": "20261118_095449", "t": "2026-11-18T09:57:20.685", "t_rel": 150.836, "texto": "[04:57:20]    · ue detenido"}
+{"tipo": "log", "run": "20261118_095449", "t": "2026-11-18T09:57:20.720", "t_rel": 150.871, "fuente": "ue", "texto": "MEAS: New measurement serving cell pci=1 rsrp=58.36", "t_log": 148.399}
+{"tipo": "orq", "run": "20261118_095449", "t": "2026-11-18T09:57:20.885", "t_rel": 151.036, "texto": "[04:57:20]    · broker detenido"}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:20.972", "t_rel": 151.124, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:20.972", "t_rel": 151.124, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:21.976", "t_rel": 152.127, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:21.976", "t_rel": 152.127, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:22.979", "t_rel": 153.13, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:22.979", "t_rel": 153.13, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:23.983", "t_rel": 154.134, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:23.983", "t_rel": 154.134, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:24.987", "t_rel": 155.138, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:24.987", "t_rel": 155.139, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:25.991", "t_rel": 156.142, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:25.991", "t_rel": 156.143, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "orq", "run": "20261118_095449", "t": "2026-11-18T09:57:26.089", "t_rel": 156.24, "texto": "[04:57:26]    · enb2 detenido"}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:26.996", "t_rel": 157.147, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:26.996", "t_rel": 157.147, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:28.000", "t_rel": 158.151, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:28.000", "t_rel": 158.152, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:29.004", "t_rel": 159.155, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:29.004", "t_rel": 159.155, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:30.008", "t_rel": 160.159, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:30.008", "t_rel": 160.159, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:31.011", "t_rel": 161.163, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:31.012", "t_rel": 161.163, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "orq", "run": "20261118_095449", "t": "2026-11-18T09:57:31.298", "t_rel": 161.449, "texto": "[04:57:31]    · enb1 detenido"}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:32.017", "t_rel": 162.168, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:32.017", "t_rel": 162.168, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "orq", "run": "20261118_095449", "t": "2026-11-18T09:57:32.924", "t_rel": 163.075, "texto": "[04:57:32]    · ok · 8 handovers · S1 8/8 completos · UE 8 HO · 161 s · RRC 1.07 ms"}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:33.022", "t_rel": 163.173, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:33.022", "t_rel": 163.173, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:34.027", "t_rel": 164.179, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:34.027", "t_rel": 164.179, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "orq", "run": "20261118_095449", "t": "2026-11-18T09:57:34.470", "t_rel": 164.622, "texto": "[04:57:34] terminado en 2.7 min · dataset en /home/alex/g11/demo_vivo/runs/20261118_095449/banco/dataset_completo.csv"}
+{"tipo": "fase", "run": "20261118_095449", "t": "2026-11-18T09:57:34.485", "t_rel": 164.636, "fase": "fin"}
+{"tipo": "rrc", "run": "20261118_095449", "t": "2026-11-18T09:57:35.033", "t_rel": 165.184, "ms": 1.07, "t_log": 146.728, "ttt_ef_s": 0.14}
+{"tipo": "contadores", "run": "20261118_095449", "t": "2026-11-18T09:57:35.033", "t_rel": 165.184, "a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}
+{"tipo": "resultado", "run": "20261118_095449", "t": "2026-11-18T09:57:35.517", "t_rel": 165.668, "cfg": {"a3_db": 1.0, "hys_db": 0.0, "ttt_ms": 128, "carga": "ninguna", "modo": "s1"}, "umbral_db": 1.0, "escenario": "a3-2_hys-0_ttt-128_medio_esc_s1", "inicio_utc": "2026-11-18T09:54:49", "inicio_local": "18/11/2026 04:54:49", "sellada": {"p": 0.9956, "rrc_ms": 1.06, "ttt_ef_s": 0.14, "n_eval": 17826, "sellada_utc": "2026-11-18T09:55:23.622", "sellada_local": "04:55:23.622", "ventana": ["2026-11-18T09:55:04.981", "2026-11-18T09:55:23.588"], "avisos": ["RRC 1.06 ms fuera del rango de entrenamiento (1.87–83.02 ms)"], "dominio": true}, "cancelada": false, "ram_min_mb": 2393, "temp_max_c": 79.125, "duracion_total_s": 165.7, "estado": "ok", "ho": 8, "ho_ue": 8, "s1": "8/8", "duracion_s": 161, "rrc_final_ms": 1.07, "hubo_ho": 1, "ttt_ef_final_s": 0.14, "contadores": {"a3_cumplida": 1257, "a3_eval": 128126, "informes": 8, "vecinas": 655, "ho_ue": 8}, "clase_mro": "ping-pong", "prediccion": 1, "acierto": 1, "califica": true}

@@ -1,0 +1,2 @@
+ho_id,t_disparo,t_inicio,t_exito,clase,rnti,celda_destino,pci_servidora,pci_vecina,rsrp_servidora_dbm,rsrp_vecina_dbm,margen_db,rsrq_vecina_db,rsrp_idx_servidora,rsrp_idx_vecina,duracion_ho_ms,segundos_desde_ho_previo,ping_pong,resultado,a3_offset_unidades,a3_offset_db,hysteresis_unidades,hysteresis_db,ttt_ms,escenario
+1,2026-11-19T04:17:53.245092,2026-11-19T04:17:53.245093,2026-11-19T04:17:53.304859,intraeNB,0x46,0x2,1,2,54.45,59.5,5.05,-1.6,97,97,59.8,,0,exito,4.0,2.0,4.0,2.0,128,a3-4_hys-4_ttt-128_medio_esc

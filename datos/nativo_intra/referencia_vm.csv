@@ -1,0 +1,17 @@
+id,escenario,n,HO,rrc
+2,a3-2_hys-0_ttt-128_medio_esc,2,4 8,2.1500000000000004
+8,a3-2_hys-0_ttt-480_medio_esc,2,0 8,2.365
+14,a3-2_hys-4_ttt-128_medio_esc,2,1 1,2.17
+20,a3-2_hys-4_ttt-480_medio_esc,1,1,4.05
+26,a3-4_hys-0_ttt-128_medio_esc,1,8,2.01
+32,a3-4_hys-0_ttt-480_medio_esc,1,8,1.89
+38,a3-4_hys-4_ttt-128_medio_esc,1,1,2.05
+44,a3-4_hys-4_ttt-480_medio_esc,1,1,2.19
+50,a3-6_hys-0_ttt-128_medio_esc,1,1,2.2
+56,a3-6_hys-0_ttt-480_medio_esc,1,1,2.24
+62,a3-6_hys-4_ttt-128_medio_esc,1,1,2.25
+68,a3-6_hys-4_ttt-480_medio_esc,1,1,2.56
+74,a3-8_hys-0_ttt-128_medio_esc,1,0,2.65
+80,a3-8_hys-0_ttt-480_medio_esc,1,1,4.92
+86,a3-8_hys-4_ttt-128_medio_esc,1,0,2.05
+92,a3-8_hys-4_ttt-480_medio_esc,1,0,1.95

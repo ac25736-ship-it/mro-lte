@@ -1,0 +1,85 @@
+#!/bin/bash
+# g11-ue-carga — Grupo 11. Carga controlada del srsUE para el banco ZMQ (solo laboratorio).
+#
+# Imita lo que hacía el hipervisor en la VM: quita CPU al UE sin respetar sus
+# prioridades. Pasa todos los hilos de srsue a SCHED_OTHER y los mete en un
+# cgroup v2 propio con un tope de CPU (cpu.max).
+#
+# Uso (como root):
+#   g11-ue-carga aplicar PID CUOTA_US PERIODO_US   p. ej. aplicar 12345 20000 100000  (20 % de una CPU)
+#   g11-ue-carga quitar                             saca al UE del cgroup y lo borra
+#   g11-ue-carga estado                             muestra cpu.max, procesos y cpu.stat
+#
+# Solo actúa sobre un proceso cuyo nombre sea exactamente "srsue".
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+CG_RAIZ=/sys/fs/cgroup
+CG=$CG_RAIZ/g11_ue
+MARCA=/run/g11_ue_cpu_habilitado     # existe si este script habilitó +cpu en la raíz
+
+error() { echo "g11-ue-carga: $*" >&2; exit 1; }
+es_numero() { [[ "$1" =~ ^[0-9]+$ ]]; }
+
+[ "$(id -u)" -eq 0 ] || error "hay que correrlo como root"
+[ "$(stat -fc %T $CG_RAIZ)" = "cgroup2fs" ] || error "$CG_RAIZ no es cgroup v2"
+
+aplicar() {
+    local pid=$1 cuota=$2 periodo=$3
+    es_numero "$pid" || error "PID inválido: $pid"
+    es_numero "$cuota" && es_numero "$periodo" || error "cuota y periodo deben ser enteros (µs)"
+    [ "$periodo" -ge 1000 ] && [ "$periodo" -le 1000000 ] || error "periodo fuera de 1000–1000000 µs"
+    [ "$cuota" -ge 1000 ] && [ "$cuota" -le "$periodo" ] || error "cuota fuera de 1000–periodo µs (como mucho 1 CPU)"
+    [ -r "/proc/$pid/comm" ] || error "no existe el proceso $pid"
+    [ "$(cat /proc/$pid/comm)" = "srsue" ] || error "el proceso $pid no es srsue"
+
+    # 1 · Controlador cpu disponible para los hijos de la raíz
+    if ! grep -qw cpu $CG_RAIZ/cgroup.subtree_control; then
+        echo +cpu > $CG_RAIZ/cgroup.subtree_control
+        touch $MARCA
+    fi
+    # 2 · cgroup propio con el tope
+    mkdir -p $CG
+    echo "$cuota $periodo" > $CG/cpu.max
+    # 3 · Todos los hilos del UE a planificación normal (si no, el tope no les afecta:
+    #     el kernel de Ubuntu no tiene CONFIG_RT_GROUP_SCHED)
+    local n=0
+    for t in /proc/$pid/task/*; do
+        tid=${t##*/}
+        chrt --other -p 0 "$tid" 2>/dev/null && n=$((n + 1)) || true
+    done
+    # 4 · Mover el proceso entero (todos sus hilos) al cgroup
+    echo "$pid" > $CG/cgroup.procs
+    echo "ok · srsue $pid · $n hilos a SCHED_OTHER · cpu.max = $(cat $CG/cpu.max)"
+}
+
+quitar() {
+    if [ -d $CG ]; then
+        for p in $(cat $CG/cgroup.procs 2>/dev/null); do
+            echo "$p" > $CG_RAIZ/cgroup.procs 2>/dev/null || true
+        done
+        rmdir $CG 2>/dev/null || error "no se pudo borrar $CG (¿quedan procesos?)"
+    fi
+    if [ -e $MARCA ]; then
+        echo -cpu > $CG_RAIZ/cgroup.subtree_control 2>/dev/null || true
+        rm -f $MARCA
+    fi
+    echo "ok · cgroup g11_ue eliminado"
+}
+
+estado() {
+    if [ -d $CG ]; then
+        echo "cpu.max: $(cat $CG/cpu.max)"
+        echo "procesos: $(cat $CG/cgroup.procs | tr '\n' ' ')"
+        cat $CG/cpu.stat
+    else
+        echo "sin cgroup g11_ue"
+    fi
+}
+
+case "${1:-}" in
+    aplicar) [ $# -eq 4 ] || error "uso: aplicar PID CUOTA_US PERIODO_US"; aplicar "$2" "$3" "$4" ;;
+    quitar)  [ $# -eq 1 ] || error "uso: quitar"; quitar ;;
+    estado)  [ $# -eq 1 ] || error "uso: estado"; estado ;;
+    *) error "uso: aplicar PID CUOTA_US PERIODO_US | quitar | estado" ;;
+esac

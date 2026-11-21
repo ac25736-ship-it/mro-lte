@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo handover en vivo</title>
+<style>
+:root{
+  --marino:#14213D; --azul:#2F6FDB; --azul2:#7FB0FF; --naranja:#D9772B; --naranja2:#F2A060;
+  --gris:#8A93A3; --fondo:#F4F6FA; --tarjeta:#FFFFFF; --texto:#14213D; --suave:#5B6474;
+  --linea:#DCE1EA; --ok:#1E8E5A; --mal:#C0392B; --crema:#FBE9DC;
+  --sans:"Carlito","Ubuntu","Liberation Sans","DejaVu Sans",sans-serif;
+  --mono:"IBM Plex Mono","Ubuntu Mono","DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--sans);font-size:15px}
+header{background:var(--marino);color:#fff;display:flex;align-items:center;gap:18px;padding:8px 16px}
+header h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+header .sub{color:var(--azul2);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+nav.pestanas{display:flex;gap:2px}
+nav.pestanas a{color:#cfd6e4;text-decoration:none;font-size:13px;padding:4px 10px;border-radius:4px;white-space:nowrap}
+nav.pestanas a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav.pestanas a.act{background:#fff;color:var(--marino);font-weight:700}
+#banner a{color:inherit;margin-left:10px;font-weight:700}
+#banner a.act{text-decoration:none;border-bottom:2px solid currentColor}
+header .der{margin-left:auto;display:flex;gap:14px;font-family:var(--mono);font-size:12px;color:#cfd6e4;white-space:nowrap}
+#banner{display:none;background:var(--naranja);color:#fff;font-weight:700;text-align:center;padding:8px;font-size:18px;letter-spacing:.3px}
+main{display:grid;grid-template-columns:300px 1fr 330px;gap:8px;padding:8px;height:calc(100vh - 46px)}
+body.replay main{height:calc(100vh - 86px)}
+.col{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+.card{background:var(--tarjeta);border:1px solid var(--linea);border-radius:8px;padding:8px 12px;min-height:0;flex-shrink:0}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--suave);margin:0 0 8px;font-weight:700}
+label{display:flex;justify-content:space-between;align-items:center;margin:5px 0;font-size:14px}
+select{font:inherit;padding:3px 6px;border:1px solid var(--linea);border-radius:5px;background:#fff;color:var(--texto);min-width:120px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--azul);background:#fff;color:var(--azul);padding:5px 6px;font-size:13px}
+button.primario{background:var(--azul);color:#fff;font-weight:700;width:100%;padding:8px;font-size:16px;margin-top:6px}
+button.peligro{border-color:var(--mal);color:var(--mal);width:100%;margin-top:6px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.nota{font-size:12px;color:var(--suave);margin-top:4px}
+.fases{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
+.fase{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gris);white-space:nowrap}
+.fase .p{flex-shrink:0;width:10px;height:10px;border-radius:50%;border:2px solid var(--gris)}
+.fase.hecha{color:var(--texto)} .fase.hecha .p{background:var(--azul);border-color:var(--azul)}
+.fase.activa{color:var(--naranja);font-weight:700} .fase.activa .p{background:var(--naranja);border-color:var(--naranja);animation:lat 1s infinite}
+.fase .t{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--suave)}
+@keyframes lat{50%{opacity:.35}}
+#sello .grande{font-size:50px;font-weight:700;line-height:1;color:var(--marino)}
+#sello .veredicto{font-size:16px;font-weight:700;margin:4px 0}
+#sello .det{font-family:var(--mono);font-size:12px;color:var(--suave);line-height:1.5}
+#sello .vacio{color:var(--gris);font-size:14px}
+.aviso{background:var(--crema);color:#8a4a12;border-radius:5px;padding:4px 6px;font-size:12px;margin-top:5px}
+canvas{width:100%;display:block}
+.grafico{flex:1;display:flex;flex-direction:column;flex-shrink:1}
+.grafico .lienzo{flex:1;min-height:120px;position:relative}
+.grafico canvas{position:absolute;inset:0;height:100%}
+.leyenda{display:flex;gap:14px;font-size:12px;color:var(--suave);margin-top:2px}
+.leyenda i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+#tttbar{height:22px;position:relative;background:#eef1f6;border-radius:4px;margin-top:6px;overflow:hidden}
+#tttbar .rel{position:absolute;left:0;top:0;bottom:0;background:var(--azul);transition:width .4s}
+#tttbar .corte{position:absolute;top:0;bottom:0;width:2px;background:var(--mal)}
+#tttbar .txt{position:absolute;left:6px;top:3px;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--marino);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
+.cont{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.cont b{display:block;font-size:24px;color:var(--marino)}
+.cont span{font-size:11px;color:var(--suave)}
+#ticker{font-family:var(--mono);font-size:12px;overflow:auto;flex:1;min-height:0;line-height:1.45}
+#ticker div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ticker .ho{color:var(--naranja);font-weight:700}
+#ticker .s1{color:var(--azul)}
+#ticker .err{color:var(--mal)}
+#ticker .orq{color:var(--suave)}
+#resultado .fila{display:flex;justify-content:space-between;font-size:14px;margin:2px 0}
+#resultado .marca{font-size:48px;font-weight:700;text-align:center;line-height:1.1}
+#resultado .ok{color:var(--ok)} #resultado .mal{color:var(--mal)}
+#hist{font-size:12px;width:100%;border-collapse:collapse}
+#hist td,#hist th{padding:2px 3px;border-bottom:1px solid var(--linea);text-align:left;white-space:nowrap}
+#hist th{color:var(--suave);font-weight:400}
+.tasa{font-size:22px;font-weight:700;color:var(--marino)}
+.scroll{overflow:auto;min-height:0}
+@media (max-width:1100px){main{grid-template-columns:1fr;height:auto}.grafico .lienzo{height:220px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Predictor de handover MRO · prueba en vivo</h1>
+  <span class="sub">srsRAN 4G + ZeroMQ · S1 con Open5GS</span>
+  <nav class="pestanas"><a href="/" class="act">En vivo</a><a href="/predictor">Predictor</a><a href="/arquitectura">Arquitectura</a></nav>
+  <div class="der"><span id="hdr-modelo">modelo …</span><span id="hdr-sis">…</span><span id="hdr-reloj"></span></div>
+</header>
+<div id="banner"></div>
+<main>
+  <section class="col">
+    <div class="card">
+      <h2>Configuración A3</h2>
+      <div class="presets">
+        <button data-p="3,0,480,ninguna" title="3 dB · TTT 480 · sin carga">Banco limpio</button>
+        <button data-p="3,0,480,alta" title="3 dB · TTT 480 · carga alta">UE cargado</button>
+        <button data-p="3,0,480,media" title="3 dB · TTT 480 · carga media">Defecto · media</button>
+        <button data-p="3,0,128,media" title="3 dB · TTT 128 · carga media">Política ML · media</button>
+        <button data-p="1,0,128,ninguna" title="1 dB · TTT 128 · sin carga">Ping-pong</button>
+      </div>
+      <label>a3-Offset <select id="a3"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+      <label>Histéresis <select id="hys"><option selected>0</option><option>2</option></select></label>
+      <label>TTT (ms) <select id="ttt"><option>128</option><option>256</option><option selected>480</option><option>1024</option></select></label>
+      <label>Carga del UE <select id="carga"><option value="ninguna">ninguna</option><option value="media">media (~24 ms)</option><option value="alta">alta (~49 ms)</option></select></label>
+      <div class="nota">Umbral efectivo = a3 + hys = <b id="umbral">3</b> dB · perfil escalones · velocidad media · handover S1</div>
+      <button class="primario" id="lanzar">▶ Lanzar corrida real</button>
+      <button class="peligro" id="cancelar" disabled>Cancelar</button>
+      <div class="nota" id="msg"></div>
+    </div>
+    <div class="card">
+      <h2>Fases</h2>
+      <div class="fases" id="fases"></div>
+    </div>
+    <div class="card" id="sello">
+      <h2>Predicción sellada</h2>
+      <div class="vacio">Se sella al terminar el calentamiento, antes de que el UE empiece a moverse.</div>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="card grafico" style="flex:1.25">
+      <h2>Margen entre celdas (nominal, destino − servidora) y umbral A3</h2>
+      <div class="lienzo"><canvas id="cv-margen"></canvas></div>
+      <div class="leyenda"><span><i style="background:var(--azul)"></i>margen 20·log₁₀(g_dest/g_serv)</span>
+        <span><i style="background:var(--naranja)"></i>umbral A3</span><span><i style="background:var(--mal)"></i>handover</span>
+        <span id="leg-serv">servidora: PCI 1</span></div>
+    </div>
+    <div class="card grafico">
+      <h2>Intervalo entre evaluaciones del RRC (ventana móvil 3 s)</h2>
+      <div class="lienzo"><canvas id="cv-rrc"></canvas></div>
+      <div id="tttbar"><div class="rel"></div><div class="corte"></div><div class="txt">TTT efectivo —</div></div>
+      <div class="leyenda"><span>TTT efectivo = TTT × intervalo del RRC · corte que aprendió el modelo: <b>6,7 s</b> (línea roja)</span></div>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="card">
+      <h2>Condición A3 y medición</h2>
+      <div class="cont">
+        <div><b id="c-a3">0</b><span>A3 cumplida</span></div>
+        <div><b id="c-inf">0</b><span>informes</span></div>
+        <div><b id="c-vec">0</b><span>vecina medida</span></div>
+        <div><b id="c-ho">0</b><span>HO (UE)</span></div>
+      </div>
+    </div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column">
+      <h2>Eventos del banco</h2>
+      <div id="ticker"></div>
+    </div>
+    <div class="card" id="resultado">
+      <h2>Resultado</h2>
+      <div class="vacio" style="color:var(--gris);font-size:14px">Aparece al terminar la corrida.</div>
+    </div>
+    <div class="card scroll" style="max-height:190px">
+      <h2>Historial · <span class="tasa" id="tasa">—</span> <span id="tasa-n" style="font-size:12px;color:var(--suave)"></span></h2>
+      <table id="hist"><thead><tr><th>hora</th><th>umbral/TTT</th><th>carga</th><th>P</th><th>RRC</th><th>HO</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const FASES = [["nucleo","Núcleo"],["enb","2 × eNodeB"],["broker","Broker"],["attach","Attach UE"],
+               ["calentamiento","Calentamiento"],["movimiento","Movimiento"],["cierre","Cierre"],["fin","Fin"]];
+const REPLAY = location.pathname === "/replay";
+let S = null;           // estado de la corrida que se muestra
+let META = null;
+
+function nuevoEstado(ev){
+  return {run: ev.run, cfg: ev.cfg, umbral: ev.umbral_db, t0: new Date(ev.t + "Z"), fases:{}, margen:[], rrc:[], ho:[],
+          tmov:null, tcal:null, sellada:null, tmax:200, servidora:1};
+}
+function horaLocal(iso){ return new Date(iso + "Z").toLocaleTimeString("es-PE",{hour12:false}); }
+function fmtP(p){ return Math.round(p*100) + " %"; }
+function esc(s){ return String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+// ---------------- formulario ----------------
+function umbral(){ const u = +$("#a3").value + +$("#hys").value; $("#umbral").textContent = u; return u; }
+["#a3","#hys"].forEach(s => $(s).addEventListener("change", umbral));
+document.querySelectorAll(".presets button").forEach(b => b.addEventListener("click", () => {
+  const [a3,hys,ttt,carga] = b.dataset.p.split(",");
+  $("#a3").value = a3; $("#hys").value = hys; $("#ttt").value = ttt; $("#carga").value = carga; umbral();
+}));
+$("#lanzar").addEventListener("click", async () => {
+  $("#msg").textContent = "lanzando…";
+  const body = {a3_db:+$("#a3").value, hys_db:+$("#hys").value, ttt_ms:+$("#ttt").value, carga:$("#carga").value, modo:"s1"};
+  try{
+    const r = await fetch("/api/corrida",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const j = await r.json();
+    $("#msg").textContent = r.ok ? `escenario ${j.id} · ${j.escenario}` : "⚠ " + j.error;
+  }catch(e){ $("#msg").textContent = "⚠ sin conexión con el servidor"; }
+});
+$("#cancelar").addEventListener("click", async () => {
+  if(!confirm("¿Cancelar la corrida en curso?")) return;
+  await fetch("/api/cancelar",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
+});
+function ocupado(si){ $("#lanzar").disabled = si || REPLAY; $("#cancelar").disabled = !si || REPLAY;
+  document.querySelectorAll(".presets button, select").forEach(e => e.disabled = si || REPLAY); }
+
+// ---------------- paneles ----------------
+function pintarFases(){
+  const cont = $("#fases"); cont.innerHTML = "";
+  const actual = S && S.faseActual;
+  let pasada = true;
+  for(const [k,txt] of FASES){
+    const d = document.createElement("div");
+    const t = S ? S.fases[k] : undefined;
+    let cls = "fase";
+    if(t !== undefined){ cls += (k === actual && k !== "fin") ? " activa" : " hecha"; }
+    d.className = cls;
+    d.innerHTML = `<span class="p"></span>${txt}<span class="t">${t !== undefined ? t.toFixed(0)+" s" : ""}</span>`;
+    cont.appendChild(d);
+  }
+}
+function pintarSello(){
+  const el = $("#sello"); const s = S && S.sellada;
+  if(!s){ el.innerHTML = `<h2>Predicción sellada</h2><div class="vacio">Se sella al terminar el calentamiento, antes de que el UE empiece a moverse.</div>`; return; }
+  if(s.error){ el.innerHTML = `<h2>Predicción sellada</h2><div class="aviso">${esc(s.error)}</div>`; return; }
+  const si = s.p >= .5;
+  const mov = S.tmov ? `inicio del movimiento ${horaLocal(S.tmov)}` : "movimiento aún no empieza";
+  el.innerHTML = `<h2>Predicción sellada 🔒</h2>
+    <div class="grande">${fmtP(s.p)}</div>
+    <div class="veredicto" style="color:${si?"var(--azul)":"var(--naranja)"}">${si?"Habrá handover":"No habrá handover"}</div>
+    <div class="det">sellada ${s.sellada_local}<br>${mov}<br>RRC calentamiento ${s.rrc_ms} ms (${s.n_eval} eval.)<br>
+    TTT efectivo ${S.cfg.ttt_ms} × ${s.rrc_ms} ms = ${s.ttt_ef_s} s</div>
+    ${(s.avisos||[]).map(a => `<div class="aviso">⚠ ${esc(a)}</div>`).join("")}
+    <div class="det" id="vivo"></div>`;
+}
+function pintarResultado(r){
+  const el = $("#resultado");
+  if(!r){ el.innerHTML = `<h2>Resultado</h2><div style="color:var(--gris);font-size:14px">Aparece al terminar la corrida.</div>`; return; }
+  if(r.estado !== "ok"){ el.innerHTML = `<h2>Resultado</h2><div class="aviso">Corrida sin resultado válido: ${esc(r.estado)}${r.cancelada?" (cancelada)":""}</div>`; return; }
+  const marca = r.acierto === undefined ? "—" : (r.acierto ? "✓" : "✗");
+  el.innerHTML = `<h2>Resultado</h2>
+    <div class="marca ${r.acierto?"ok":"mal"}">${marca}</div>
+    <div class="fila"><span>Predicción sellada</span><b>${r.sellada && r.sellada.p!==undefined ? fmtP(r.sellada.p)+(r.prediccion?" · habrá HO":" · no habrá HO") : "—"}</b></div>
+    <div class="fila"><span>Medido</span><b>${r.ho} HO S1 (${r.s1||""}) · UE ${r.ho_ue}</b></div>
+    <div class="fila"><span>Clase MRO</span><b>${r.clase_mro}</b></div>
+    <div class="fila"><span>RRC final · TTT efectivo</span><b>${r.rrc_final_ms} ms · ${r.ttt_ef_final_s} s</b></div>
+    ${r.califica ? "" : `<div class="aviso">No cuenta para el % de aciertos (fuera de dominio o cancelada)</div>`}`;
+}
+function tick(txt, cls, t){
+  const d = document.createElement("div");
+  d.className = cls || "";
+  d.textContent = (t!==undefined && t!==null ? `${(+t).toFixed(1).padStart(6)} s  ` : "          ") + txt;
+  const tk = $("#ticker"); tk.appendChild(d);
+  while(tk.children.length > 300) tk.removeChild(tk.firstChild);
+  tk.scrollTop = tk.scrollHeight;
+}
+
+// ---------------- gráficos ----------------
+function prep(cv){
+  const dpr = window.devicePixelRatio || 1, r = cv.getBoundingClientRect();
+  if(cv.width !== Math.round(r.width*dpr) || cv.height !== Math.round(r.height*dpr)){ cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr); }
+  const c = cv.getContext("2d"); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,r.width,r.height);
+  return [c, r.width, r.height];
+}
+const M = {l:42, r:10, t:8, b:22};
+function ejes(c, w, h, xmax, ymin, ymax, ylab, ticks, logy){
+  const X = t => M.l + (w-M.l-M.r) * t / xmax;
+  const Y = logy ? v => M.t + (h-M.t-M.b) * (1 - (Math.log10(Math.max(v,ymin)) - Math.log10(ymin)) / (Math.log10(ymax)-Math.log10(ymin)))
+                 : v => M.t + (h-M.t-M.b) * (1 - (v-ymin)/(ymax-ymin));
+  c.font = "11px " + getComputedStyle(document.body).getPropertyValue("--mono"); c.fillStyle = "#5B6474"; c.strokeStyle = "#DCE1EA"; c.lineWidth = 1;
+  for(const v of ticks){ const y = Y(v); c.beginPath(); c.moveTo(M.l,y); c.lineTo(w-M.r,y); c.stroke(); c.fillText(String(v), 4, y+4); }
+  for(let t=0; t<=xmax; t+=20){ const x = X(t); c.fillText(t+"s", x-8, h-6); }
+  // franjas de calentamiento y movimiento
+  if(S){
+    const cal = S.fases.calentamiento, mov = S.fases.movimiento, cie = S.fases.cierre;
+    if(cal!==undefined){ c.fillStyle = "rgba(127,176,255,.12)"; c.fillRect(X(cal), M.t, X(mov ?? S.tnow) - X(cal), h-M.t-M.b); }
+    if(mov!==undefined){ c.fillStyle = "rgba(217,119,43,.07)"; c.fillRect(X(mov), M.t, X(cie ?? S.tnow) - X(mov), h-M.t-M.b);
+      c.strokeStyle = "#D9772B"; c.setLineDash([3,3]); c.beginPath(); c.moveTo(X(mov),M.t); c.lineTo(X(mov),h-M.b); c.stroke(); c.setLineDash([]); }
+    if(S.sellada && S.sellada.t_rel!==undefined){ const x = X(S.sellada.t_rel); c.fillStyle = "#14213D"; c.fillText("🔒", x-6, M.t+12); }
+  }
+  return [X,Y];
+}
+function dibujar(){
+  const xmax = S ? Math.max(200, Math.ceil((S.tnow||0)/20)*20) : 200;
+  // margen
+  { const [c,w,h] = prep($("#cv-margen")); const [X,Y] = ejes(c,w,h,xmax,-8,8,"dB",[-6,-3,0,3,6]);
+    if(S){
+      c.strokeStyle = "#D9772B"; c.lineWidth = 2; c.beginPath(); c.moveTo(M.l, Y(S.umbral)); c.lineTo(w-M.r, Y(S.umbral)); c.stroke();
+      c.fillStyle = "#D9772B"; c.fillText(`umbral ${S.umbral} dB`, w-M.r-90, Y(S.umbral)-4);
+      c.strokeStyle = "#2F6FDB"; c.lineWidth = 2; c.beginPath();
+      S.margen.forEach((p,i) => { if(p.m===null) return; const x = X(p.t), y = Y(p.m);
+        if(i===0) c.moveTo(x,y); else { c.lineTo(x, Y(S.margen[i-1].m ?? p.m)); c.lineTo(x,y); } });
+      if(S.margen.length){ const u = S.margen[S.margen.length-1]; c.lineTo(X(Math.max(u.t, S.tnow||u.t)), Y(u.m)); }
+      c.stroke();
+      c.strokeStyle = "#C0392B"; c.fillStyle = "#C0392B"; c.lineWidth = 2;
+      S.ho.forEach((hh,i) => { const x = X(hh.t); c.beginPath(); c.moveTo(x,M.t); c.lineTo(x,h-M.b); c.stroke(); c.fillText(`HO${i+1}→${hh.pci}`, x+3, M.t+24+ (i%2)*12); });
+    }
+  }
+  // RRC
+  { const [c,w,h] = prep($("#cv-rrc")); const [X,Y] = ejes(c,w,h,xmax,0.5,120,"ms",[1,5,20,80],true);
+    c.strokeStyle = "#C0392B"; c.setLineDash([4,3]); c.beginPath(); c.moveTo(M.l,Y(5)); c.lineTo(w-M.r,Y(5)); c.stroke(); c.setLineDash([]);
+    c.fillStyle = "#C0392B"; c.fillText("5 ms · cargado", w-M.r-95, Y(5)-4);
+    if(S && S.rrc.length){ c.strokeStyle = "#14213D"; c.lineWidth = 2; c.beginPath();
+      S.rrc.forEach((p,i) => { const x = X(p.t), y = Y(p.ms); i ? c.lineTo(x,y) : c.moveTo(x,y); }); c.stroke();
+      const u = S.rrc[S.rrc.length-1]; c.fillStyle = "#14213D"; c.fillText(`${u.ms} ms`, X(u.t)+4, Y(u.ms)-4); }
+  }
+  // barra del TTT efectivo (0–20 s)
+  const bar = $("#tttbar"), MAXS = 20;
+  bar.querySelector(".corte").style.left = (6.7/MAXS*100) + "%";
+  if(S && S.rrc.length){ const u = S.rrc[S.rrc.length-1]; const tef = S.cfg.ttt_ms*u.ms/1000;
+    bar.querySelector(".rel").style.width = Math.min(100, tef/MAXS*100) + "%";
+    bar.querySelector(".rel").style.background = tef > 6.7 ? "var(--naranja)" : "var(--azul)";
+    bar.querySelector(".txt").textContent = `TTT efectivo ${S.cfg.ttt_ms} ms × ${u.ms} ms = ${tef.toFixed(2)} s ${tef>6.7?"> 6,7 s: bloquea":"< 6,7 s"}`; }
+  else { bar.querySelector(".rel").style.width = "0"; bar.querySelector(".txt").textContent = "TTT efectivo —"; }
+}
+
+// ---------------- eventos ----------------
+function aplicar(ev){
+  if(ev.tipo === "inicio"){
+    S = nuevoEstado(ev); $("#ticker").innerHTML = ""; pintarResultado(null);
+    if(REPLAY || window.__EVS){ $("#a3").value = ev.cfg.a3_db; $("#hys").value = ev.cfg.hys_db; $("#ttt").value = ev.cfg.ttt_ms; $("#carga").value = ev.cfg.carga; umbral(); }
+    ["#c-a3","#c-inf","#c-vec","#c-ho"].forEach(s => $(s).textContent = "0");
+    tick(`corrida ${ev.run} · escenario ${ev.id} ${ev.escenario} · carga ${ev.cfg.carga}`, "orq", 0);
+    if(!ev.dominio) tick(`⚠ umbral ${ev.umbral_db} dB fuera del dominio del modelo (margen medido 5,46 dB)`, "err", 0);
+    if(!REPLAY) ocupado(true);
+  }
+  if(!S || ev.run !== S.run) return;
+  S.tnow = Math.max(S.tnow||0, ev.t_rel);
+  switch(ev.tipo){
+    case "fase": S.fases[ev.fase] = ev.t_rel; S.faseActual = ev.fase; pintarFases(); if(ev.fase==="movimiento" && !S.tmov) S.tmov = ev.t; break;
+    case "marca": if(ev.que==="movimiento"){ S.fases.movimiento = ev.t_log; } break;
+    case "margen": S.margen.push({t:ev.t_log, m:ev.margen_db}); S.servidora = ev.servidora; $("#leg-serv").textContent = `servidora: PCI ${ev.servidora}`; break;
+    case "rrc": if(S.fases.cierre === undefined) S.rrc.push({t:ev.t_log, ms:ev.ms}); break;   // tras el cierre ya no hay experimento (se retira la carga)
+    case "ho": S.ho.push({t:ev.t_log, pci:ev.pci}); tick(ev.texto, "ho", ev.t_log); break;
+    case "ho_ue": $("#c-ho").textContent = ev.n; break;
+    case "contadores": $("#c-a3").textContent = ev.a3_cumplida; $("#c-inf").textContent = ev.informes; $("#c-vec").textContent = ev.vecinas; break;
+    case "log": tick(`[${ev.fuente}] ${ev.texto}`, ev.nivel==="error"?"err":"", ev.t_log ?? ev.t_rel); break;
+    case "s1": tick(`[${ev.fuente}] S1: ${ev.texto}`, "s1", ev.t_log); break;
+    case "carga": tick(`[carga] ${ev.texto}`, "orq", ev.t_rel); break;
+    case "aviso": tick(`⚠ ${ev.texto}`, "err", ev.t_rel); break;
+    case "orq": if(/·\s(ok|error|sin_attach|.*no_arranca)/.test(ev.texto) || /terminado|escenarios/.test(ev.texto)) tick(ev.texto.replace(/^\[[\d:]+\]\s*/,""), "orq", ev.t_rel); break;
+    case "prediccion_sellada": S.sellada = {...ev}; pintarSello(); tick(`🔒 predicción sellada: ${ev.p!==undefined?fmtP(ev.p):"—"} con RRC ${ev.rrc_ms} ms`, "ho", ev.t_rel); break;
+    case "prediccion_vivo": { const v = $("#vivo"); if(v) v.innerHTML = `<br>en vivo (no se califica): ${fmtP(ev.p)} con RRC ${ev.rrc_ms} ms`; break; }
+    case "resultado": pintarResultado(ev); pintarSello(); if(!REPLAY){ ocupado(false); cargarHistorial(); } break;
+  }
+}
+
+// ---------------- historial ----------------
+async function cargarHistorial(){
+  const h = await (await fetch("/api/historial")).json();
+  const hoy = new Date().toDateString();
+  const tb = $("#hist tbody"); tb.innerHTML = "";
+  let n = 0, ok = 0;
+  h.slice().reverse().forEach(r => {
+    const d = new Date(r.inicio_utc + "Z");
+    const ses = d.toDateString() === hoy;
+    if(ses && r.califica){ n++; ok += r.acierto; }
+    const p = r.sellada && r.sellada.p !== undefined ? fmtP(r.sellada.p) : "—";
+    const marca = r.estado !== "ok" ? "·" : (r.acierto === undefined ? "—" : r.acierto ? "✓" : "✗");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><a href="/replay?run=${r.run}" title="reproducir a velocidad real">${d.toLocaleTimeString("es-PE",{hour12:false,hour:"2-digit",minute:"2-digit"})}</a> <a href="/replay?run=${r.run}&vel=4" title="reproducir ×4" style="font-size:11px;color:var(--suave)">×4</a></td>
+      <td>${r.umbral_db}/${r.cfg.ttt_ms}</td><td>${r.cfg.carga}</td><td>${p}</td><td>${r.sellada&&r.sellada.rrc_ms?r.sellada.rrc_ms:"—"}</td>
+      <td>${r.ho ?? "—"}</td><td style="color:${r.acierto?"var(--ok)":"var(--mal)"};font-weight:700">${marca}${r.califica?"":"*"}</td>`;
+    tb.appendChild(tr);
+  });
+  $("#tasa").textContent = n ? Math.round(100*ok/n) + " %" : "—";
+  $("#tasa-n").textContent = n ? `aciertos hoy (${ok}/${n})` : "sin corridas calificadas hoy";
+}
+
+// ---------------- arranque ----------------
+async function estado(){
+  try{
+    const e = await (await fetch("/api/estado")).json(); META = e.modelo;
+    $("#hdr-modelo").textContent = `RF 500 · CV ${(META.cv.accuracy*100).toFixed(1)} % · AUC ${META.cv.auc.toFixed(3)}`;
+    $("#hdr-sis").textContent = `Open5GS ${e.open5gs} · RAM ${(e.ram_mb/1024).toFixed(1)} GB · ${e.temp_c ? e.temp_c.toFixed(0)+" °C" : ""}`;
+    return e;
+  }catch(_){ $("#hdr-sis").textContent = "servidor no responde"; }
+}
+setInterval(() => { $("#hdr-reloj").textContent = new Date().toLocaleTimeString("es-PE",{hour12:false}); }, 500);
+setInterval(dibujar, 500);
+window.addEventListener("resize", dibujar);
+pintarFases();
+
+if(REPLAY){
+  document.body.classList.add("replay"); ocupado(false);
+  const run = new URLSearchParams(location.search).get("run");
+  (async () => {
+    await estado();
+    const r = await fetch("/api/eventos?run=" + encodeURIComponent(run||""));
+    if(!r.ok){ $("#banner").style.display = "block"; $("#banner").textContent = "REPRODUCCIÓN: corrida no encontrada"; return; }
+    const evs = await r.json();
+    const ini = evs.find(e => e.tipo === "inicio");
+    const cuando = ini ? new Date(ini.t + "Z").toLocaleString("es-PE",{hour12:false}) : "?";
+    $("#banner").style.display = "block";
+    const qs = new URLSearchParams(location.search);
+    const vel = [1,2,4].includes(+qs.get("vel")) ? +qs.get("vel") : 1;
+    const enlaces = [1,2,4].map(v => `<a href="/replay?run=${encodeURIComponent(run)}&vel=${v}" class="${v===vel?"act":""}">×${v}</a>`).join("");
+    $("#banner").innerHTML = `REPRODUCCIÓN de la corrida real del ${esc(cuando)} · no es una corrida en vivo${vel>1?` · velocidad ×${vel}`:""} ${enlaces}`;
+    document.title = "REPRODUCCIÓN · demo handover";
+    // fin=1: aplica todo de una vez (ver el estado final sin esperar); si no, a velocidad real
+    const deGolpe = new URLSearchParams(location.search).get("fin") === "1";
+    if(deGolpe){ evs.forEach(aplicar); dibujar(); }
+    else evs.forEach(ev => setTimeout(() => aplicar(ev), ev.t_rel * 1000 / vel));
+    cargarHistorial();
+  })();
+} else {
+  estado(); setInterval(estado, 10000); cargarHistorial();
+  const es = new EventSource("/api/stream");
+  es.onmessage = m => aplicar(JSON.parse(m.data));
+  es.onerror = () => { $("#hdr-sis").textContent = "reconectando…"; };
+  fetch("/api/estado").then(r => r.json()).then(e => ocupado(e.corriendo));
+}
+</script>
+</body>
+</html>

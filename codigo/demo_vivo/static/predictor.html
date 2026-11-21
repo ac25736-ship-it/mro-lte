@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predictor de handover</title>
+<style>
+:root{
+  --marino:#14213D; --azul:#2F6FDB; --azul2:#7FB0FF; --naranja:#D9772B; --naranja2:#F2A060;
+  --gris:#8A93A3; --fondo:#F4F6FA; --tarjeta:#FFFFFF; --texto:#14213D; --suave:#5B6474;
+  --linea:#DCE1EA; --ok:#1E8E5A; --mal:#C0392B; --crema:#FBE9DC;
+  --sans:"Carlito","Ubuntu","Liberation Sans","DejaVu Sans",sans-serif;
+  --mono:"IBM Plex Mono","Ubuntu Mono","DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--sans);font-size:15px}
+header{background:var(--marino);color:#fff;display:flex;align-items:center;gap:18px;padding:8px 16px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;font-weight:700;white-space:nowrap}
+header .sub{color:var(--azul2);font-size:12px}
+nav.pestanas{display:flex;gap:2px}
+nav.pestanas a{color:#cfd6e4;text-decoration:none;font-size:13px;padding:4px 10px;border-radius:4px;white-space:nowrap}
+nav.pestanas a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav.pestanas a.act{background:#fff;color:var(--marino);font-weight:700}
+header .der{margin-left:auto;font-family:var(--mono);font-size:12px;color:#cfd6e4}
+main{display:grid;grid-template-columns:330px minmax(0,1fr) 360px;gap:12px;padding:12px 16px;max-width:1500px;margin:0 auto}
+@media (max-width:1200px){main{grid-template-columns:320px minmax(0,1fr)} .col3{grid-column:1/-1}}
+@media (max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--tarjeta);border:1px solid var(--linea);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+h2{font-size:15px;margin:0;color:var(--marino)}
+.campo{display:grid;gap:4px}
+.campo .et{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.campo label{font-weight:700;font-size:14px}
+.campo .hint{color:var(--suave);font-size:12px}
+.campo .fila{display:flex;gap:8px;align-items:center}
+input[type=number],select{font:600 16px var(--mono);padding:6px 8px;border:1px solid var(--linea);border-radius:4px;width:100%;background:#fff;color:var(--texto);min-width:0}
+input[type=number]:focus,select:focus{outline:2px solid var(--azul);outline-offset:0}
+input[type=range]{width:100%;accent-color:var(--marino);margin:4px 0 0}
+.marcas{position:relative;height:16px;margin:0 8px;font-size:11.5px;color:var(--suave)}
+.marcas span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.marcas span:first-child{transform:none}.marcas span:last-child{transform:translateX(-100%)}
+.rapidos{display:flex;gap:4px;flex-wrap:wrap}
+.rapidos button,.preset{appearance:none;border:1px solid var(--linea);background:#fff;color:var(--texto);border-radius:4px;font:13px var(--mono);padding:3px 8px;cursor:pointer}
+.rapidos button:hover,.preset:hover{border-color:var(--azul)}
+.presets{display:grid;gap:5px}
+.preset{font-family:var(--sans);font-size:14px;text-align:left;display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-left:3px solid var(--gris)}
+.preset span{color:var(--suave);font:12px var(--mono);white-space:nowrap}
+.pantalla{background:var(--marino);color:#E6ECF7;border-radius:6px;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.grande{font:700 64px/1 var(--mono);color:var(--azul2)}
+.grande small{font-size:.4em;color:#8FA3C7;margin-left:3px}
+.grande.bajo{color:var(--naranja2)}
+.pantalla .cap{font-size:12px;color:#8FA3C7;text-transform:uppercase;letter-spacing:.05em}
+.pantalla .veredicto{font-size:19px;font-weight:700;margin-top:2px}
+.barra{height:10px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;background:var(--azul2);width:0;transition:width .2s}
+.barra.bajo i{background:var(--naranja2)}
+.pantalla .par{font:12px var(--mono);color:#8FA3C7;margin-top:6px}
+table.kv{border-collapse:collapse;width:100%}
+.kv td{border:1px solid var(--linea);padding:6px 9px;vertical-align:top}
+.kv td:first-child{background:var(--fondo);font-weight:700;width:36%}
+.kv .m{font:600 14px var(--mono)}
+.kv small{display:block;font:12.5px var(--sans);color:var(--suave);margin-top:2px}
+.w{color:var(--naranja)} .g{color:var(--ok)} .b{color:var(--azul)}
+.avisos{background:var(--crema);border-left:3px solid var(--naranja);padding:8px 10px;font-size:13.5px;display:none}
+.tb{display:grid;grid-template-columns:62px minmax(0,1fr) 48px;gap:8px;align-items:center;font:13px var(--mono)}
+.tb .t{height:16px;background:var(--fondo);border-radius:2px;overflow:hidden}
+.tb .t i{display:block;height:100%;transition:width .2s}
+.tb .p{text-align:right}
+.tb.sel{font-weight:700}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--suave)}
+.leyenda b{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px}
+svg text{font-family:var(--mono);font-size:11px;fill:var(--suave)}
+.sub2{color:var(--suave);font-size:13px;margin-top:-6px}
+#banco table{border-collapse:collapse;width:100%;font:12.5px var(--mono)}
+#banco td,#banco th{padding:3px 4px;border-bottom:1px solid var(--linea);text-align:left;white-space:nowrap}
+#banco th{color:var(--suave);font-weight:400}
+.vacio{color:var(--suave);font-size:13.5px}
+.nota{color:var(--suave);font-size:12.5px;line-height:1.45}
+.err{color:var(--mal);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Predictor de handover MRO</h1>
+  <span class="sub">el mismo Random Forest que sella las corridas en vivo</span>
+  <nav class="pestanas"><a href="/">En vivo</a><a href="/predictor" class="act">Predictor</a><a href="/arquitectura">Arquitectura</a></nav>
+  <span class="der" id="hdr-modelo">modelo …</span>
+</header>
+<main>
+  <section class="col">
+    <div class="card">
+      <h2>Parámetros (escríbelos)</h2>
+      <div class="campo">
+        <div class="et"><label for="u">Umbral efectivo A3</label><span class="hint">a3-Offset + histéresis, dB</span></div>
+        <input type="number" id="u" min="0.5" max="10" step="0.5" value="3">
+        <div class="rapidos" data-campo="u"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+      </div>
+      <div class="campo">
+        <div class="et"><label for="t">timeToTrigger</label><span class="hint">ms</span></div>
+        <input type="number" id="t" min="16" max="5120" step="1" value="480">
+        <div class="rapidos" data-campo="t"><button>128</button><button>256</button><button>480</button><button>1024</button></div>
+      </div>
+      <div class="campo">
+        <div class="et"><label for="r">Intervalo del RRC (carga del UE)</label><span class="hint">ms</span></div>
+        <input type="number" id="r" min="0.5" max="200" step="0.1" value="1.07">
+        <input type="range" id="rs" min="0" max="1000" step="1" aria-label="Intervalo del RRC, escala logarítmica">
+        <div class="marcas"><span style="left:0%">1 ms</span><span style="left:69%">24 · media</span><span style="left:84.5%">49</span><span style="left:100%">100</span></div>
+      </div>
+      <div class="campo">
+        <div class="fila">
+          <div style="flex:1"><label for="v">Velocidad</label><select id="v"><option value="0">lenta</option><option value="1" selected>media</option><option value="2">rápida</option></select></div>
+          <div style="flex:1"><label for="e">Perfil</label><select id="e"><option value="0">rampa</option><option value="1" selected>escalones</option></select></div>
+        </div>
+        <div class="hint">El banco en vivo usa siempre velocidad media y escalones.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Casos del banco</h2>
+      <div class="presets" id="presets"></div>
+      <div class="nota">RRC = el medido en las corridas reales de cada preset.</div>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="pantalla" aria-live="polite">
+      <div class="grande" id="pgrande">—<small>%</small></div>
+      <div style="min-width:0">
+        <div class="cap">P(handover) · Random Forest</div>
+        <div class="veredicto" id="veredicto">—</div>
+        <div class="barra" id="barra"><i></i></div>
+        <div class="par" id="par"></div>
+      </div>
+    </div>
+    <div class="avisos" id="avisos"></div>
+    <div class="err" id="err"></div>
+    <table class="kv">
+      <tr><td>TTT efectivo</td><td class="m" id="tef">—</td></tr>
+      <tr><td>Clase MRO esperada</td><td class="m" id="clase">—</td></tr>
+      <tr><td>TTT recomendado</td><td class="m" id="rec">—</td></tr>
+    </table>
+    <div class="card">
+      <h2>Probabilidad de handover frente a la carga del UE</h2>
+      <div class="sub2">línea punteada: estado actual · eje horizontal logarítmico · zona gris: fuera del rango de entrenamiento</div>
+      <div class="leyenda" id="leyenda"></div>
+      <svg id="graf" viewBox="0 0 640 270" width="100%" role="img" aria-label="P(handover) frente al intervalo del RRC para cada TTT"></svg>
+    </div>
+  </section>
+
+  <section class="col col3">
+    <div class="card">
+      <h2>¿Qué TTT conviene en este estado?</h2>
+      <div class="sub2">P(handover) para cada TTT, con el resto fijo</div>
+      <div id="barras" style="display:grid;gap:6px"></div>
+    </div>
+    <div class="card" id="banco">
+      <h2>Lo que midió el banco con esta configuración</h2>
+      <div id="banco-cont" class="vacio">—</div>
+    </div>
+    <div class="card nota" id="nota-modelo"></div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const TTT = [128, 256, 480, 1024];
+const COL = {128:"#2F6FDB", 256:"#8FB0EC", 480:"#D9772B", 1024:"#8A93A3"};
+const fmt = (x, d=1) => (+x).toFixed(d).replace(".", ",");
+const pct = p => Math.round(p * 1000) / 10;
+const RMIN = 1, RMAX = 100;
+const toR = r => Math.round(1000 * Math.log(r / RMIN) / Math.log(RMAX / RMIN));
+const toV = x => +(RMIN * Math.pow(RMAX / RMIN, x / 1000)).toFixed(2);
+let META = null, HIST = [], ultimo = null, temp = null, seq = 0;
+
+const PRESETS = [
+  ["Banco limpio", {u:3, t:480, r:1.07}],
+  ["UE cargado (alta)", {u:3, t:480, r:49.4}],
+  ["Defecto · media", {u:3, t:480, r:24.3}],
+  ["Política ML · media", {u:3, t:128, r:24.3}],
+  ["Ping-pong", {u:1, t:128, r:1.07}],
+  ["Política ML · alta", {u:3, t:128, r:49.4}],
+];
+$("#presets").innerHTML = PRESETS.map(([n, s], i) =>
+  `<button class="preset" data-i="${i}">${n}<span>${s.u} dB · ${s.t} ms · ${fmt(s.r, s.r < 10 ? 2 : 1)} ms</span></button>`).join("");
+$("#presets").addEventListener("click", ev => {
+  const b = ev.target.closest(".preset"); if(!b) return;
+  const s = PRESETS[+b.dataset.i][1];
+  $("#u").value = s.u; $("#t").value = s.t; $("#r").value = s.r; $("#v").value = 1; $("#e").value = 1;
+  cambio();
+});
+document.querySelectorAll(".rapidos").forEach(g => g.addEventListener("click", ev => {
+  if(ev.target.tagName !== "BUTTON") return;
+  $("#" + g.dataset.campo).value = ev.target.textContent; cambio();
+}));
+["u", "t", "r", "v", "e"].forEach(id => $("#" + id).addEventListener("input", () => cambio(id)));
+$("#rs").addEventListener("input", () => { $("#r").value = toV(+$("#rs").value); cambio("rs"); });
+$("#leyenda").innerHTML = TTT.map(t => `<span><b style="background:${COL[t]}"></b>TTT ${t} ms${t===480?" (defecto)":""}</span>`).join("");
+
+function leer(){
+  return {umbral_db: +$("#u").value, ttt_ms: +$("#t").value, rrc_ms: +$("#r").value,
+          vel: +$("#v").value, escalones: +$("#e").value};
+}
+function cambio(origen){
+  if(origen !== "rs"){ const r = +$("#r").value; if(r > 0) $("#rs").value = toR(Math.min(Math.max(r, RMIN), RMAX)); }
+  clearTimeout(temp); temp = setTimeout(pedir, 120);
+}
+async function pedir(){
+  const q = leer(), mio = ++seq;
+  if(!(q.umbral_db > 0 && q.ttt_ms > 0 && q.rrc_ms > 0)){ $("#err").textContent = "Escribe umbral, TTT y RRC mayores que cero."; return; }
+  try{
+    const r = await fetch("/api/predecir", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(q)});
+    const d = await r.json();
+    if(mio !== seq) return;
+    if(!r.ok){ $("#err").textContent = d.error || "error"; return; }
+    $("#err").textContent = ""; ultimo = {q, d}; pintar();
+  }catch(_){ if(mio === seq) $("#err").textContent = "El servidor no responde (¿está activo g11-demo?)."; }
+}
+function clase(u, e, p){
+  if(p < 0.5) return ["Sin handover · tardío", "w", "el modelo predice que el UE no llega a enviar el informe A3 a tiempo"];
+  if(e === 1) return u <= 2 ? ["Ping-pong", "w", "umbral ≤ 2 dB: un handover por cada escalón"] : ["Correcto", "g", "va a la celda 2 y se queda"];
+  return ["Correcto", "g", "rampa: ida a la celda destino"];
+}
+function pintar(){
+  const {q, d} = ultimo, P = d.p, bajo = P < 0.5;
+  $("#pgrande").innerHTML = `${Math.round(P * 100)}<small>%</small>`;
+  $("#pgrande").className = "grande" + (bajo ? " bajo" : "");
+  $("#veredicto").textContent = P >= 0.7 ? "Habrá handover" : P <= 0.3 ? "No habrá handover" : P >= 0.5 ? "Probable handover (zona dudosa)" : "Probablemente no (zona dudosa)";
+  $("#barra").className = "barra" + (bajo ? " bajo" : ""); $("#barra i").style.width = (P * 100) + "%";
+  $("#par").textContent = `A3 ${fmt(q.umbral_db)} dB · TTT ${q.ttt_ms} ms · RRC ${fmt(q.rrc_ms, q.rrc_ms < 10 ? 2 : 1)} ms · ${["lenta","media","rápida"][q.vel]} · ${q.escalones ? "escalones" : "rampa"}`;
+  const av = $("#avisos"); av.style.display = d.avisos.length ? "block" : "none";
+  av.innerHTML = d.avisos.length ? "<b>Extrapolación:</b> " + d.avisos.map(a => a.replace(/[&<>]/g, "")).join(" · ") : "";
+  const sup = d.ttt_ef_s > d.corte_s;
+  $("#tef").innerHTML = `<span class="${sup ? "w" : "b"}">${fmt(d.ttt_ef_s, d.ttt_ef_s < 10 ? 2 : 1)} s</span><small>${q.ttt_ms} ms × ${fmt(q.rrc_ms, 2)} ms · ${sup ? "supera" : "por debajo de"} el corte de ${fmt(d.corte_s)} s que aprendió el modelo</small>`;
+  const [cl, ck, cs] = clase(q.umbral_db, q.escalones, P);
+  $("#clase").innerHTML = `<span class="${ck}">${cl}</span><small>${cs}</small>`;
+  const vals = TTT.map(t => d.por_ttt[t]); const mx = Math.max(...vals), mn = Math.min(...vals);
+  const mejor = TTT[vals.indexOf(mx)];
+  $("#rec").innerHTML = (mx - mn) < 0.05
+    ? `<span class="g">cualquier TTT</span><small>la diferencia entre TTT es menor a 5 puntos</small>`
+    : mx < 0.5 ? `<span class="w">ninguno alcanza</span><small>el mejor (${mejor} ms) da ${pct(mx)} %: con esta carga ni el TTT mínimo garantiza el handover</small>`
+    : `<span class="b">${mejor} ms</span><small>${pct(mx)} % · ${mx - d.por_ttt[480] >= 0 ? "+" : ""}${Math.round((mx - d.por_ttt[480]) * 100)} puntos frente a 480 ms (defecto)</small>`;
+  $("#barras").innerHTML = TTT.map(t => `<div class="tb ${t === q.ttt_ms ? "sel" : ""}"><span>${t} ms</span><span class="t"><i style="width:${d.por_ttt[t]*100}%;background:${COL[t]}"></i></span><span class="p">${Math.round(d.por_ttt[t]*100)} %</span></div>`).join("");
+  grafico(); banco();
+}
+function grafico(){
+  const {q, d} = ultimo, c = d.curva, W = 640, H = 270, L = 42, R = 14, T = 12, B = 36;
+  const lmin = Math.log(c.rrc_ms[0]), lmax = Math.log(c.rrc_ms[c.rrc_ms.length - 1]);
+  const x = r => L + (W - L - R) * (Math.log(Math.min(Math.max(r, c.rrc_ms[0]), c.rrc_ms[c.rrc_ms.length-1])) - lmin) / (lmax - lmin);
+  const y = v => T + (H - T - B) * (1 - v);
+  const [rmin, rmax] = META ? META.rango.periodo_rrc_ms : [1.87, 83.02];
+  let s = `<rect x="${L}" y="${T}" width="${x(rmin) - L}" height="${H - T - B}" fill="#EEF1F6"/><rect x="${x(rmax)}" y="${T}" width="${W - R - x(rmax)}" height="${H - T - B}" fill="#EEF1F6"/>`;
+  [0, .25, .5, .75, 1].forEach(v => { s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v === .5 ? "#B8C0CE" : "#DCE1EA"}" ${v === .5 ? 'stroke-dasharray="4 3"' : ""}/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text>`; });
+  [1, 2, 5, 10, 24, 49, 100].forEach(r => { s += `<line x1="${x(r)}" x2="${x(r)}" y1="${H - B}" y2="${H - B + 4}" stroke="#5B6474"/><text x="${x(r)}" y="${H - B + 16}" text-anchor="middle">${r}</text>`; });
+  s += `<text x="${(L + W - R) / 2}" y="${H - 3}" text-anchor="middle">intervalo del RRC (ms)</text>`;
+  TTT.forEach(t => {
+    const pts = c.rrc_ms.map((r, i) => `${x(r).toFixed(1)},${y(c[t][i]).toFixed(1)}`).join(" ");
+    const sel = t === q.ttt_ms;
+    s += `<polyline points="${pts}" fill="none" stroke="${COL[t]}" stroke-width="${sel ? 3.2 : 1.8}" stroke-linejoin="round" opacity="${sel ? 1 : .8}"/>`;
+  });
+  const cx = x(q.rrc_ms);
+  s += `<line x1="${cx}" x2="${cx}" y1="${T}" y2="${H - B}" stroke="#14213D" stroke-dasharray="3 3"/>`;
+  TTT.forEach(t => { s += `<circle cx="${cx}" cy="${y(d.por_ttt[t])}" r="${t === q.ttt_ms ? 5 : 3.5}" fill="${COL[t]}" stroke="#fff" stroke-width="1.5"/>`; });
+  if(!TTT.includes(q.ttt_ms)) s += `<circle cx="${cx}" cy="${y(d.p)}" r="5.5" fill="#14213D" stroke="#fff" stroke-width="1.5"/>`;
+  $("#graf").innerHTML = s;
+}
+function banco(){
+  const {q} = ultimo;
+  const iguales = HIST.filter(r => r.estado === "ok" && r.sellada && r.sellada.rrc_ms &&
+    Math.abs(r.umbral_db - q.umbral_db) < 1e-6 && r.cfg.ttt_ms === q.ttt_ms &&
+    r.sellada.rrc_ms / q.rrc_ms < 1.5 && q.rrc_ms / r.sellada.rrc_ms < 1.5);
+  if(!q.escalones || q.vel !== 1){ $("#banco-cont").innerHTML = `<div class="vacio">El banco en vivo solo corre velocidad media y escalones.</div>`; return; }
+  if(!iguales.length){ $("#banco-cont").innerHTML = `<div class="vacio">No hay corridas reales con ${fmt(q.umbral_db)} dB, TTT ${q.ttt_ms} ms y RRC cercano a ${fmt(q.rrc_ms, 1)} ms. Se puede lanzar en la pestaña <a href="/">En vivo</a> (carga: ninguna ≈ 1 ms, media ≈ 24 ms, alta ≈ 49 ms).</div>`; return; }
+  const ok = iguales.filter(r => r.califica).length, ac = iguales.filter(r => r.califica && r.acierto).length;
+  const conHo = iguales.filter(r => r.hubo_ho).length;
+  $("#banco-cont").innerHTML = `<div style="font-size:13.5px;margin-bottom:6px"><b>${iguales.length}</b> corridas reales · handover en <b>${conHo}</b> · la predicción sellada acertó <b>${ac}/${ok}</b></div>
+    <table><thead><tr><th>fecha</th><th>RRC</th><th>P sellada</th><th>HO</th><th></th></tr></thead><tbody>` +
+    iguales.slice(-8).reverse().map(r => {
+      const d = new Date(r.inicio_utc + (r.inicio_utc.endsWith("Z") || r.inicio_utc.includes("+") ? "" : "Z"));
+      return `<tr><td><a href="/replay?run=${r.run}&vel=4" title="reproducir ×4">${d.toLocaleString("es-PE",{hour12:false,day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</a></td><td>${r.sellada.rrc_ms}</td><td>${pct(r.sellada.p)} %</td><td>${r.ho}</td><td style="color:${r.acierto ? "var(--ok)" : "var(--mal)"};font-weight:700">${r.califica ? (r.acierto ? "✓" : "✗") : "·"}</td></tr>`;
+    }).join("") + `</tbody></table>`;
+}
+(async () => {
+  try{
+    const e = await (await fetch("/api/estado")).json(); META = e.modelo;
+    $("#hdr-modelo").textContent = `RF · CV ${(META.cv.accuracy * 100).toFixed(1)} % · AUC ${META.cv.auc.toFixed(3)}`;
+    $("#nota-modelo").innerHTML = `<b>Modelo:</b> ${META.modelo.replace(/[&<>]/g, "")}, entrenado con ${META.filas} corridas del banco en la VM (umbral &lt; ${META.margen_medido_db} dB). Features: umbral efectivo, log₂ TTT, velocidad, perfil e intervalo del RRC. Validación ${META.cv.esquema}: exactitud ${fmt(META.cv.accuracy * 100)} % ± ${fmt(META.cv.accuracy_std * 100)}, AUC ${META.cv.auc.toFixed(3)}. Línea base (clase mayoritaria) ${fmt(META.baseline * 100)} %.`;
+  }catch(_){}
+  try{ HIST = await (await fetch("/api/historial")).json(); }catch(_){}
+  cambio();
+})();
+</script>
+</body>
+</html>

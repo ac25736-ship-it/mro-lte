@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectura del banco</title>
+<style>
+:root{
+  --marino:#14213D; --azul:#2F6FDB; --azul2:#7FB0FF; --naranja:#D9772B; --naranja2:#F2A060;
+  --gris:#8A93A3; --fondo:#F4F6FA; --tarjeta:#FFFFFF; --texto:#14213D; --suave:#5B6474;
+  --linea:#DCE1EA; --ok:#1E8E5A; --mal:#C0392B; --crema:#FBE9DC;
+  --sans:"Carlito","Ubuntu","Liberation Sans","DejaVu Sans",sans-serif;
+  --mono:"IBM Plex Mono","Ubuntu Mono","DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--sans);font-size:15px;line-height:1.45}
+header{background:var(--marino);color:#fff;display:flex;align-items:center;gap:18px;padding:8px 16px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;font-weight:700;white-space:nowrap}
+header .sub{color:var(--azul2);font-size:12px}
+nav.pestanas{display:flex;gap:2px}
+nav.pestanas a{color:#cfd6e4;text-decoration:none;font-size:13px;padding:4px 10px;border-radius:4px;white-space:nowrap}
+nav.pestanas a:hover{background:rgba(255,255,255,.08);color:#fff}
+nav.pestanas a.act{background:#fff;color:var(--marino);font-weight:700}
+main{max-width:1240px;margin:0 auto;padding:14px 16px 40px;display:grid;gap:14px}
+.card{background:var(--tarjeta);border:1px solid var(--linea);border-radius:6px;padding:14px 16px;min-width:0}
+h2{font-size:17px;margin:0 0 8px;color:var(--marino)}
+.lead{color:var(--suave);margin:0 0 6px;max-width:95ch}
+.diag{overflow-x:auto}
+.diag svg{display:block;width:100%;min-width:900px;height:auto}
+svg text{font-family:var(--sans);fill:var(--texto)}
+svg .t{font-size:15px;font-weight:700}
+svg .s{font-size:12.5px;fill:var(--suave)}
+svg .m{font-family:var(--mono);font-size:11.5px;fill:var(--suave)}
+svg .eti{font-family:var(--mono);font-size:11.5px;fill:var(--azul)}
+svg .etin{font-family:var(--mono);font-size:11.5px;fill:var(--naranja)}
+svg .grp{font-size:13px;font-weight:700;fill:var(--suave);letter-spacing:.04em;text-transform:uppercase}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--linea);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--suave);font-weight:400;font-size:13px}
+td code,li code,p code{font-family:var(--mono);font-size:12.5px;background:var(--fondo);padding:0 3px;border-radius:3px}
+.tl{display:grid;gap:8px}
+.tl .fila{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;font-size:13px}
+.tl .barra{position:relative;height:24px;background:var(--fondo);border-radius:3px;overflow:hidden}
+.tl .seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11.5px;white-space:nowrap;overflow:hidden;border-right:1px solid #fff}
+.tl .sello{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--marino)}
+.ley{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--suave)}
+.ley b{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+ol.pasos{margin:0;padding-left:20px;display:grid;gap:6px}
+.formula{font-family:var(--mono);background:var(--fondo);padding:8px 10px;border-radius:4px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Arquitectura del proyecto</h1>
+  <span class="sub">Grupo 11 · handover LTE con predicción ML</span>
+  <nav class="pestanas"><a href="/">En vivo</a><a href="/predictor">Predictor</a><a href="/arquitectura" class="act">Arquitectura</a></nav>
+</header>
+<main>
+  <section class="card">
+    <h2>Visión general</h2>
+    <p class="lead">Todo corre en una sola laptop (HP 15, Ryzen 5 5500U, 6 núcleos / 12 hilos, 7,1 GB, Ubuntu 22.04.5). La radio no sale al aire: srsRAN intercambia muestras I/Q por <b>ZeroMQ</b> y un broker de GNU Radio decide cuánto "escucha" el UE a cada celda. El servidor web lanza el banco real, lee sus logs en vivo y sella la predicción del modelo antes de que el UE se mueva.</p>
+    <div class="diag">
+    <svg viewBox="0 0 1160 660" role="img" aria-label="Diagrama de arquitectura: navegador, servidor, modelo, orquestador, carga, banco srsRAN con broker ZeroMQ, dos eNB y Open5GS">
+      <defs>
+        <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6474"/></marker>
+        <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FDB"/></marker>
+        <marker id="fn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D9772B"/></marker>
+      </defs>
+
+      <!-- Navegador -->
+      <rect x="380" y="14" width="400" height="66" rx="6" fill="#14213D"/>
+      <text x="580" y="40" text-anchor="middle" class="t" style="fill:#fff">Navegador · http://localhost:8000</text>
+      <text x="580" y="62" text-anchor="middle" class="s" style="fill:#B9C6DE">En vivo · Predictor · Arquitectura · Replay ×1/×2/×4</text>
+
+      <line x1="560" y1="82" x2="560" y2="132" stroke="#2F6FDB" stroke-width="2" marker-end="url(#fa)"/>
+      <line x1="600" y1="132" x2="600" y2="82" stroke="#2F6FDB" stroke-width="2" marker-end="url(#fa)"/>
+      <text x="612" y="104" class="eti">HTTP: lanzar · predecir</text>
+      <text x="612" y="120" class="eti">SSE: eventos en vivo</text>
+      <text x="548" y="112" text-anchor="end" class="eti">páginas / JSON</text>
+
+      <!-- Servidor -->
+      <rect x="330" y="134" width="500" height="112" rx="6" fill="#fff" stroke="#2F6FDB" stroke-width="2"/>
+      <text x="580" y="160" text-anchor="middle" class="t">servidor.py · servicio systemd g11-demo</text>
+      <text x="580" y="182" text-anchor="middle" class="s">Python stdlib (http.server + SSE) · scikit-learn</text>
+      <text x="580" y="204" text-anchor="middle" class="s">lanza la corrida · sigue los logs · mide el intervalo del RRC</text>
+      <text x="580" y="224" text-anchor="middle" class="s">🔒 sella P(HO) al final del calentamiento · califica · guarda el historial</text>
+
+      <!-- Entrenamiento -->
+      <rect x="20" y="120" width="250" height="140" rx="6" fill="#FBE9DC" stroke="#D9772B"/>
+      <text x="145" y="144" text-anchor="middle" class="grp" style="fill:#B5601F">Entrenamiento (offline)</text>
+      <text x="145" y="168" text-anchor="middle" class="s">318 corridas del banco en la VM</text>
+      <text x="145" y="186" text-anchor="middle" class="m">vm_datos/ → entrenar.py</text>
+      <text x="145" y="210" text-anchor="middle" class="t" style="font-size:14px">modelo_rf.joblib</text>
+      <text x="145" y="230" text-anchor="middle" class="m">RF 500 árboles · 5 features</text>
+      <text x="145" y="248" text-anchor="middle" class="m">CV 88,9 % · AUC 0,968</text>
+      <line x1="272" y1="190" x2="326" y2="190" stroke="#D9772B" stroke-width="2" marker-end="url(#fn)"/>
+      <text x="299" y="182" text-anchor="middle" class="etin">carga</text>
+
+      <!-- Historial -->
+      <rect x="890" y="134" width="250" height="112" rx="6" fill="#fff" stroke="#DCE1EA"/>
+      <text x="1015" y="160" text-anchor="middle" class="t" style="font-size:14px">Historial en disco</text>
+      <text x="1015" y="182" text-anchor="middle" class="m">runs/AAAAMMDD_HHMMSS/</text>
+      <text x="1015" y="202" text-anchor="middle" class="m">resumen.json · eventos.jsonl</text>
+      <text x="1015" y="222" text-anchor="middle" class="m">banco/*.log.gz</text>
+      <line x1="832" y1="190" x2="886" y2="190" stroke="#5B6474" stroke-width="1.6" marker-end="url(#fl)"/>
+
+      <!-- Carga -->
+      <rect x="40" y="300" width="250" height="80" rx="6" fill="#fff" stroke="#D9772B" stroke-width="1.6"/>
+      <text x="165" y="324" text-anchor="middle" class="t" style="font-size:14px">Carga del UE (media / alta)</text>
+      <text x="165" y="345" text-anchor="middle" class="m">cpupower 0,8 GHz · taskset CPU 5</text>
+      <text x="165" y="364" text-anchor="middle" class="m">g11-ue-carga: cgroup cpu.max</text>
+      <path d="M 360 248 L 360 272 L 165 272 L 165 296" fill="none" stroke="#5B6474" stroke-width="1.6" marker-end="url(#fl)"/>
+      <text x="262" y="266" text-anchor="middle" class="m">sudo -n</text>
+
+      <!-- Orquestador -->
+      <rect x="380" y="300" width="300" height="80" rx="6" fill="#fff" stroke="#14213D" stroke-width="1.6"/>
+      <text x="530" y="324" text-anchor="middle" class="t" style="font-size:14px">orquestador.py (root)</text>
+      <text x="530" y="345" text-anchor="middle" class="m">rr.conf: a3-Offset · hys · TTT</text>
+      <text x="530" y="364" text-anchor="middle" class="m">arranca el banco · perfil "escalones"</text>
+      <line x1="530" y1="248" x2="530" y2="296" stroke="#5B6474" stroke-width="1.6" marker-end="url(#fl)"/>
+      <text x="538" y="276" class="m">sudo -n</text>
+
+      <!-- Logs (vuelta) -->
+      <path d="M 760 418 L 760 252" fill="none" stroke="#2F6FDB" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#fa)"/>
+      <text x="770" y="300" class="eti">ue.log: run_tti → RRC</text>
+      <text x="770" y="316" class="eti">eventA3 · measurementReport</text>
+      <text x="770" y="332" class="eti">enb*.log: S1 HO · HO successful</text>
+      <text x="770" y="348" class="eti">ganancias_vivo.csv</text>
+
+      <!-- Banco -->
+      <rect x="20" y="418" width="1120" height="226" rx="8" fill="#F4F6FA" stroke="#B8C0CE" stroke-dasharray="5 4"/>
+      <text x="36" y="636" class="grp">Banco LTE · srsRAN 4G (bef8680) · todo por ZeroMQ, sin RF al aire</text>
+
+      <rect x="40" y="470" width="210" height="110" rx="6" fill="#fff" stroke="#14213D" stroke-width="1.6"/>
+      <text x="145" y="496" text-anchor="middle" class="t">srsUE</text>
+      <text x="145" y="518" text-anchor="middle" class="m">netns ue1 · CPU 5</text>
+      <text x="145" y="536" text-anchor="middle" class="m">STACK/WORKER en SCHED_FIFO</text>
+      <text x="145" y="554" text-anchor="middle" class="m">ping → 172.16.0.1 (SGi)</text>
+      <path d="M 165 382 L 165 466" fill="none" stroke="#D9772B" stroke-width="2" marker-end="url(#fn)"/>
+      <text x="173" y="456" class="etin">limita la CPU</text>
+
+      <rect x="330" y="470" width="240" height="110" rx="6" fill="#fff" stroke="#14213D" stroke-width="1.6"/>
+      <text x="450" y="496" text-anchor="middle" class="t">Broker intra_enb.py</text>
+      <text x="450" y="518" text-anchor="middle" class="m">GNU Radio: g₀·celda1 + g₁·celda2</text>
+      <text x="450" y="536" text-anchor="middle" class="m">XML-RPC :8080</text>
+      <text x="450" y="554" text-anchor="middle" class="m">set_cell_gain0 / gain1</text>
+      <line x1="450" y1="382" x2="450" y2="466" stroke="#5B6474" stroke-width="1.6" marker-end="url(#fl)"/>
+      <text x="458" y="456" class="m">ganancias (movimiento)</text>
+
+      <line x1="252" y1="515" x2="326" y2="515" stroke="#5B6474" stroke-width="1.6" marker-start="url(#fl)" marker-end="url(#fl)"/>
+      <text x="289" y="507" text-anchor="middle" class="m">I/Q</text>
+      <text x="289" y="534" text-anchor="middle" class="m">2001/2000</text>
+
+      <rect x="650" y="456" width="200" height="74" rx="6" fill="#fff" stroke="#14213D" stroke-width="1.6"/>
+      <text x="750" y="480" text-anchor="middle" class="t" style="font-size:14px">srsENB 1 · PCI 1</text>
+      <text x="750" y="500" text-anchor="middle" class="m">ZMQ 2101/2100</text>
+      <text x="750" y="517" text-anchor="middle" class="m">S1 127.0.1.1 · 25 PRB</text>
+      <rect x="650" y="550" width="200" height="74" rx="6" fill="#fff" stroke="#14213D" stroke-width="1.6"/>
+      <text x="750" y="574" text-anchor="middle" class="t" style="font-size:14px">srsENB 2 · PCI 2</text>
+      <text x="750" y="594" text-anchor="middle" class="m">ZMQ 2201/2200</text>
+      <text x="750" y="611" text-anchor="middle" class="m">S1 127.0.1.2 · 25 PRB</text>
+      <path d="M 572 505 L 646 493" fill="none" stroke="#5B6474" stroke-width="1.6" marker-start="url(#fl)" marker-end="url(#fl)"/>
+      <path d="M 572 545 L 646 587" fill="none" stroke="#5B6474" stroke-width="1.6" marker-start="url(#fl)" marker-end="url(#fl)"/>
+      <text x="610" y="538" text-anchor="middle" class="m">I/Q</text>
+
+      <rect x="920" y="456" width="200" height="168" rx="6" fill="#fff" stroke="#14213D" stroke-width="1.6"/>
+      <text x="1020" y="480" text-anchor="middle" class="t">Open5GS 2.8 · EPC</text>
+      <text x="1020" y="502" text-anchor="middle" class="m">MME 127.0.0.2 (S1AP)</text>
+      <text x="1020" y="520" text-anchor="middle" class="m">HSS · PCRF</text>
+      <text x="1020" y="538" text-anchor="middle" class="m">SGW-C/U · SMF · UPF</text>
+      <text x="1020" y="562" text-anchor="middle" class="m">MongoDB 8.0</text>
+      <text x="1020" y="580" text-anchor="middle" class="m">(abonado del UE)</text>
+      <text x="1020" y="604" text-anchor="middle" class="m">servicios systemd</text>
+      <line x1="852" y1="493" x2="916" y2="510" stroke="#14213D" stroke-width="1.6" marker-start="url(#fl)" marker-end="url(#fl)"/>
+      <line x1="852" y1="587" x2="916" y2="570" stroke="#14213D" stroke-width="1.6" marker-start="url(#fl)" marker-end="url(#fl)"/>
+      <text x="884" y="546" text-anchor="middle" class="m">S1AP</text>
+      <text x="884" y="560" text-anchor="middle" class="m">GTP-U</text>
+    </svg>
+    </div>
+    <div class="ley" style="margin-top:6px">
+      <span><b style="background:#2F6FDB"></b>datos hacia la web (en vivo)</span>
+      <span><b style="background:#D9772B"></b>modelo y carga del terminal</span>
+      <span><b style="background:#5B6474"></b>control e I/Q</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Una corrida, de principio a fin (tiempos medidos el 18/11)</h2>
+    <p class="lead">El movimiento siempre dura ~110 s. Con carga, la mayor parte de la espera es el attach: el UE estrangulado tarda ~2 min en registrarse.</p>
+    <div class="tl" id="tl"></div>
+    <div class="ley" style="margin-top:8px" id="tl-ley"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Cómo predice (y por qué la carga importa)</h2>
+      <ol class="pasos">
+        <li>El orquestador escribe la configuración A3 (<code>a3-Offset</code>, histéresis, <code>timeToTrigger</code>) y arranca núcleo, dos eNB, broker y UE.</li>
+        <li>Tras el attach hay <b>20 s de calentamiento</b> con las dos celdas encendidas. El servidor mide en <code>ue.log</code> el intervalo entre evaluaciones del RRC (mediana móvil de 3 s, misma lógica que <code>medir_carga.analizar_ue()</code>).</li>
+        <li>Con ese RRC y la configuración, el Random Forest calcula P(HO) y la <b>sella</b> con hora, antes de que empiece el movimiento.</li>
+        <li>El broker aplica el perfil de ganancias "escalones" (el UE se mueve de la celda 1 a la 2). El servidor cuenta veces con A3 cumplida, informes enviados y handovers S1.</li>
+        <li>Al cierre se compara lo sellado (P ≥ 50 % ⇒ "habrá HO") con lo medido y se guarda en el historial.</li>
+      </ol>
+      <p style="margin:12px 0 6px">El terminal evalúa la condición A3 una vez por ciclo del RRC, así que el TTT real se estira con la carga:</p>
+      <div class="formula">TTT efectivo ≈ TTT × intervalo RRC (ms) / 1 ms</div>
+      <p class="lead" style="margin-top:8px">Ejemplo: TTT 480 ms con RRC 49 ms → ~24 s, muy por encima del corte de ~6,7 s que aprendió el modelo: no hay handover aunque la configuración sea la misma que en el banco limpio. Sin la feature de carga el modelo cae de AUC 0,97 a 0,60.</p>
+    </section>
+    <section class="card">
+      <h2>Componentes</h2>
+      <table>
+        <thead><tr><th>Pieza</th><th>Qué es</th><th>Dónde</th></tr></thead>
+        <tbody>
+          <tr><td>srsRAN 4G</td><td>srsENB ×2 y srsUE, commit bef8680, 25 PRB a 5,76 Msps</td><td><code>~/srsRAN_4G</code></td></tr>
+          <tr><td>Open5GS 2.8.0</td><td>núcleo EPC (MME, HSS, SGW, SMF/UPF) + MongoDB 8.0</td><td>servicios systemd</td></tr>
+          <tr><td>Broker</td><td>GNU Radio (grcc), mezcla las celdas con ganancias por XML-RPC</td><td><code>~/intra_enb.py</code></td></tr>
+          <tr><td>Orquestador</td><td>configura A3, lanza el banco, aplica el perfil, extrae HO</td><td><code>~/sweep/orquestador.py</code></td></tr>
+          <tr><td>Carga del UE</td><td>hilos a SCHED_OTHER + cgroup cpu.max (media 2/25 ms, alta 2/50 ms)</td><td><code>/usr/local/sbin/g11-ue-carga</code></td></tr>
+          <tr><td>Modelo</td><td>RandomForest sklearn 1.7.2, 318 corridas, CV 5×10</td><td><code>modelo_rf.joblib</code></td></tr>
+          <tr><td>Servidor</td><td>HTTP + SSE, predicción sellada, historial</td><td><code>servidor.py</code> · <code>g11-demo</code></td></tr>
+          <tr><td>Páginas</td><td>en vivo, predictor interactivo, arquitectura</td><td><code>static/</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</main>
+<script>
+// Tiempos reales (s) de dos corridas del 18/11 (ids en UTC): 20261119_013455 (limpia) y 20261119_013751 (carga alta).
+const FASES = [["nucleo","núcleo","#8A93A3"],["enb","2 eNB","#5B6474"],["broker","broker","#7FB0FF"],["attach","attach","#2F6FDB"],
+               ["calentamiento","calentamiento","#D9772B"],["movimiento","movimiento","#14213D"],["cierre","cierre","#B8C0CE"]];
+const CORR = [
+  ["Banco limpio", {nucleo:0, enb:2.5, broker:5.8, attach:12.8, calentamiento:16.8, movimiento:36.8, cierre:147.2, fin:166.3, sello:35.3}],
+  ["UE cargado (alta)", {nucleo:0, enb:6.0, broker:12.0, attach:22.1, calentamiento:139.5, movimiento:159.6, cierre:269.8, fin:287.4, sello:158.1}],
+];
+const TMAX = 300;
+document.getElementById("tl").innerHTML = CORR.map(([n, t]) => {
+  let segs = "";
+  FASES.forEach(([k, et, c], i) => {
+    const a = t[k], b = i < FASES.length - 1 ? t[FASES[i + 1][0]] : t.fin;
+    const w = (b - a) / TMAX * 100;
+    segs += `<div class="seg" style="left:${a / TMAX * 100}%;width:${w}%;background:${c}" title="${et}: ${Math.round(b - a)} s">${w > 7 ? et + " " + Math.round(b - a) + " s" : ""}</div>`;
+  });
+  segs += `<div class="sello" style="left:${t.sello / TMAX * 100}%" title="predicción sellada a los ${t.sello} s"></div>`;
+  return `<div class="fila"><span><b>${n}</b><br><span style="color:var(--suave)">${Math.round(t.fin)} s en total</span></span><div class="barra">${segs}</div></div>`;
+}).join("");
+document.getElementById("tl-ley").innerHTML = FASES.map(([, et, c]) => `<span><b style="background:${c}"></b>${et}</span>`).join("") +
+  `<span><b style="background:#14213D;width:3px"></b>🔒 sello</span>`;
+</script>
+</body>
+</html>

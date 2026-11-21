@@ -1,0 +1,52 @@
+{
+  "creado": "2026-11-18T04:11:53",
+  "features": [
+    "umbral_db",
+    "log2_ttt",
+    "vel",
+    "escalones",
+    "periodo_rrc_ms"
+  ],
+  "etiqueta": "hubo_ho = handovers > 0",
+  "modelo": "RandomForestClassifier(n_estimators=500, min_samples_leaf=3, random_state=0)",
+  "sklearn": "1.7.2",
+  "datos": "/home/alex/g11/vm_datos/g11",
+  "filas": 318,
+  "filtro": "umbral_db < 5.46",
+  "baseline": 0.6855,
+  "cv": {
+    "esquema": "RepeatedStratifiedKFold 5x10, random_state=0",
+    "accuracy": 0.8887,
+    "accuracy_std": 0.0428,
+    "auc": 0.9683,
+    "auc_std": 0.0186
+  },
+  "rango": {
+    "umbral_db": [
+      1.0,
+      5.0
+    ],
+    "log2_ttt": [
+      7.0,
+      10.0
+    ],
+    "vel": [
+      0.0,
+      2.0
+    ],
+    "escalones": [
+      0.0,
+      1.0
+    ],
+    "periodo_rrc_ms": [
+      1.87,
+      83.02
+    ]
+  },
+  "rango_escalones_rrc_ms": [
+    1.87,
+    83.02
+  ],
+  "margen_medido_db": 5.46,
+  "corte_ttt_efectivo_s": 6.7
+}

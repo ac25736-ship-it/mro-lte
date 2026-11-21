@@ -1,0 +1,31 @@
+{
+  "run": "20261118_092700",
+  "cfg": {
+    "a3_db": 3.0,
+    "hys_db": 0.0,
+    "ttt_ms": 480,
+    "carga": "alta",
+    "modo": "s1"
+  },
+  "umbral_db": 3.0,
+  "escenario": "a3-6_hys-0_ttt-480_medio_esc_s1",
+  "inicio_utc": "2026-11-18T09:27:00",
+  "inicio_local": "18/11/2026 04:27:00",
+  "sellada": {
+    "p": 0.0602,
+    "rrc_ms": 59.73,
+    "ttt_ef_s": 28.67,
+    "n_eval": 88,
+    "sellada_utc": "2026-11-18T09:30:23.430",
+    "sellada_local": "04:30:23.430",
+    "ventana": [
+      "2026-11-18T09:30:04.710",
+      "2026-11-18T09:30:10.821"
+    ],
+    "avisos": [],
+    "dominio": true
+  },
+  "cancelada": true,
+  "estado": "sin_resultado",
+  "califica": false
+}

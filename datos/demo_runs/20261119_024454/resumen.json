@@ -1,0 +1,55 @@
+{
+  "run": "20261119_024454",
+  "cfg": {
+    "a3_db": 3.0,
+    "hys_db": 0.0,
+    "ttt_ms": 480,
+    "carga": "media",
+    "modo": "s1",
+    "carga_desde": "calentamiento"
+  },
+  "umbral_db": 3.0,
+  "escenario": "a3-6_hys-0_ttt-480_medio_esc_s1",
+  "inicio_utc": "2026-11-19T02:44:54",
+  "inicio_local": "18/11/2026 21:44:54",
+  "sellada": {
+    "p": 0.9927,
+    "rrc_ms": 1.57,
+    "ttt_ef_s": 0.75,
+    "n_eval": 1518,
+    "sellada_utc": "2026-11-19T02:45:28.742",
+    "sellada_local": "21:45:28.742",
+    "ventana": [
+      "2026-11-19T02:45:09.881",
+      "2026-11-19T02:45:28.456"
+    ],
+    "avisos": [
+      "RRC 1.57 ms fuera del rango de entrenamiento (1.87–83.02 ms)"
+    ],
+    "dominio": true
+  },
+  "cancelada": false,
+  "ram_min_mb": 1998,
+  "temp_max_c": 53.375,
+  "duracion_total_s": 164.4,
+  "estado": "ok",
+  "ho": 0,
+  "ho_ue": 0,
+  "s1": "0/0",
+  "duracion_s": 162,
+  "rrc_final_ms": 1.63,
+  "hubo_ho": 0,
+  "ttt_ef_final_s": 0.78,
+  "contadores": {
+    "a3_cumplida": 1107,
+    "a3_eval": 9485,
+    "informes": 0,
+    "vecinas": 54,
+    "ho_ue": 0
+  },
+  "clase_mro": "tardío: A3 cumplida 1107 veces, 0 informes",
+  "prediccion": 1,
+  "acierto": 0,
+  "califica": false,
+  "nota": "prueba de carga tras el attach: el sello mezcló evaluaciones previas a la carga (error del servidor, corregido el 18/11); no se califica"
+}

@@ -1,0 +1,52 @@
+{
+  "run": "20261119_025715",
+  "cfg": {
+    "a3_db": 3.0,
+    "hys_db": 0.0,
+    "ttt_ms": 128,
+    "carga": "media",
+    "modo": "s1",
+    "carga_desde": "calentamiento"
+  },
+  "umbral_db": 3.0,
+  "escenario": "a3-6_hys-0_ttt-128_medio_esc_s1",
+  "inicio_utc": "2026-11-19T02:57:15",
+  "inicio_local": "18/11/2026 21:57:15",
+  "sellada": {
+    "p": 0.76,
+    "rrc_ms": 24.21,
+    "ttt_ef_s": 3.1,
+    "n_eval": 748,
+    "sellada_utc": "2026-11-19T02:57:48.741",
+    "sellada_local": "21:57:48.741",
+    "ventana": [
+      "2026-11-19T02:57:33.957",
+      "2026-11-19T02:57:48.608"
+    ],
+    "avisos": [],
+    "dominio": true
+  },
+  "cancelada": false,
+  "ram_min_mb": 2008,
+  "temp_max_c": 53.5,
+  "duracion_total_s": 164.3,
+  "estado": "ok",
+  "ho": 1,
+  "ho_ue": 1,
+  "s1": "1/1",
+  "duracion_s": 162,
+  "rrc_final_ms": 1.6,
+  "hubo_ho": 1,
+  "ttt_ef_final_s": 0.2,
+  "contadores": {
+    "a3_cumplida": 156,
+    "a3_eval": 9244,
+    "informes": 1,
+    "vecinas": 53,
+    "ho_ue": 1
+  },
+  "clase_mro": "correcto",
+  "prediccion": 1,
+  "acierto": 1,
+  "califica": true
+}

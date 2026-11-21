@@ -1,0 +1,6 @@
+Enlace simbólico original (HP nativa de Alex):
+/home/alex/g11/demo_vivo/runs/20261118_091644/banco/002_a3-2_hys-0_ttt-128_medio_esc_s1
+
+Escenario del banco: 002_a3-2_hys-0_ttt-128_medio_esc_s1
+Los logs del banco (enb/ue/epc *.log.gz) no vienen en el paquete.
+El historial y el replay de la demo solo usan resumen.json y eventos.jsonl.

@@ -1,0 +1,54 @@
+{
+  "run": "20261119_030042",
+  "cfg": {
+    "a3_db": 3.0,
+    "hys_db": 0.0,
+    "ttt_ms": 480,
+    "carga": "alta",
+    "modo": "s1",
+    "carga_desde": "calentamiento"
+  },
+  "umbral_db": 3.0,
+  "escenario": "a3-6_hys-0_ttt-480_medio_esc_s1",
+  "inicio_utc": "2026-11-19T03:00:42",
+  "inicio_local": "18/11/2026 22:00:42",
+  "sellada": {
+    "p": 0.072,
+    "rrc_ms": 49.44,
+    "ttt_ef_s": 23.73,
+    "n_eval": 327,
+    "sellada_utc": "2026-11-19T03:01:16.181",
+    "sellada_local": "22:01:16.181",
+    "ventana": [
+      "2026-11-19T03:01:01.277",
+      "2026-11-19T03:01:15.976"
+    ],
+    "avisos": [],
+    "dominio": true
+  },
+  "cancelada": false,
+  "ram_min_mb": 1938,
+  "temp_max_c": 54.25,
+  "duracion_total_s": 164.3,
+  "estado": "ok",
+  "ho": 0,
+  "ho_ue": 0,
+  "s1": "0/0",
+  "duracion_s": 162,
+  "rrc_final_ms": 49.6,
+  "rrc_mov_ms": 49.6,
+  "rrc_orq_ms": 1.13,
+  "hubo_ho": 0,
+  "ttt_ef_final_s": 23.81,
+  "contadores": {
+    "a3_cumplida": 0,
+    "a3_eval": 6022,
+    "informes": 0,
+    "vecinas": 38,
+    "ho_ue": 0
+  },
+  "clase_mro": "fallido: la condición A3 no se cumplió",
+  "prediccion": 0,
+  "acierto": 1,
+  "califica": true
+}
