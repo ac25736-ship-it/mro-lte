@@ -6,7 +6,7 @@ GCC 11.4. La versión anterior del banco corrió en una VM VirtualBox; en nativo
 
 | Componente | Versión usada |
 |---|---|
-| srsRAN 4G | commit `bef8680` (10/09/2026, versión 25.10.0 según el código), con ZeroMQ y UHD |
+| srsRAN 4G | **25.10.0**, commit `bef8680` (10/09/2026), con ZeroMQ y UHD |
 | UHD | 4.1.0.5 (paquetes de Ubuntu) |
 | GNU Radio | 3.10.1.1 (paquetes de Ubuntu) |
 | Open5GS | 2.8.0 (PPA `open5gs/latest`) |

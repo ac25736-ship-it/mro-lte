@@ -143,7 +143,7 @@ sudo python3 sweep/orquestador.py --modo s1 --perfil escalones --solo 2 --salida
 
 ## Versiones
 
-srsRAN 4G commit `bef8680` (versión 25.10.0 según el código, compilado con ZeroMQ y UHD) · UHD 4.1.0.5 · GNU Radio 3.10.1.1 ·
+srsRAN 4G **25.10.0** (commit `bef8680`, compilado con ZeroMQ y UHD) · UHD 4.1.0.5 · GNU Radio 3.10.1.1 ·
 Open5GS 2.8.0 · MongoDB 8.0 · Ubuntu 22.04.5 · Python 3.10 · scikit-learn 1.7.2 · numpy 1.26.4 · pandas 2.3.3.
 
 ## Licencia
