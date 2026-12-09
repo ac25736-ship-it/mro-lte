@@ -1,0 +1,22 @@
+# Servicio de usuario de la web del proyecto (Grupo 11).
+# Instalar: cp g11-demo.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#           systemctl --user enable --now g11-demo
+# %h = HOME del usuario; ajustar si el repo no está clonado en ~/mro-lte.
+[Unit]
+Description=G11 demo en vivo del predictor de handover (http://localhost:8000)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/mro-lte/web
+ExecStart=/usr/bin/python3 -u %h/mro-lte/web/servidor.py
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+StandardOutput=append:%h/mro-lte/web/servidor.log
+StandardError=append:%h/mro-lte/web/servidor.log
+
+[Install]
+WantedBy=default.target
