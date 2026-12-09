@@ -1,0 +1,21 @@
+{
+ "n": 20,
+ "acuerdo_hubo_ho": 1.0,
+ "acuerdo_n_ho": 0.95,
+ "acuerdo_clase": 0.95,
+ "err_t_ho1_s_mediana": 0.4599999999999991,
+ "por_carga": {
+  "media": {
+   "n": 10,
+   "rrc_p50": 24.21,
+   "acuerdo_hubo_ho": 1.0,
+   "acuerdo_clase": 1.0
+  },
+  "ninguna": {
+   "n": 10,
+   "rrc_p50": 1.06,
+   "acuerdo_hubo_ho": 1.0,
+   "acuerdo_clase": 0.9
+  }
+ }
+}

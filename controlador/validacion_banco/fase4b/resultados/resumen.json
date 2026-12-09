@@ -1,0 +1,95 @@
+{
+ "gemelo_vs_banco": {
+  "total": {
+   "n": 72,
+   "rrc_p50": 24.35,
+   "hubo_ho": 0.903,
+   "n_ho": 0.861,
+   "clase": 0.861
+  },
+  "alta": {
+   "n": 25,
+   "rrc_p50": 49.4,
+   "hubo_ho": 0.84,
+   "n_ho": 0.72,
+   "clase": 0.8
+  },
+  "media": {
+   "n": 22,
+   "rrc_p50": 24.35,
+   "hubo_ho": 0.864,
+   "n_ho": 0.864,
+   "clase": 0.773
+  },
+  "ninguna": {
+   "n": 25,
+   "rrc_p50": 1.06,
+   "hubo_ho": 1.0,
+   "n_ho": 1.0,
+   "clase": 1.0
+  },
+  "escalones": {
+   "n": 22,
+   "rrc_p50": 24.310000000000002,
+   "hubo_ho": 0.955,
+   "n_ho": 0.955,
+   "clase": 0.955
+  },
+  "oscilante": {
+   "n": 24,
+   "rrc_p50": 24.36,
+   "hubo_ho": 0.833,
+   "n_ho": 0.792,
+   "clase": 0.792
+  },
+  "rampa": {
+   "n": 26,
+   "rrc_p50": 24.29,
+   "hubo_ho": 0.923,
+   "n_ho": 0.846,
+   "clase": 0.846
+  }
+ },
+ "politicas_correcto": {
+  "total": {
+   "agente": 0.556,
+   "mejor_fija": 0.519,
+   "srsran": 0.37
+  },
+  "carga": {
+   "agente": {
+    "alta": 0.333,
+    "media": 0.333,
+    "ninguna": 1.0
+   },
+   "mejor_fija": {
+    "alta": 0.222,
+    "media": 0.333,
+    "ninguna": 1.0
+   },
+   "srsran": {
+    "alta": 0.0,
+    "media": 0.111,
+    "ninguna": 1.0
+   }
+  },
+  "perfil": {
+   "agente": {
+    "escalones": 0.889,
+    "oscilante": 0.444,
+    "rampa": 0.333
+   },
+   "mejor_fija": {
+    "escalones": 0.889,
+    "oscilante": 0.333,
+    "rampa": 0.333
+   },
+   "srsran": {
+    "escalones": 0.444,
+    "oscilante": 0.333,
+    "rampa": 0.333
+   }
+  }
+ },
+ "n_corridas": 72
+}
