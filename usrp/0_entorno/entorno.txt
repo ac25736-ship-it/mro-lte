@@ -1,0 +1,36 @@
+== UHD
+UHD 4.1.0.5-3
+== GNU Radio
+3.10.1.1
+== uhd_fft
+/usr/bin/uhd_fft
+== python uhd
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'uhd'
+== rx_samples_to_file / benchmark_rate
+benchmark_rate
+rx_samples_to_file
+txrx_loopback_to_file
+tx_samples_from_file
+== srsenb
+/usr/local/bin/srsenb
+-- /usr/local/bin/srsenb
+-- /usr/local/bin/srsenb
+-- /home/alex/srsRAN_4G/build/srsenb/src/srsenb
+== pdsch_enodeb
+/home/alex/srsRAN_4G/build/lib/examples/pdsch_enodeb
+== srsRAN source/build
+/home/alex/srsRAN_4G/build/CMakeCache.txt
+== display
+DISPLAY=:0 WAYLAND=wayland-0 XDG_SESSION_TYPE=wayland
+SESSION  UID USER SEAT  TTY
+      1 1000 alex seat0 tty2
+
+1 sessions listed.
+== screenshot tools
+== governor
+powersave
+12
+== gcc
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0

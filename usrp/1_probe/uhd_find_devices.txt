@@ -1,0 +1,11 @@
+[INFO] [UHD] linux; GNU C++ version 11.2.0; Boost_107400; UHD_4.1.0.5-3
+--------------------------------------------------
+-- UHD Device 0
+--------------------------------------------------
+Device Address:
+    serial: 3125CB9
+    name: UNMSM2
+    product: B200
+    type: b200
+
+
