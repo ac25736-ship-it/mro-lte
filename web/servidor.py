@@ -13,6 +13,14 @@ Servidor local, solo stdlib + el modelo ya entrenado (joblib/scikit-learn):
 - GET  /  y  /replay?run=ID[&vel=2|4]   la página en vivo / reproducción
 - GET  /predictor, /arquitectura      predictor interactivo y arquitectura
 - POST /api/predecir   {umbral_db, ttt_ms, rrc_ms, vel, escalones} → P(HO) del mismo RF
+- GET  /controlador?carga=media[&vel=medio]  decisión del agente MRO (controlador/agente.py) con el RRC sellado
+       de la última corrida válida de esa carga; POST /api/corrida con {"controlador": {"run_origen": ID}}
+       la lanza (origen "controlador"). historial_corridas.csv se regenera desde runs/*/resumen.json.
+- GET  /dashboard      resultados (Dashboard_Handover_ML_G11, ver construir_dashboard.py); su pestaña
+       "Demo en vivo" es el repositorio de corridas: /api/historial?formato=tabla, replay y descarga.
+- GET  /api/historial?formato=tabla  una fila plana por corrida (mismas columnas que historial_corridas.csv)
+- GET  /api/resumen?run=ID   resumen.json de una corrida · /api/descargar?run=ID  zip de la carpeta
+- GET  /static/RUTA    archivos de static/ (gzip si el navegador lo acepta)
 
 Corre como el usuario normal. Lo que necesita root lo pide con `sudo -n` y está
 cubierto por las reglas de /etc/sudoers.d/99-g11-*: el orquestador, taskset,
@@ -28,8 +36,11 @@ import signal
 import statistics
 import subprocess
 import sys
+import gzip
+import io
 import threading
 import time
+import zipfile
 from collections import deque
 from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -41,7 +52,10 @@ import numpy as np
 import pandas as pd
 
 AQUI = Path(__file__).resolve().parent
-SWEEP = Path.home() / "sweep"
+REPO = AQUI.parent
+# Orquestador del banco: sweep/ del repo (o G11_SWEEP). La regla sudo NOPASSWD tiene que permitir
+# exactamente "/usr/bin/python3 <SWEEP>/orquestador.py *" (ver banco/sistema/99-g11.sudoers.ejemplo).
+SWEEP = Path(os.environ.get("G11_SWEEP") or REPO / "sweep")
 ORQ = SWEEP / "orquestador.py"
 RUNS = AQUI / "runs"
 PUERTO = 8000
@@ -613,6 +627,10 @@ class Corrida:
         self.resumen = res
         self.emitir("resultado", **res)
         self.f_ev.close()
+        try:
+            escribir_csv()
+        except Exception as e:                                   # noqa: BLE001
+            print(f"historial_corridas.csv no se pudo escribir: {e}", flush=True)
         global ACTUAL
         ACTUAL = None
         threading.Thread(target=comprimir_logs, args=(self.dir,), daemon=True).start()
@@ -667,8 +685,147 @@ def validar(d):
 
 
 # ---------------------------------------------------------------------------
+# Controlador MRO (fase 6, controlador/agente.py): decide entre corridas con el
+# RRC sellado de la última corrida válida del mismo nivel de carga.
+# ---------------------------------------------------------------------------
+
+AGENTE = Path(os.environ.get("G11_AGENTE") or REPO / "controlador")   # agente.py + datos/tabla_gemelo.csv
+VELOCIDAD_WEB = "medio"                 # el banco web siempre corre escalones · velocidad media
+_CTRL = {}                              # agente, modelo ml2 y tabla del gemelo (carga perezosa)
+_CTRL_LOCK = threading.Lock()
+
+
+def _ctrl():
+    with _CTRL_LOCK:
+        if not _CTRL:
+            sys.path.insert(0, str(AGENTE))
+            import agente as ag                                  # misma rejilla, features y política
+            _CTRL["ag"] = ag
+            _CTRL["modelo"] = joblib.load(ag.MODELO_MRO)       # ml/ml2/final_ml2.py lo genera
+            tab = pd.read_csv(AGENTE / "datos" / "tabla_gemelo.csv")
+            _CTRL["tabla"] = tab[tab.ctx.str.startswith("escalones|")].set_index(["ctx", "a3_db", "hys_db", "ttt_ms"])
+        return _CTRL
+
+
+def corrida_origen(carga, run=None):
+    """Última corrida válida con ese nivel de carga (o la indicada), escalones · velocidad media."""
+    for r in reversed(historial()):
+        s = r.get("sellada") or {}
+        if (r.get("cfg", {}).get("carga") == carga and r.get("estado") == "ok" and not r.get("cancelada")
+                and s.get("rrc_ms") and f"_{VELOCIDAD_WEB}_esc_" in r.get("escenario", "")
+                and (run is None or r["run"] == run)):
+            return r
+    return None
+
+
+def decidir(carga, vel=VELOCIDAD_WEB, run=None):
+    """Decisión del controlador. Devuelve (dict, None) o (None, (código, mensaje))."""
+    if carga not in CARGAS:
+        return None, (400, "carga debe ser ninguna, media o alta")
+    if vel != VELOCIDAD_WEB:
+        return None, (400, f"el banco web solo corre perfil escalones a velocidad '{VELOCIDAD_WEB}'")
+    r = corrida_origen(carga, run)
+    if r is None:
+        return None, (404, f"no hay corridas válidas (estado ok, RRC sellado, sin cancelar) con carga «{carga}»"
+                           + (f" e id {run}" if run else "") + ": lanza primero una corrida con esa carga")
+    c = _ctrl()
+    ag, modelo, tab = c["ag"], c["modelo"], c["tabla"]
+    rrc = float(r["sellada"]["rrc_ms"])
+    ctx = dict(ctx="vivo", perfil="escalones", velocidad=vel, periodo_rrc_ms=rrc, regimen="nativo")
+    if CPUS_FUERA_UE:
+        try:
+            os.sched_setaffinity(0, CPUS_FUERA_UE)
+        except OSError:
+            pass
+    X = pd.DataFrame([dict(a3_db=a, hys_db=h, ttt_ms=t, **ag.features(ctx, a, h, t)) for a, h, t in ag.REJILLA])
+    i280, pc280 = ag.politica(modelo, X)                         # lo que elegiría el agente en su rejilla de 280
+    X["p"] = pc280
+    lanz = X[X.a3_db.isin(A3S) & X.hys_db.isin(HYSS) & X.ttt_ms.isin(TTTS)].reset_index(drop=True)
+    i, pc = ag.politica(modelo, lanz)                            # misma política, solo lo que el banco puede lanzar
+    orden = np.lexsort((lanz.umbral_db.to_numpy() * lanz.ttt_ms.to_numpy(), -np.round(pc, 3)))
+    assert orden[0] == i
+    # contexto de la tabla del gemelo más cercano (en escala log del RRC) como referencia
+    p50 = min(ag.P50S, key=lambda p: abs(math.log(p) - math.log(rrc)))
+    ctx_tab = f"escalones|{vel}|{p50}|nativo"
+
+    def fila(a, h, t, p):
+        try:
+            pg = float(tab.loc[(ctx_tab, a, h, t)].p_correcto)
+        except KeyError:
+            pg = None
+        return {"a3_db": float(a), "hys_db": float(h), "ttt_ms": int(t), "umbral_db": float(a + h),
+                "p_correcto": round(float(p), 4), "p_gemelo": pg}
+
+    top = [fila(*lanz.loc[k, ["a3_db", "hys_db", "ttt_ms"]], pc[k]) for k in orden[:5]]
+    a, h, t = ag.FIJA_SRS
+    dflt = fila(a, h, t, X[(X.a3_db == a) & (X.hys_db == h) & (X.ttt_ms == t)].p.iloc[0])
+    g = ag.REJILLA[i280]
+    return {"carga": carga, "velocidad": vel, "perfil": "escalones", "rrc_usado_ms": rrc,
+            "run_origen": r["run"], "run_origen_local": r.get("inicio_local"),
+            "run_origen_cfg": {k: r["cfg"][k] for k in ("a3_db", "hys_db", "ttt_ms")},
+            "contexto": {"ctx": ctx_tab, "periodo_rrc_tabla_ms": p50, "regimen": "nativo",
+                         "nota": "la política usa el RRC medido; la tabla del gemelo es la referencia más cercana"},
+            "modelo": "ml2 (P(correcto), modelo_ml2_mro.joblib)",
+            "elegida": top[0], "top5": top, "default_srsran": dflt,
+            "mejor_280": {**fila(*g, pc280[i280]), "lanzable": g[0] in A3S and g[1] in HYSS and g[2] in TTTS}}, None
+
+
+# ---------------------------------------------------------------------------
+# historial_corridas.csv: se regenera desde runs/*/resumen.json
+# ---------------------------------------------------------------------------
+
+CSV_HIST = AQUI / "historial_corridas.csv"
+CSV_COLS = ["run", "inicio_local", "a3_db", "hys_db", "ttt_ms", "carga", "carga_desde", "umbral_db", "p_sellada",
+            "rrc_sellado_ms", "ho", "prediccion", "acierto", "califica", "clase_mro", "rrc_final_ms", "a3_cumplida",
+            "informes", "duracion_s", "ram_min_mb", "temp_max_c", "nota", "origen", "rrc_decision_ms", "run_origen"]
+
+
+def fila_historial(r):
+    """Una corrida (resumen.json) → fila plana del historial (CSV y /api/historial?formato=tabla)."""
+    cfg, s, k = r.get("cfg", {}), r.get("sellada") or {}, r.get("contadores") or {}
+    ctl = cfg.get("controlador") or {}
+    nota = "cancelada" if r.get("cancelada") else ("" if r.get("estado") == "ok" else r.get("estado", ""))
+    return {"run": r.get("run"), "inicio_local": r.get("inicio_local"), "a3_db": cfg.get("a3_db"),
+            "hys_db": cfg.get("hys_db"), "ttt_ms": cfg.get("ttt_ms"), "carga": cfg.get("carga"),
+            "carga_desde": cfg.get("carga_desde"), "umbral_db": r.get("umbral_db"), "p_sellada": s.get("p"),
+            "rrc_sellado_ms": s.get("rrc_ms"), "ho": r.get("ho"), "prediccion": r.get("prediccion"),
+            "acierto": r.get("acierto"), "califica": r.get("califica"), "clase_mro": r.get("clase_mro"),
+            "rrc_final_ms": r.get("rrc_final_ms"), "a3_cumplida": k.get("a3_cumplida"),
+            "informes": k.get("informes"), "duracion_s": r.get("duracion_s"),
+            "ram_min_mb": r.get("ram_min_mb"), "temp_max_c": r.get("temp_max_c"), "nota": nota,
+            "origen": cfg.get("origen", "manual"), "rrc_decision_ms": ctl.get("rrc_usado_ms"),
+            "run_origen": ctl.get("run_origen")}
+
+
+def escribir_csv():
+    filas = [fila_historial(r) for r in historial()]
+    tmp = CSV_HIST.with_suffix(".csv.tmp")
+    pd.DataFrame(filas, columns=CSV_COLS).convert_dtypes().to_csv(tmp, index=False)
+    tmp.replace(CSV_HIST)
+
+
+# ---------------------------------------------------------------------------
 # HTTP
 # ---------------------------------------------------------------------------
+
+TIPOS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+         ".json": "application/json; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml"}
+_GZ = {}                                # caché gzip de estáticos: ruta → (mtime, bytes)
+
+
+def run_valida(run):
+    return bool(re.fullmatch(r"\d{8}_\d{6}", run or "")) and (RUNS / run / "resumen.json").exists()
+
+
+def zip_corrida(run):
+    """Carpeta de una corrida en zip (resumen, eventos, escenario, logs del banco)."""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted((RUNS / run).rglob("*")):
+            if f.is_file() and os.access(f, os.R_OK):
+                z.write(f, f"{run}/{f.relative_to(RUNS / run)}")
+    return buf.getvalue()
+
 
 class Manejador(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
@@ -685,12 +842,27 @@ class Manejador(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(cuerpo)
 
-    def _archivo(self, ruta, tipo):
-        cuerpo = ruta.read_bytes()
+    def _archivo(self, ruta, tipo, cache="no-store"):
+        cuerpo, extra = ruta.read_bytes(), {}
+        if len(cuerpo) > 32768 and "gzip" in (self.headers.get("Accept-Encoding") or ""):
+            mt = ruta.stat().st_mtime
+            if _GZ.get(ruta, (None,))[0] != mt:
+                _GZ[ruta] = (mt, gzip.compress(cuerpo, 6))
+            cuerpo, extra = _GZ[ruta][1], {"Content-Encoding": "gzip", "Vary": "Accept-Encoding"}
         self.send_response(200)
         self.send_header("Content-Type", tipo)
         self.send_header("Content-Length", str(len(cuerpo)))
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", cache)
+        for k, v in extra.items():
+            self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(cuerpo)
+
+    def _descarga(self, cuerpo, nombre):
+        self.send_response(200)
+        self.send_header("Content-Type", "application/zip")
+        self.send_header("Content-Disposition", f'attachment; filename="{nombre}"')
+        self.send_header("Content-Length", str(len(cuerpo)))
         self.end_headers()
         self.wfile.write(cuerpo)
 
@@ -699,15 +871,38 @@ class Manejador(BaseHTTPRequestHandler):
         q = parse_qs(u.query)
         if u.path in ("/", "/replay", "/index.html"):
             return self._archivo(AQUI / "static" / "index.html", "text/html; charset=utf-8")
-        if u.path in ("/predictor", "/arquitectura"):
+        if u.path in ("/predictor", "/arquitectura", "/dashboard"):
             return self._archivo(AQUI / "static" / (u.path[1:] + ".html"), "text/html; charset=utf-8")
+        if u.path.startswith("/static/"):
+            base = (AQUI / "static").resolve()
+            ruta = (base / u.path[len("/static/"):]).resolve()
+            if base not in ruta.parents or not ruta.is_file() or ruta.suffix not in TIPOS:
+                return self._json({"error": "no existe"}, 404)
+            cache = "max-age=86400" if "vendor" in ruta.parts else "no-cache"
+            return self._archivo(ruta, TIPOS[ruta.suffix], cache)
         if u.path == "/api/estado":
             a = ACTUAL
             return self._json({"corriendo": a is not None, "run": a.run_id if a else None,
                                "modelo": META, "cargas": CARGAS, "ram_mb": ram_disponible_mb(),
                                "temp_c": temperatura(), "open5gs": sh("systemctl", "is-active", "open5gs-mmed")[1]})
         if u.path == "/api/historial":
-            return self._json(historial())
+            h = historial()
+            return self._json([fila_historial(r) for r in h] if (q.get("formato") or [""])[0] == "tabla" else h)
+        if u.path in ("/api/resumen", "/api/descargar"):
+            run = (q.get("run") or [""])[0]
+            if not run_valida(run):
+                return self._json({"error": "corrida no encontrada"}, 404)
+            if ACTUAL is not None and ACTUAL.run_id == run:
+                return self._json({"error": "la corrida sigue en curso"}, 409)
+            if u.path == "/api/resumen":
+                return self._json(json.loads((RUNS / run / "resumen.json").read_text()))
+            return self._descarga(zip_corrida(run), f"G11_corrida_{run}.zip")
+        if u.path in ("/controlador", "/api/controlador"):
+            try:
+                res, err = decidir((q.get("carga") or ["media"])[0], (q.get("vel") or [VELOCIDAD_WEB])[0])
+            except Exception as e:                               # noqa: BLE001
+                return self._json({"error": f"el controlador falló: {e}"}, 500)
+            return self._json(res) if res else self._json({"error": err[1]}, err[0])
         if u.path == "/api/eventos":
             run = (q.get("run") or [""])[0]
             if not re.fullmatch(r"\d{8}_\d{6}", run) or not (RUNS / run / "eventos.jsonl").exists():
@@ -730,6 +925,20 @@ class Manejador(BaseHTTPRequestHandler):
             cfg, err = validar(d)
             if err:
                 return self._json({"error": err}, 400)
+            if d.get("controlador"):
+                # se rehace la decisión en el servidor con la misma corrida de origen: lo lanzado es lo que eligió
+                try:
+                    dec, e2 = decidir(cfg["carga"], run=str(d["controlador"].get("run_origen", "")))
+                except Exception as e:                           # noqa: BLE001
+                    return self._json({"error": f"el controlador falló: {e}"}, 500)
+                if e2:
+                    return self._json({"error": e2[1]}, e2[0])
+                el = dec["elegida"]
+                if (el["a3_db"], el["hys_db"], el["ttt_ms"]) != (cfg["a3_db"], cfg["hys_db"], cfg["ttt_ms"]):
+                    return self._json({"error": "la configuración no coincide con la decisión del controlador"}, 409)
+                cfg["origen"] = "controlador"
+                cfg["controlador"] = {k: dec[k] for k in ("rrc_usado_ms", "run_origen", "run_origen_local", "contexto",
+                                                          "elegida", "top5", "default_srsran", "mejor_280")}
             with LOCK_CORRIDA:
                 if ACTUAL is not None:
                     return self._json({"error": "ya hay una corrida en curso"}, 409)
@@ -775,6 +984,10 @@ class Manejador(BaseHTTPRequestHandler):
 
 def main():
     RUNS.mkdir(exist_ok=True)
+    try:
+        escribir_csv()
+    except Exception as e:                                       # noqa: BLE001
+        print(f"historial_corridas.csv no se pudo escribir: {e}", flush=True)
     srv = ThreadingHTTPServer(("127.0.0.1", PUERTO), Manejador)
     srv.daemon_threads = True
 

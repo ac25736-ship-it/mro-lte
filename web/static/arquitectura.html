@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arquitectura del banco</title>
+<title>Arquitectura del proyecto</title>
 <style>
 :root{
   --marino:#14213D; --azul:#2F6FDB; --azul2:#7FB0FF; --naranja:#D9772B; --naranja2:#F2A060;
@@ -55,14 +55,14 @@ ol.pasos{margin:0;padding-left:20px;display:grid;gap:6px}
 <header>
   <h1>Arquitectura del proyecto</h1>
   <span class="sub">Grupo 11 · handover LTE con predicción ML</span>
-  <nav class="pestanas"><a href="/">En vivo</a><a href="/predictor">Predictor</a><a href="/arquitectura" class="act">Arquitectura</a></nav>
+  <nav class="pestanas"><a href="/">En vivo</a><a href="/predictor">Predictor</a><a href="/arquitectura" class="act">Arquitectura</a><a href="/dashboard">Resultados</a></nav>
 </header>
 <main>
   <section class="card">
     <h2>Visión general</h2>
-    <p class="lead">Todo corre en una sola laptop (HP 15, Ryzen 5 5500U, 6 núcleos / 12 hilos, 7,1 GB, Ubuntu 22.04.5). La radio no sale al aire: srsRAN intercambia muestras I/Q por <b>ZeroMQ</b> y un broker de GNU Radio decide cuánto "escucha" el UE a cada celda. El servidor web lanza el banco real, lee sus logs en vivo y sella la predicción del modelo antes de que el UE se mueva.</p>
+    <p class="lead">Todo corre en una sola laptop (HP 15, Ryzen 5 5500U, 6 núcleos / 12 hilos, 7,1 GB, Ubuntu 22.04.5). La radio no sale al aire: srsRAN intercambia muestras I/Q por <b>ZeroMQ</b> y un broker de GNU Radio decide cuánto "escucha" el UE a cada celda. El servidor web lanza el banco real, lee sus logs en vivo y sella la predicción del modelo antes de que el UE se mueva. Encima va el <b>controlador MRO</b>: con el RRC medido y el modelo entrenado con reales + gemelo digital elige la configuración A3 de la siguiente corrida. Los resultados de todo quedan en <b>Resultados</b> (<code>/dashboard</code>).</p>
     <div class="diag">
-    <svg viewBox="0 0 1160 660" role="img" aria-label="Diagrama de arquitectura: navegador, servidor, modelo, orquestador, carga, banco srsRAN con broker ZeroMQ, dos eNB y Open5GS">
+    <svg viewBox="0 0 1160 660" role="img" aria-label="Diagrama de arquitectura: gemelo digital y drive test, modelos, navegador, servidor con controlador MRO, historial y dashboard, orquestador, carga, banco srsRAN con broker ZeroMQ, dos eNB y Open5GS">
       <defs>
         <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6474"/></marker>
         <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2F6FDB"/></marker>
@@ -72,7 +72,7 @@ ol.pasos{margin:0;padding-left:20px;display:grid;gap:6px}
       <!-- Navegador -->
       <rect x="380" y="14" width="400" height="66" rx="6" fill="#14213D"/>
       <text x="580" y="40" text-anchor="middle" class="t" style="fill:#fff">Navegador · http://localhost:8000</text>
-      <text x="580" y="62" text-anchor="middle" class="s" style="fill:#B9C6DE">En vivo · Predictor · Arquitectura · Replay ×1/×2/×4</text>
+      <text x="580" y="62" text-anchor="middle" class="s" style="fill:#B9C6DE">En vivo · Predictor · Arquitectura · Resultados · Replay</text>
 
       <line x1="560" y1="82" x2="560" y2="132" stroke="#2F6FDB" stroke-width="2" marker-end="url(#fa)"/>
       <line x1="600" y1="132" x2="600" y2="82" stroke="#2F6FDB" stroke-width="2" marker-end="url(#fa)"/>
@@ -90,20 +90,38 @@ ol.pasos{margin:0;padding-left:20px;display:grid;gap:6px}
       <!-- Entrenamiento -->
       <rect x="20" y="120" width="250" height="140" rx="6" fill="#FBE9DC" stroke="#D9772B"/>
       <text x="145" y="144" text-anchor="middle" class="grp" style="fill:#B5601F">Entrenamiento (offline)</text>
-      <text x="145" y="168" text-anchor="middle" class="s">318 corridas del banco en la VM</text>
-      <text x="145" y="186" text-anchor="middle" class="m">vm_datos/ → entrenar.py</text>
-      <text x="145" y="210" text-anchor="middle" class="t" style="font-size:14px">modelo_rf.joblib</text>
-      <text x="145" y="230" text-anchor="middle" class="m">RF 500 árboles · 5 features</text>
-      <text x="145" y="248" text-anchor="middle" class="m">CV 88,9 % · AUC 0,968</text>
+      <text x="145" y="166" text-anchor="middle" class="t" style="font-size:14px">modelo_rf.joblib · P(HO)</text>
+      <text x="145" y="184" text-anchor="middle" class="m">VM 318 · CV 88,9 % · AUC 0,968</text>
+      <text x="145" y="210" text-anchor="middle" class="t" style="font-size:14px">modelo_ml2_mro · P(correcto)</text>
+      <text x="145" y="228" text-anchor="middle" class="m">411 reales + gemelo (α 0,25)</text>
+      <text x="145" y="246" text-anchor="middle" class="m">clase MRO · ~/g11/ml2</text>
+      <!-- Gemelo digital + drive test -->
+      <rect x="20" y="14" width="330" height="80" rx="6" fill="#fff" stroke="#D9772B" stroke-width="1.6"/>
+      <text x="185" y="36" text-anchor="middle" class="t" style="font-size:14px">Gemelo digital + drive test</text>
+      <text x="185" y="56" text-anchor="middle" class="m">7 recorridos G-NetTrack → trazas reales</text>
+      <text x="185" y="74" text-anchor="middle" class="m">gemelo.py · acuerdo ¿HO? 95,1 % (345)</text>
+      <line x1="145" y1="96" x2="145" y2="117" stroke="#D9772B" stroke-width="2" marker-end="url(#fn)"/>
+      <text x="155" y="111" class="etin">32 200 sintéticas</text>
+
+      <!-- Controlador MRO -->
+      <rect x="820" y="14" width="320" height="86" rx="6" fill="#fff" stroke="#D9772B" stroke-width="2"/>
+      <text x="980" y="38" text-anchor="middle" class="t" style="font-size:14px">Controlador MRO · /controlador</text>
+      <text x="980" y="58" text-anchor="middle" class="m">mide: RRC de la última corrida</text>
+      <text x="980" y="74" text-anchor="middle" class="m">predice: ml2 en 32 configs lanzables</text>
+      <text x="980" y="90" text-anchor="middle" class="m">elige → rr.conf de la próxima corrida</text>
+      <line x1="860" y1="102" x2="812" y2="131" stroke="#D9772B" stroke-width="2" marker-end="url(#fn)"/>
+      <text x="872" y="124" class="etin">A3/hys/TTT</text>
       <line x1="272" y1="190" x2="326" y2="190" stroke="#D9772B" stroke-width="2" marker-end="url(#fn)"/>
       <text x="299" y="182" text-anchor="middle" class="etin">carga</text>
+      <text x="299" y="208" text-anchor="middle" class="etin">(2)</text>
 
       <!-- Historial -->
       <rect x="890" y="134" width="250" height="112" rx="6" fill="#fff" stroke="#DCE1EA"/>
       <text x="1015" y="160" text-anchor="middle" class="t" style="font-size:14px">Historial en disco</text>
-      <text x="1015" y="182" text-anchor="middle" class="m">runs/AAAAMMDD_HHMMSS/</text>
-      <text x="1015" y="202" text-anchor="middle" class="m">resumen.json · eventos.jsonl</text>
-      <text x="1015" y="222" text-anchor="middle" class="m">banco/*.log.gz</text>
+      <text x="1015" y="180" text-anchor="middle" class="m">runs/AAAAMMDD_HHMMSS/</text>
+      <text x="1015" y="197" text-anchor="middle" class="m">resumen.json · eventos.jsonl</text>
+      <text x="1015" y="214" text-anchor="middle" class="m">banco/*.log.gz</text>
+      <text x="1015" y="236" text-anchor="middle" class="eti">→ /dashboard (Resultados)</text>
       <line x1="832" y1="190" x2="886" y2="190" stroke="#5B6474" stroke-width="1.6" marker-end="url(#fl)"/>
 
       <!-- Carga -->
@@ -181,7 +199,7 @@ ol.pasos{margin:0;padding-left:20px;display:grid;gap:6px}
     </div>
     <div class="ley" style="margin-top:6px">
       <span><b style="background:#2F6FDB"></b>datos hacia la web (en vivo)</span>
-      <span><b style="background:#D9772B"></b>modelo y carga del terminal</span>
+      <span><b style="background:#D9772B"></b>modelos, gemelo, controlador y carga del terminal</span>
       <span><b style="background:#5B6474"></b>control e I/Q</span>
     </div>
   </section>
@@ -192,6 +210,31 @@ ol.pasos{margin:0;padding-left:20px;display:grid;gap:6px}
     <div class="tl" id="tl"></div>
     <div class="ley" style="margin-top:8px" id="tl-ley"></div>
   </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Controlador MRO (cierra el lazo)</h2>
+      <ol class="pasos">
+        <li><b>Mide</b>: toma el intervalo del RRC sellado en la última corrida válida con esa carga (<code>runs/*/resumen.json</code>).</li>
+        <li><b>Predice</b>: con <code>agente.py</code> y <code>modelo_ml2_mro.joblib</code> calcula P(handover correcto) para cada configuración que el banco puede lanzar (32; en el gemelo, 280).</li>
+        <li><b>Elige</b> la mejor y la muestra con su top 5 (botón "Controlador MRO" en En vivo, pestaña Controlador MRO en Resultados).</li>
+        <li><b>Aplica</b>: al lanzar, el servidor rehace la decisión, escribe <code>rr.conf</code> y la corrida queda con <code>origen = controlador</code>.</li>
+      </ol>
+      <p style="margin:12px 0 6px">Con carga media (RRC ≈ 24 ms) el default 3/0/480 da un TTT efectivo de ~11,6 s y no hay handover; el controlador elige 1/2/128 (mismo umbral de 3 dB, TTT efectivo ~3,1 s):</p>
+      <div class="formula">default 3/0/480 → 0/10 con HO · controlador 1/2/128 → 3/3 con HO (P sellada 76 %)</div>
+      <p class="lead" style="margin-top:8px">srsENB lee <code>rr.conf</code> solo al arrancar, así que el controlador decide entre corridas. En una red real aplicaría la configuración en caliente con RRCConnectionReconfiguration.</p>
+    </section>
+    <section class="card">
+      <h2>Gemelo digital y modelo ml2</h2>
+      <ol class="pasos">
+        <li>El <b>drive test</b> (7 recorridos G-NetTrack en Lima, 733 cambios de celda) da trazas reales de margen entre celdas.</li>
+        <li>El <b>gemelo</b> (<code>gemelo.py</code>) reproduce el banco en Python, incluido el retraso con que se mide la vecina bajo carga; acierta ¿habrá HO? en 95,1 % de 345 corridas reales con carga medida.</li>
+        <li>Con él se generan 32 200 corridas sintéticas (perfiles del banco y trazas del drive test) que se suman a las 411 reales con peso α = 0,25.</li>
+        <li>El modelo <b>ml2</b> predice la clase MRO (correcto / tardío / ping-pong…), no solo si hay HO: es lo que usa el controlador.</li>
+      </ol>
+      <p class="lead" style="margin-top:8px">Validado en srsRAN: 72 corridas (fase 4B) con controlador 56 % de HO correctos frente a 52 % la mejor fija y 37 % el default.</p>
+    </section>
+  </div>
 
   <div class="grid2">
     <section class="card">
@@ -217,9 +260,13 @@ ol.pasos{margin:0;padding-left:20px;display:grid;gap:6px}
           <tr><td>Broker</td><td>GNU Radio (grcc), mezcla las celdas con ganancias por XML-RPC</td><td><code>~/intra_enb.py</code></td></tr>
           <tr><td>Orquestador</td><td>configura A3, lanza el banco, aplica el perfil, extrae HO</td><td><code>~/sweep/orquestador.py</code></td></tr>
           <tr><td>Carga del UE</td><td>hilos a SCHED_OTHER + cgroup cpu.max (media 2/25 ms, alta 2/50 ms)</td><td><code>/usr/local/sbin/g11-ue-carga</code></td></tr>
-          <tr><td>Modelo</td><td>RandomForest sklearn 1.7.2, 318 corridas, CV 5×10</td><td><code>modelo_rf.joblib</code></td></tr>
-          <tr><td>Servidor</td><td>HTTP + SSE, predicción sellada, historial</td><td><code>servidor.py</code> · <code>g11-demo</code></td></tr>
-          <tr><td>Páginas</td><td>en vivo, predictor interactivo, arquitectura</td><td><code>static/</code></td></tr>
+          <tr><td>Modelo P(HO)</td><td>RandomForest sklearn 1.7.2, 318 corridas, CV 5×10</td><td><code>modelo_rf.joblib</code></td></tr>
+          <tr><td>Drive test</td><td>7 recorridos G-NetTrack curados, trazas de margen</td><td><code>~/g11/drivetest</code></td></tr>
+          <tr><td>Gemelo digital</td><td>simulador Python del banco, genera corridas sintéticas</td><td><code>~/g11/gemelo</code></td></tr>
+          <tr><td>Modelo ml2</td><td>RF con reales + gemelo, P(handover correcto) por clase MRO</td><td><code>~/g11/ml2/modelo_ml2_mro.joblib</code></td></tr>
+          <tr><td>Controlador MRO</td><td>features y política del agente, <code>decidir()</code> en el servidor</td><td><code>~/g11/agente/agente.py</code> · <code>/controlador</code></td></tr>
+          <tr><td>Servidor</td><td>HTTP + SSE, predicción sellada, controlador, historial, APIs</td><td><code>servidor.py</code> · <code>g11-demo</code></td></tr>
+          <tr><td>Páginas</td><td>en vivo, predictor interactivo, arquitectura, resultados (dashboard)</td><td><code>static/</code> · <code>/dashboard</code></td></tr>
         </tbody>
       </table>
     </section>

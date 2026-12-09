@@ -1,0 +1,7 @@
+# Reglas NOPASSWD para la web y los runners del banco (Grupo 11). Solo laboratorio.
+# Copiar con: sudo visudo -f /etc/sudoers.d/99-g11   (reemplazar USUARIO y RUTA_REPO)
+# Borrarlas al terminar el proyecto: sudo rm /etc/sudoers.d/99-g11
+USUARIO ALL=(root) NOPASSWD: /usr/bin/python3 RUTA_REPO/sweep/orquestador.py *, \
+    /usr/bin/pkill -9 -f srsue, /usr/bin/pkill -9 -f srsenb, /usr/bin/pkill -9 -f intra_enb.py
+USUARIO ALL=(root) NOPASSWD: /usr/local/sbin/g11-ue-carga
+USUARIO ALL=(root) NOPASSWD: /usr/bin/taskset, /usr/bin/cpupower frequency-set -u *

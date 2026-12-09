@@ -2,6 +2,9 @@
 """Grupo 11 · Ensayo de la demo: lanza una lista de corridas por la API del servidor y resume.
 
     python3 ensayo.py            (con servidor.py corriendo en :8000)
+
+Salida: ensayo_final.json (o ensayo_servicio.json / ensayo_tras_attach.json según el modo) junto a
+servidor.py, con una fila por corrida: configuración, P(HO) sellada, HO medidos y acierto.
 """
 import json
 import time

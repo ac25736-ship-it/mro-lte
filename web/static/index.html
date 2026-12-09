@@ -77,6 +77,15 @@ canvas{width:100%;display:block}
 #hist th{color:var(--suave);font-weight:400}
 .tasa{font-size:22px;font-weight:700;color:var(--marino)}
 .scroll{overflow:auto;min-height:0}
+button.ctrl{border-color:var(--naranja);color:var(--naranja);font-weight:700}
+#ctrl .linea{font-size:13px;margin:2px 0}
+#ctrl .linea b{font-family:var(--mono)}
+#ctrl-tab{font-size:12px;width:100%;border-collapse:collapse;margin:6px 0}
+#ctrl-tab td,#ctrl-tab th{padding:2px 3px;border-bottom:1px solid var(--linea);text-align:right;white-space:nowrap;font-family:var(--mono)}
+#ctrl-tab th{color:var(--suave);font-weight:400;font-family:var(--sans);line-height:1.1;vertical-align:bottom}
+#ctrl-tab td:first-child,#ctrl-tab th:first-child{text-align:left}
+#ctrl-tab tr.elegida td{background:#EAF1FD;color:var(--marino);font-weight:700}
+#ctrl-tab tr.dflt td{color:var(--gris);background:#F4F6FA}
 @media (max-width:1100px){main{grid-template-columns:1fr;height:auto}.grafico .lienzo{height:220px}}
 </style>
 </head>
@@ -84,7 +93,7 @@ canvas{width:100%;display:block}
 <header>
   <h1>Predictor de handover MRO · prueba en vivo</h1>
   <span class="sub">srsRAN 4G + ZeroMQ · S1 con Open5GS</span>
-  <nav class="pestanas"><a href="/" class="act">En vivo</a><a href="/predictor">Predictor</a><a href="/arquitectura">Arquitectura</a></nav>
+  <nav class="pestanas"><a href="/" class="act">En vivo</a><a href="/predictor">Predictor</a><a href="/arquitectura">Arquitectura</a><a href="/dashboard">Resultados</a></nav>
   <div class="der"><span id="hdr-modelo">modelo …</span><span id="hdr-sis">…</span><span id="hdr-reloj"></span></div>
 </header>
 <div id="banner"></div>
@@ -98,6 +107,7 @@ canvas{width:100%;display:block}
         <button data-p="3,0,480,media" title="3 dB · TTT 480 · carga media">Defecto · media</button>
         <button data-p="3,0,128,media" title="3 dB · TTT 128 · carga media">Política ML · media</button>
         <button data-p="1,0,128,ninguna" title="1 dB · TTT 128 · sin carga">Ping-pong</button>
+        <button class="ctrl" id="btn-ctrl" title="decide a3/hys/TTT con el RRC de la última corrida con la carga elegida">Controlador MRO</button>
       </div>
       <label>a3-Offset <select id="a3"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
       <label>Histéresis <select id="hys"><option selected>0</option><option>2</option></select></label>
@@ -107,6 +117,10 @@ canvas{width:100%;display:block}
       <button class="primario" id="lanzar">▶ Lanzar corrida real</button>
       <button class="peligro" id="cancelar" disabled>Cancelar</button>
       <div class="nota" id="msg"></div>
+    </div>
+    <div class="card" id="ctrl" style="display:none">
+      <h2>Decisión del controlador</h2>
+      <div id="ctrl-cuerpo"></div>
     </div>
     <div class="card">
       <h2>Fases</h2>
@@ -179,7 +193,7 @@ function esc(s){ return String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;
 // ---------------- formulario ----------------
 function umbral(){ const u = +$("#a3").value + +$("#hys").value; $("#umbral").textContent = u; return u; }
 ["#a3","#hys"].forEach(s => $(s).addEventListener("change", umbral));
-document.querySelectorAll(".presets button").forEach(b => b.addEventListener("click", () => {
+document.querySelectorAll(".presets button[data-p]").forEach(b => b.addEventListener("click", () => {
   const [a3,hys,ttt,carga] = b.dataset.p.split(",");
   $("#a3").value = a3; $("#hys").value = hys; $("#ttt").value = ttt; $("#carga").value = carga; umbral();
 }));
@@ -196,8 +210,56 @@ $("#cancelar").addEventListener("click", async () => {
   if(!confirm("¿Cancelar la corrida en curso?")) return;
   await fetch("/api/cancelar",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
 });
-function ocupado(si){ $("#lanzar").disabled = si || REPLAY; $("#cancelar").disabled = !si || REPLAY;
-  document.querySelectorAll(".presets button, select").forEach(e => e.disabled = si || REPLAY); }
+let OCUPADO = false;
+function ocupado(si){ OCUPADO = si; $("#lanzar").disabled = si || REPLAY; $("#cancelar").disabled = !si || REPLAY;
+  document.querySelectorAll(".presets button, select").forEach(e => e.disabled = si || REPLAY);
+  const b = $("#ctrl-lanzar"); if(b) b.disabled = si || REPLAY; }
+
+// ---------------- controlador MRO ----------------
+let CTRL = null;        // última decisión mostrada
+const coma = (x, d) => (+x).toFixed(d).replace(".", ",");
+function pintarCtrl(d, conBoton){
+  $("#ctrl").style.display = "block";
+  const hora = (d.run_origen_local || "").split(" ")[1] || "";
+  const fil = (f, cls, et) => `<tr class="${cls}"><td>${et}</td><td>${coma(f.a3_db,1)}</td><td>${coma(f.hys_db,1)}</td><td>${f.ttt_ms}</td><td>${coma(f.p_correcto*100,1)} %</td></tr>`;
+  const el = d.elegida;
+  const filas = d.top5.map((f,i) => fil(f, (f.a3_db===el.a3_db && f.hys_db===el.hys_db && f.ttt_ms===el.ttt_ms) ? "elegida" : "", i===0 ? "▶ 1" : String(i+1))).join("");
+  const m = d.mejor_280;
+  $("#ctrl-cuerpo").innerHTML = `
+    <div class="linea">RRC de la última corrida con carga ${esc(d.carga)}: <b>${coma(d.rrc_usado_ms,1)} ms</b> (corrida ${esc(d.run_origen)}, ${esc(hora)})</div>
+    <div class="nota">Contexto: escalones · velocidad media · régimen nativo · tabla del gemelo más cercana ${esc(d.contexto.ctx)}</div>
+    <table id="ctrl-tab"><thead><tr><th>#</th><th>a3<br>dB</th><th>hys<br>dB</th><th>TTT<br>ms</th><th>P<br>correcto</th></tr></thead>
+      <tbody>${filas}${fil(d.default_srsran, "dflt", "default")}</tbody></table>
+    <div class="linea">Elegida: <b>a3 ${coma(el.a3_db,1)} · hys ${coma(el.hys_db,1)} · TTT ${el.ttt_ms}</b> (umbral ${coma(el.umbral_db,1)} dB) · P(correcto) ${coma(el.p_correcto*100,1)} % vs ${coma(d.default_srsran.p_correcto*100,1)} % el default</div>
+    ${m && !m.lanzable ? `<div class="aviso">En su rejilla de 280 el agente prefiere a3 ${coma(m.a3_db,1)} / hys ${coma(m.hys_db,1)} / TTT ${m.ttt_ms} (${coma(m.p_correcto*100,1)} %), que el banco no puede lanzar: se elige entre las 32 lanzables.</div>` : ""}
+    <div class="nota">P(correcto) del modelo ml2 del agente (no es la P(HO) que se sella).</div>
+    <div class="nota">srsENB lee rr.conf solo al arrancar: el controlador decide entre corridas. En una red real se aplicaría con RRCConnectionReconfiguration.</div>
+    ${conBoton ? `<button class="primario" id="ctrl-lanzar">▶ Lanzar con esta configuración</button>` : ""}`;
+  const b = $("#ctrl-lanzar");
+  if(b){ b.disabled = OCUPADO || REPLAY; b.addEventListener("click", lanzarCtrl); }
+}
+$("#btn-ctrl").addEventListener("click", async () => {
+  const carga = $("#carga").value;
+  $("#ctrl").style.display = "block"; $("#ctrl-cuerpo").innerHTML = `<div class="nota">consultando al controlador (carga ${esc(carga)})…</div>`;
+  try{
+    const r = await fetch(`/controlador?carga=${encodeURIComponent(carga)}&vel=medio`);
+    const j = await r.json();
+    if(!r.ok){ CTRL = null; $("#ctrl-cuerpo").innerHTML = `<div class="aviso">⚠ ${esc(j.error)}</div>`; return; }
+    CTRL = j; pintarCtrl(j, true);
+  }catch(e){ $("#ctrl-cuerpo").innerHTML = `<div class="aviso">⚠ sin conexión con el servidor</div>`; }
+});
+async function lanzarCtrl(){
+  if(!CTRL) return;
+  const el = CTRL.elegida;
+  $("#a3").value = el.a3_db; $("#hys").value = el.hys_db; $("#ttt").value = el.ttt_ms; $("#carga").value = CTRL.carga; umbral();
+  $("#msg").textContent = "lanzando (controlador MRO)…";
+  const body = {a3_db:el.a3_db, hys_db:el.hys_db, ttt_ms:el.ttt_ms, carga:CTRL.carga, modo:"s1", controlador:{run_origen:CTRL.run_origen}};
+  try{
+    const r = await fetch("/api/corrida",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const j = await r.json();
+    $("#msg").textContent = r.ok ? `controlador MRO · escenario ${j.id} · ${j.escenario}` : "⚠ " + j.error;
+  }catch(e){ $("#msg").textContent = "⚠ sin conexión con el servidor"; }
+}
 
 // ---------------- paneles ----------------
 function pintarFases(){
@@ -317,6 +379,9 @@ function aplicar(ev){
     ["#c-a3","#c-inf","#c-vec","#c-ho"].forEach(s => $(s).textContent = "0");
     tick(`corrida ${ev.run} · escenario ${ev.id} ${ev.escenario} · carga ${ev.cfg.carga}`, "orq", 0);
     if(!ev.dominio) tick(`⚠ umbral ${ev.umbral_db} dB fuera del dominio del modelo (margen medido 5,46 dB)`, "err", 0);
+    if(ev.cfg.controlador){ CTRL = {...ev.cfg.controlador, carga: ev.cfg.carga}; pintarCtrl(CTRL, !REPLAY && !window.__EVS);
+      tick(`controlador MRO: RRC ${ev.cfg.controlador.rrc_usado_ms} ms de la corrida ${ev.cfg.controlador.run_origen}`, "orq", 0); }
+    else $("#ctrl").style.display = "none";
     if(!REPLAY) ocupado(true);
   }
   if(!S || ev.run !== S.run) return;
@@ -354,7 +419,7 @@ async function cargarHistorial(){
     const marca = r.estado !== "ok" ? "·" : (r.acierto === undefined ? "—" : r.acierto ? "✓" : "✗");
     const tr = document.createElement("tr");
     tr.innerHTML = `<td><a href="/replay?run=${r.run}" title="reproducir a velocidad real">${d.toLocaleTimeString("es-PE",{hour12:false,hour:"2-digit",minute:"2-digit"})}</a> <a href="/replay?run=${r.run}&vel=4" title="reproducir ×4" style="font-size:11px;color:var(--suave)">×4</a></td>
-      <td>${r.umbral_db}/${r.cfg.ttt_ms}</td><td>${r.cfg.carga}</td><td>${p}</td><td>${r.sellada&&r.sellada.rrc_ms?r.sellada.rrc_ms:"—"}</td>
+      <td>${r.umbral_db}/${r.cfg.ttt_ms}</td><td>${r.cfg.carga}${r.cfg.origen==="controlador"?' <b title="lanzada por el controlador MRO" style="color:var(--naranja)">MRO</b>':""}</td><td>${p}</td><td>${r.sellada&&r.sellada.rrc_ms?r.sellada.rrc_ms:"—"}</td>
       <td>${r.ho ?? "—"}</td><td style="color:${r.acierto?"var(--ok)":"var(--mal)"};font-weight:700">${marca}${r.califica?"":"*"}</td>`;
     tb.appendChild(tr);
   });
@@ -400,6 +465,9 @@ if(REPLAY){
   })();
 } else {
   estado(); setInterval(estado, 10000); cargarHistorial();
+  // /?ctrl=media: viene del dashboard (pestaña Controlador MRO) → muestra la decisión lista para lanzar
+  const ctrlQ = new URLSearchParams(location.search).get("ctrl");
+  if(["ninguna","media","alta"].includes(ctrlQ)){ $("#carga").value = ctrlQ; umbral(); $("#btn-ctrl").click(); history.replaceState(null, "", "/"); }
   const es = new EventSource("/api/stream");
   es.onmessage = m => aplicar(JSON.parse(m.data));
   es.onerror = () => { $("#hdr-sis").textContent = "reconectando…"; };

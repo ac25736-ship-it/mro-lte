@@ -1,0 +1,278 @@
+[
+  {
+    "run": "20261208_085809",
+    "cfg": {
+      "a3_db": 3.0,
+      "hys_db": 0.0,
+      "ttt_ms": 480,
+      "carga": "ninguna",
+      "modo": "s1",
+      "carga_desde": "inicio"
+    },
+    "umbral_db": 3.0,
+    "escenario": "a3-6_hys-0_ttt-480_medio_esc_s1",
+    "inicio_utc": "2026-12-08T08:58:09",
+    "inicio_local": "08/12/2026 03:58:09",
+    "sellada": {
+      "p": 0.9927,
+      "rrc_ms": 1.06,
+      "ttt_ef_s": 0.51,
+      "n_eval": 17732,
+      "sellada_utc": "2026-12-08T08:58:42.853",
+      "sellada_local": "03:58:42.853",
+      "ventana": [
+        "2026-12-08T08:58:24.263",
+        "2026-12-08T08:58:42.805"
+      ],
+      "avisos": [
+        "RRC 1.06 ms fuera del rango de entrenamiento (1.87–83.02 ms)"
+      ],
+      "dominio": true
+    },
+    "cancelada": false,
+    "ram_min_mb": 2090,
+    "temp_max_c": 79.75,
+    "duracion_total_s": 165.7,
+    "estado": "ok",
+    "ho": 1,
+    "ho_ue": 1,
+    "s1": "1/1",
+    "duracion_s": 161,
+    "rrc_final_ms": 1.06,
+    "rrc_mov_ms": 1.06,
+    "hubo_ho": 1,
+    "ttt_ef_final_s": 0.51,
+    "contadores": {
+      "a3_cumplida": 522,
+      "a3_eval": 127645,
+      "informes": 1,
+      "vecinas": 649,
+      "ho_ue": 1
+    },
+    "clase_mro": "correcto",
+    "prediccion": 1,
+    "acierto": 1,
+    "califica": true,
+    "preset": "Banco limpio"
+  },
+  {
+    "run": "20261208_090104",
+    "cfg": {
+      "a3_db": 3.0,
+      "hys_db": 0.0,
+      "ttt_ms": 480,
+      "carga": "alta",
+      "modo": "s1",
+      "carga_desde": "inicio"
+    },
+    "umbral_db": 3.0,
+    "escenario": "a3-6_hys-0_ttt-480_medio_esc_s1",
+    "inicio_utc": "2026-12-08T09:01:04",
+    "inicio_local": "08/12/2026 04:01:04",
+    "sellada": {
+      "p": 0.0727,
+      "rrc_ms": 49.6,
+      "ttt_ef_s": 23.81,
+      "n_eval": 397,
+      "sellada_utc": "2026-12-08T09:03:09.680",
+      "sellada_local": "04:03:09.680",
+      "ventana": [
+        "2026-12-08T09:02:51.095",
+        "2026-12-08T09:03:09.545"
+      ],
+      "avisos": [],
+      "dominio": true
+    },
+    "cancelada": false,
+    "ram_min_mb": 2004,
+    "temp_max_c": 50.625,
+    "duracion_total_s": 255.9,
+    "estado": "ok",
+    "ho": 0,
+    "ho_ue": 0,
+    "s1": "0/0",
+    "duracion_s": 253,
+    "rrc_final_ms": 49.01,
+    "rrc_mov_ms": 49.5,
+    "hubo_ho": 0,
+    "ttt_ef_final_s": 23.52,
+    "contadores": {
+      "a3_cumplida": 146,
+      "a3_eval": 3609,
+      "informes": 0,
+      "vecinas": 25,
+      "ho_ue": 0
+    },
+    "clase_mro": "tardío: A3 cumplida 146 veces, 0 informes",
+    "prediccion": 0,
+    "acierto": 1,
+    "califica": true,
+    "preset": "UE cargado"
+  },
+  {
+    "run": "20261208_090529",
+    "cfg": {
+      "a3_db": 3.0,
+      "hys_db": 0.0,
+      "ttt_ms": 480,
+      "carga": "media",
+      "modo": "s1",
+      "carga_desde": "calentamiento"
+    },
+    "umbral_db": 3.0,
+    "escenario": "a3-6_hys-0_ttt-480_medio_esc_s1",
+    "inicio_utc": "2026-12-08T09:05:29",
+    "inicio_local": "08/12/2026 04:05:29",
+    "sellada": {
+      "p": 0.2679,
+      "rrc_ms": 24.18,
+      "ttt_ef_s": 11.61,
+      "n_eval": 757,
+      "sellada_utc": "2026-12-08T09:06:04.003",
+      "sellada_local": "04:06:04.003",
+      "ventana": [
+        "2026-12-08T09:05:48.987",
+        "2026-12-08T09:06:03.887"
+      ],
+      "avisos": [],
+      "dominio": true
+    },
+    "cancelada": false,
+    "ram_min_mb": 2086,
+    "temp_max_c": 57.375,
+    "duracion_total_s": 164.8,
+    "estado": "ok",
+    "ho": 0,
+    "ho_ue": 0,
+    "s1": "0/0",
+    "duracion_s": 162,
+    "rrc_final_ms": 24.39,
+    "rrc_mov_ms": 24.39,
+    "rrc_orq_ms": 1.79,
+    "hubo_ho": 0,
+    "ttt_ef_final_s": 11.71,
+    "contadores": {
+      "a3_cumplida": 1219,
+      "a3_eval": 9264,
+      "informes": 0,
+      "vecinas": 56,
+      "ho_ue": 0
+    },
+    "clase_mro": "tardío: A3 cumplida 1219 veces, 0 informes",
+    "prediccion": 0,
+    "acierto": 1,
+    "califica": true,
+    "preset": "Defecto · media"
+  },
+  {
+    "run": "20261208_090821",
+    "cfg": {
+      "a3_db": 3.0,
+      "hys_db": 0.0,
+      "ttt_ms": 128,
+      "carga": "media",
+      "modo": "s1",
+      "carga_desde": "calentamiento"
+    },
+    "umbral_db": 3.0,
+    "escenario": "a3-6_hys-0_ttt-128_medio_esc_s1",
+    "inicio_utc": "2026-12-08T09:08:21",
+    "inicio_local": "08/12/2026 04:08:21",
+    "sellada": {
+      "p": 0.7617,
+      "rrc_ms": 24.49,
+      "ttt_ef_s": 3.13,
+      "n_eval": 656,
+      "sellada_utc": "2026-12-08T09:08:56.172",
+      "sellada_local": "04:08:56.172",
+      "ventana": [
+        "2026-12-08T09:08:41.156",
+        "2026-12-08T09:08:56.033"
+      ],
+      "avisos": [],
+      "dominio": true
+    },
+    "cancelada": false,
+    "ram_min_mb": 2077,
+    "temp_max_c": 56.0,
+    "duracion_total_s": 164.8,
+    "estado": "ok",
+    "ho": 1,
+    "ho_ue": 1,
+    "s1": "1/1",
+    "duracion_s": 162,
+    "rrc_final_ms": 24.76,
+    "rrc_mov_ms": 24.76,
+    "rrc_orq_ms": 2.33,
+    "hubo_ho": 1,
+    "ttt_ef_final_s": 3.17,
+    "contadores": {
+      "a3_cumplida": 320,
+      "a3_eval": 8306,
+      "informes": 1,
+      "vecinas": 49,
+      "ho_ue": 1
+    },
+    "clase_mro": "correcto",
+    "prediccion": 1,
+    "acierto": 1,
+    "califica": true,
+    "preset": "Política ML · media"
+  },
+  {
+    "run": "20261208_091113",
+    "cfg": {
+      "a3_db": 1.0,
+      "hys_db": 0.0,
+      "ttt_ms": 128,
+      "carga": "ninguna",
+      "modo": "s1",
+      "carga_desde": "inicio"
+    },
+    "umbral_db": 1.0,
+    "escenario": "a3-2_hys-0_ttt-128_medio_esc_s1",
+    "inicio_utc": "2026-12-08T09:11:13",
+    "inicio_local": "08/12/2026 04:11:13",
+    "sellada": {
+      "p": 0.9956,
+      "rrc_ms": 1.06,
+      "ttt_ef_s": 0.14,
+      "n_eval": 17893,
+      "sellada_utc": "2026-12-08T09:11:47.645",
+      "sellada_local": "04:11:47.645",
+      "ventana": [
+        "2026-12-08T09:11:29.040",
+        "2026-12-08T09:11:47.604"
+      ],
+      "avisos": [
+        "RRC 1.06 ms fuera del rango de entrenamiento (1.87–83.02 ms)"
+      ],
+      "dominio": true
+    },
+    "cancelada": false,
+    "ram_min_mb": 2033,
+    "temp_max_c": 88.375,
+    "duracion_total_s": 165.7,
+    "estado": "ok",
+    "ho": 8,
+    "ho_ue": 8,
+    "s1": "8/8",
+    "duracion_s": 161,
+    "rrc_final_ms": 1.06,
+    "rrc_mov_ms": 1.06,
+    "hubo_ho": 1,
+    "ttt_ef_final_s": 0.14,
+    "contadores": {
+      "a3_cumplida": 1286,
+      "a3_eval": 128605,
+      "informes": 8,
+      "vecinas": 656,
+      "ho_ue": 8
+    },
+    "clase_mro": "ping-pong",
+    "prediccion": 1,
+    "acierto": 1,
+    "califica": true,
+    "preset": "Ping-pong"
+  }
+]

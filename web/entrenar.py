@@ -8,7 +8,7 @@ Reproduce armar_dataset.py y la sección 15 del documento técnico:
   - Random Forest 500 árboles, min_samples_leaf=3, random_state=0
   - cross-validation RepeatedStratifiedKFold 5 × 10
 
-    python3 entrenar.py [CARPETA_DATOS]     (por defecto ~/g11/vm_datos/g11)
+    python3 entrenar.py [CARPETA_DATOS]     (por defecto data/vm del repo)
 
 Escribe modelo_rf.joblib y modelo_meta.json junto a este script.
 """
@@ -26,7 +26,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import RepeatedStratifiedKFold, cross_validate
 
 AQUI = Path(__file__).resolve().parent
-D = Path(sys.argv[1] if len(sys.argv) > 1 else Path.home() / "g11" / "vm_datos" / "g11").expanduser()
+D = Path(sys.argv[1] if len(sys.argv) > 1 else AQUI.parent / "data" / "vm").expanduser()
 FEATURES = ["umbral_db", "log2_ttt", "vel", "escalones", "periodo_rrc_ms"]
 MARGEN_MEDIDO_DB = 5.46
 ESPERADO = {"accuracy": 0.890, "auc": 0.968}      # §15.7 del documento

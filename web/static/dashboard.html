@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultados · demo handover G11</title>
+<style>
+:root{
+  --navy:#14213D;--blue:#2F6FDB;--orange:#D9772B;--teal:#1F9E89;--violet:#8A5CC2;--grey:#8C96A8;
+  --ok:#2E7D4F;--warn:#F2C49B;--late:#D9772B;--fail:#7A2E2E;
+  --bg:#F4F6FA;--card:#ffffff;--line:#E1E6EF;--ink:#1B2333;--muted:#5D6880;--pale:#EEF1F6;--bluep:#E3ECFB;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Carlito,Calibri,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{background:var(--navy);color:#fff;padding:18px 28px 0}
+header .kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9FB3D9}
+header h1{font-family:Cambria,Georgia,serif;font-size:24px;margin:4px 0 2px}
+header p{margin:0 0 12px;color:#C9D4EA;font-size:13px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{background:transparent;border:0;color:#C9D4EA;padding:10px 16px;font:inherit;font-size:14px;cursor:pointer;border-radius:8px 8px 0 0}
+nav button:hover{color:#fff;background:#1F2F55}
+nav button.on{background:var(--bg);color:var(--navy);font-weight:600}
+main{padding:22px 28px 40px;max-width:1440px;margin:0 auto}
+section{display:none}section.on{display:block}
+.lead{color:var(--muted);margin:0 0 16px;max-width:980px;line-height:1.45}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g32{grid-template-columns:3fr 2fr}.g23{grid-template-columns:2fr 3fr}
+@media(max-width:1000px){.g2,.g3,.g4,.g32,.g23{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 2px;font-size:15px;color:var(--navy)}
+.card .sub{margin:0 0 10px;color:var(--muted);font-size:12.5px}
+.ev{margin-top:8px;font-size:11.5px;color:var(--muted);font-family:Consolas,monospace}
+.ev:before{content:"evidencia · "}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile .n{font-family:Cambria,Georgia,serif;font-size:30px;font-weight:700;color:var(--blue);line-height:1.1}
+.tile .l{color:var(--ink);font-size:13px;margin-top:4px}
+.tile .s{color:var(--muted);font-size:11.5px;margin-top:4px}
+.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.flow .st{flex:1;min-width:160px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.flow .st:hover{border-color:var(--blue)}
+.flow .st b{display:block;color:var(--navy);margin-bottom:4px}
+.flow .st span{color:var(--muted);font-size:12.5px}
+.flow .ar{align-self:center;color:var(--grey);font-size:20px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:14px}
+.ctl label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:4px}
+select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:130px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:6px 12px;font:inherit;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--navy);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:var(--navy);color:#fff;text-align:left;padding:7px 8px;font-weight:600;position:sticky;top:0}
+td{padding:6px 8px;border-bottom:1px solid var(--line)}
+tr:hover td{background:var(--pale)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.chip{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;white-space:nowrap}
+.c-correcto{background:#DDEFE3;color:#1E5A37}.c-incompleto{background:#FBE8D6;color:#7A4A1E}.c-tardío,.c-sin{background:#F6D9C4;color:#8A3E0E}.c-ping-pong{background:#E8E0F5;color:#4A2F7A}.c-fallido{background:#F0D6D6;color:#7A2E2E}
+.hm{display:grid;gap:2px;font-size:12px}
+.hm .h{color:var(--muted);text-align:center;padding:3px 0}
+.hm .rh{color:var(--muted);text-align:right;padding-right:6px;align-self:center}
+.hm .c{height:34px;border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-variant-numeric:tabular-nums;position:relative;outline-offset:-2px}
+.hm .c.sel{outline:3px solid var(--orange)}
+.hm .c i{position:absolute;top:1px;right:3px;font-style:normal;font-size:10px;font-weight:700}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+#tt{position:fixed;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 4px 16px rgba(20,33,61,.15);border-radius:8px;padding:8px 10px;font-size:12.5px;display:none;z-index:9;max-width:280px}
+.bar{display:flex;height:22px;border-radius:5px;overflow:hidden;gap:2px;background:#fff}
+.bar div{height:100%}
+.pol{display:grid;grid-template-columns:130px 1fr 48px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.pol .t{height:14px;background:var(--pale);border-radius:4px;overflow:hidden}.pol .t div{height:100%;border-radius:0 4px 4px 0}
+.note{background:var(--bluep);border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.45;margin-top:12px}
+.warnnote{background:#FBEFE3}
+canvas{max-width:100%}
+.big{font-family:Cambria,Georgia,serif;font-size:26px;font-weight:700;color:var(--navy)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">Comunicaciones Móviles 2026-II · Grupo 11 · UNMSM FIEE</div>
+  <h1>Optimización del handover LTE con ML · resultados interactivos</h1>
+  <p>Gemelo digital → modelo (reales + gemelo) → controlador MRO → validación en srsRAN 4G. Todo medido por cable o emulado; nada transmitido al aire.</p>
+  <nav id="nav"></nav>
+</header>
+<main>
+
+<section id="s-res">
+  <p class="lead">Cada bloque de la cadena alimenta al siguiente. Haz clic en una etapa para ver su detalle. Todas las cifras salen de los archivos del paquete de evidencia (ruta al pie de cada gráfico).</p>
+  <div class="flow" id="flow"></div>
+  <div class="grid g4" style="margin-top:16px" id="tiles"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>La regla física que lo explica todo</h3><p class="sub">TTT efectivo = TTT × intervalo con que el RRC evalúa la medida</p>
+      <canvas id="c-ttt" height="200"></canvas>
+      <div class="note">Con el UE sin carga el RRC evalúa cada ~1 ms y un TTT de 480 ms dura 0,5 s. Con carga media (~24 ms) el mismo TTT dura ~11,5 s y con carga alta (~49 ms) ~23,5 s: la condición A3 se cumple, pero el informe nunca sale. Por eso con carga conviene un TTT corto.</div>
+    </div>
+    <div class="card"><h3>Lo que pesa en la predicción</h3><p class="sub">Importancia de cada feature en el Random Forest final (¿hubo handover?)</p>
+      <canvas id="c-imp" height="200"></canvas><div class="ev">3_ml2_reentrenamiento/modelo_ml2_meta.json</div></div>
+  </div>
+</section>
+
+<section id="s-gem">
+  <p class="lead">El gemelo digital reproduce el banco srsRAN (TTT efectivo, ruido de medida, retraso de la vecina con carga) en 10–50 ms por corrida. Se validó contra corridas reales antes de usarlo para generar 32 200 corridas sintéticas.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Acuerdo gemelo vs banco real, por fuente</h3><p class="sub">¿Coinciden en si hubo handover? · n = corridas reales</p><canvas id="c-val" height="240"></canvas>
+      <div class="ev">2_gemelo/resultados/resumen_validacion.json</div></div>
+    <div class="card"><h3>Con carga, el UE ve la vecina tarde</h3><p class="sub">Retraso medido de la vecina (s) en 92 corridas del banco, por nivel de carga</p><canvas id="c-lag" height="240"></canvas>
+      <div class="ev">2_gemelo/resultados/retraso_medidas.csv</div></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px" id="gem-tiles"></div>
+</section>
+
+<section id="s-ml">
+  <p class="lead">Cuatro modelos, cada uno con una tarea. El final (ml2) entrena con las 411 corridas reales más las 32 200 del gemelo con peso α. La prueba dura: dejar una fuente completa fuera del entrenamiento y predecirla.</p>
+  <div class="card" style="margin-bottom:16px"><h3>Los modelos de ML del proyecto</h3><p class="sub">Todos son Random Forest de scikit-learn 1.7.2 (500 árboles, min_samples_leaf = 3), salvo el árbol que encontró la regla</p>
+    <div class="scroll" style="max-height:none"><table id="ml-models"></table></div><div class="ev">demo_vivo/modelo_meta.json · 3_ml2_reentrenamiento/modelo_ml2_meta.json · final_ml2.py · 4_controlador_mro/agente.py</div></div>
+  <div class="grid g2">
+    <div class="card"><h3>Fuente que el modelo nunca vio</h3><p class="sub">Acierto en ¿hubo handover? al dejar cada fuente fuera</p><canvas id="c-dff" height="240"></canvas><div class="ev">3_ml2_reentrenamiento/resultados/deja_fuente_fuera.csv</div></div>
+    <div class="card"><h3>¿Cuánto peso darle al gemelo?</h3><p class="sub">Acierto medio en fuentes VM dejadas fuera según α</p><canvas id="c-alfa" height="240"></canvas><div class="ev">3_ml2_reentrenamiento/resultados/pesos_gemelo.csv</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Matriz de confusión · clase MRO (α = 0,25)</h3><p class="sub">Filas: clase real · columnas: predicha · % por fila (pasa el mouse para ver n)</p><div id="cm"></div><div class="ev">3_ml2_reentrenamiento/resultados/mro_confusion_alfa025.csv</div></div>
+    <div class="card"><h3>Métricas del modelo</h3><p class="sub">Validación cruzada por grupos sobre datos reales</p><div class="grid g2" id="ml-tiles"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Todos los experimentos de entrenamiento</h3><p class="sub">Validación cruzada por grupos (25 folds); E2 y E6 "solo gemelo" se prueban una vez sobre datos reales</p>
+    <div class="scroll"><table id="ml-exp"></table></div><div class="ev">3_ml2_reentrenamiento/resultados/experimentos.csv</div></div>
+</section>
+
+<section id="s-exp">
+  <p class="lead">Explorador del gemelo: elige un escenario y mira qué configuración (A3 offset, hysteresis, TTT) acierta. Cada celda es la probabilidad de un handover correcto según el gemelo. Marcas: <b>D</b> default srsRAN (3/0/480) · <b>F</b> mejor fija (1/2/128) · <b>C</b> lo que eligió el controlador. Haz clic en una celda para ver el desglose.</p>
+  <div class="ctl">
+    <label>Escenario<select id="x-esc"></select></label>
+    <label>Carga (intervalo RRC)<select id="x-rrc"></select></label>
+    <label>Banco<select id="x-reg"></select></label>
+    <label>Hysteresis (dB)<span class="seg" id="x-hys"></span></label>
+  </div>
+  <div class="grid g32">
+    <div class="card"><h3 id="x-title">P(correcto) · A3 offset × TTT</h3><p class="sub" id="x-sub"></p><div id="x-hm"></div>
+      <div class="legend"><span><i style="background:#F3F6FB;border:1px solid #ddd"></i>0 %</span><span><i style="background:#A9C3EE"></i>50 %</span><span><i style="background:#1F4FA8"></i>100 %</span></div>
+      <div class="ev">4_controlador_mro/datos/tabla_gemelo.csv (150 contextos × 280 configuraciones)</div></div>
+    <div>
+      <div class="card"><h3>Configuración elegida</h3><p class="sub" id="x-cfg"></p><div class="bar" id="x-bar"></div>
+        <div class="legend" id="x-barleg"></div></div>
+      <div class="card" style="margin-top:16px"><h3>Las 4 políticas en este escenario</h3><p class="sub">P(correcto) según el gemelo</p><div id="x-pol"></div>
+        <div class="note" id="x-note"></div><div class="ev">4_controlador_mro/resultados/agente.csv</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="s-ctl">
+  <p class="lead">El controlador MRO cierra el lazo: mide la carga (intervalo del RRC), el modelo predice P(correcto) para 280 configuraciones y aplica la mejor. srsENB no reconfigura en caliente, así que decide entre corridas (en una red real sería un RRCConnectionReconfiguration).</p>
+  <div class="grid g2">
+    <div class="card"><h3>En el gemelo: P(correcto) según la carga</h3><p class="sub">150 contextos · media por intervalo del RRC</p><canvas id="c-rrc" height="250"></canvas><div class="ev">4_controlador_mro/resultados/resumen_agente.json</div></div>
+    <div class="card"><h3>En el gemelo: por tipo de movimiento</h3><p class="sub">P(correcto) media por perfil</p><canvas id="c-grp" height="250"></canvas><div class="ev">4_controlador_mro/resultados/resumen_agente.json</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>En srsRAN real (fase 4B): 27 contextos × 3 políticas</h3><p class="sub">Cada celda es una corrida real del banco. Pasa el mouse para ver configuración, handovers y P(correcto) predicha.</p>
+    <div class="ctl"><span class="seg" id="f-carga"><button data-c="ninguna">Sin carga</button><button data-c="media" class="on">Carga media (~24 ms)</button><button data-c="alta">Carga alta (~49 ms)</button><button data-c="todas">Todas</button></span></div>
+    <div class="grid g32"><div id="f-hm"></div><div><div id="f-sum"></div></div></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>correcto</span><span><i style="background:var(--warn)"></i>incompleto (vuelta tarde)</span><span><i style="background:var(--late)"></i>tardío (sin handover)</span></div>
+    <div class="ev">6_srsran_controlador_fase4b/resultados/politicas.csv · comparacion.csv · runs/</div></div>
+  <div class="card" style="margin-top:16px"><h3>srsRAN con trazas de movimiento reales (fase 4)</h3><p class="sub">El gemelo predijo la clase de cada corrida real</p><div class="scroll"><table id="f4-tab"></table></div><div class="ev">5_srsran_trazas_fase4/resultados/comparacion.csv</div></div>
+</section>
+
+<section id="s-demo">
+  <p class="lead">Historial de corridas de la demo en vivo: la predicción se sella antes de que el UE empiece a moverse, y luego se compara con lo que pasó en el banco.</p>
+  <div class="grid g4" id="demo-tiles"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>P(handover) sellada vs lo que pasó</h3><p class="sub">Cada punto es una corrida · eje x: intervalo del RRC medido al sellar</p><canvas id="c-demo" height="250"></canvas></div>
+    <div class="card"><h3>Default vs controlador con carga media</h3><p class="sub">Corridas reales del banco nativo con carga media</p><canvas id="c-demo2" height="250"></canvas></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Todas las corridas</h3>
+    <div class="ctl"><label>Carga<select id="h-carga"></select></label><label>Origen<select id="h-org"></select></label></div>
+    <div class="scroll"><table id="h-tab"></table></div><div class="ev">demo_vivo/historial_corridas.csv · runs_nuevas/*/resumen.json</div></div>
+</section>
+
+</main>
+<footer>Grupo 11 · Johan Huaman Mallqui · Alex Cordova Mejia · Daniel Ocaña Quispe · srsRAN 4G bef8680 + ZeroMQ + Open5GS 2.8 · diciembre 2026</footer>
+<div id="tt"></div>
+<script src="/static/vendor/chart.umd.js"></script>
+<script src="/static/dashboard/datos.js"></script>
+<script src="/static/dashboard/app.js"></script>
+<script src="/static/dashboard/vivo.js"></script>
+</body>
+</html>
