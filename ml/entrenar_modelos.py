@@ -1,4 +1,16 @@
-"""Grupo 11 · ¿Habrá handover? Seis modelos de scikit-learn, con y sin la carga del terminal."""
+"""Grupo 11 · ¿Habrá handover? Seis modelos de scikit-learn, con y sin la carga del terminal.
+
+Entrada: corridas_todas.csv (por defecto data/corridas_todas.csv; lo genera armar_dataset.py).
+Salida:  tabla por consola con accuracy y AUC medios de una validación cruzada
+         RepeatedStratifiedKFold 5 × 10 (50 evaluaciones) para cada modelo y conjunto de features.
+         Con "config + carga RRC" el Random Forest da 89,0 % / AUC 0,968 sobre 318 corridas.
+
+Uso:
+    python3 ml/entrenar_modelos.py [corridas_todas.csv]          (~40 s)
+"""
+import sys
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import RepeatedStratifiedKFold, cross_validate
@@ -10,8 +22,10 @@ from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 
-df = pd.read_csv("corridas_todas.csv")
+REPO = Path(__file__).resolve().parent.parent
+df = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else REPO / "data" / "corridas_todas.csv")
 df = df[df.umbral_db < 5.46]                       # solo donde el margen medido (5,46 dB) alcanza
+# (con umbral >= 5,46 dB el HO es imposible en el banco: etiquetas triviales que inflarían el acierto)
 df["log2_ttt"] = np.log2(df.ttt_ms)
 df["vel"] = df.velocidad.map({"lento": 0, "medio": 1, "rapido": 2})
 df["escalones"] = (df.perfil == "escalones").astype(int)
