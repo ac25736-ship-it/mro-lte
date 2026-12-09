@@ -1,0 +1,10 @@
+vec=0 f=none | con carga medida (p90 o nativo): n=345 acuerdo=0.916 TOTAL {'n': 411, 'acuerdo_hubo_ho': 0.898, 'ho_exacto': 0.835, 'err_abs_ho': 0.358} 
+vec=0 f=0.85 | con carga medida (p90 o nativo): n=345 acuerdo=0.922 TOTAL {'n': 411, 'acuerdo_hubo_ho': 0.903, 'ho_exacto': 0.847, 'err_abs_ho': 0.342} 
+vec=50 f=none | con carga medida (p90 o nativo): n=345 acuerdo=0.925 TOTAL {'n': 411, 'acuerdo_hubo_ho': 0.9, 'ho_exacto': 0.835, 'err_abs_ho': 0.353} 
+vec=50 f=0.85 | con carga medida (p90 o nativo): n=345 acuerdo=0.928 TOTAL {'n': 411, 'acuerdo_hubo_ho': 0.903, 'ho_exacto': 0.839, 'err_abs_ho': 0.347} 
+vec=100 f=none | con carga medida (p90 o nativo): n=345 acuerdo=0.939 TOTAL {'n': 411, 'acuerdo_hubo_ho': 0.915, 'ho_exacto': 0.847, 'err_abs_ho': 0.343} 
+vec=100 f=0.85 | con carga medida (p90 o nativo): n=345 acuerdo=0.933 TOTAL {'n': 411, 'acuerdo_hubo_ho': 0.91, 'ho_exacto': 0.844, 'err_abs_ho': 0.341} 
+vec=170 f=none | con carga medida (p90 o nativo): n=345 acuerdo=0.948 TOTAL {'n': 411, 'acuerdo_hubo_ho': 0.915, 'ho_exacto': 0.844, 'err_abs_ho': 0.346} 
+vec=170 f=0.85 | con carga medida (p90 o nativo): n=345 acuerdo=0.928 TOTAL {'n': 411, 'acuerdo_hubo_ho': 0.898, 'ho_exacto': 0.825, 'err_abs_ho': 0.367} 
+vec=250 f=none | con carga medida (p90 o nativo): n=345 acuerdo=0.945 TOTAL {'n': 411, 'acuerdo_hubo_ho': 0.91, 'ho_exacto': 0.844, 'err_abs_ho': 0.385} 
+vec=250 f=0.85 | con carga medida (p90 o nativo): n=345 acuerdo=0.916 TOTAL {'n': 411, 'acuerdo_hubo_ho': 0.881, 'ho_exacto': 0.82, 'err_abs_ho': 0.418} 
