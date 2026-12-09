@@ -8,6 +8,19 @@
 # Title: Intra Handover Flowgraph
 # GNU Radio version: 3.10.1.1
 
+"""Broker del banco G11 (generado por GNU Radio Companion desde handover_broker.grc; si se regenera con
+grcc hay que volver a agregar este docstring).
+
+Mezcla las dos celdas para el UE y reparte el uplink:
+    DL:  ZMQ REQ tcp://localhost:2101 (celda/eNB 1) × cell_gain0  +  tcp://localhost:2201 (celda/eNB 2) × cell_gain1
+         → ZMQ REP tcp://*:2000 (srsUE rx)
+    UL:  ZMQ REQ tcp://localhost:2001 (srsUE tx) → ZMQ REP tcp://*:2100 y tcp://*:2200 (rx de cada celda)
+cell_gain0 / cell_gain1 se cambian en vivo por XML-RPC (http://localhost:8080, set_cell_gain0/1): bajar una y
+subir la otra emula que el usuario camina de una celda a la otra. samp_rate = 5,76 MHz (25 PRB).
+
+Uso: lo lanza sweep/orquestador.py con `xvfb-run -a python3 intra_enb.py` (sin ventana).
+"""
+
 from packaging.version import Version as StrictVersion
 
 if __name__ == '__main__':
