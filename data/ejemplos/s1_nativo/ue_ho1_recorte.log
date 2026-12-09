@@ -1,0 +1,1514 @@
+2026-11-07T03:52:27.200356 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.200357 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.200358 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.79, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.200358 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.201320 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.201321 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.201322 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.79, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.201323 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.202384 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.202385 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.202386 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.79, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.202387 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.203460 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.203462 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.203463 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.79, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.203464 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.204427 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.204429 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=1, rsrp=55.55 dBm, cfo=+1.4 Hz
+2026-11-07T03:52:27.204433 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.204434 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.204435 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.204436 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.205504 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.205506 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.205507 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.205508 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.206579 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.206580 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.206581 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.206581 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.207554 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.207556 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.207557 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.207558 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.208625 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.208626 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.208627 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.208628 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.209697 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.209698 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.209699 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.209700 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.210670 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.210672 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.210673 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.210673 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.211754 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.211755 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.211756 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.211757 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.212723 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.212724 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.212724 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.212725 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.213798 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.213800 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.213801 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.213802 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.214868 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.214869 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.214870 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.214871 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.215938 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.215939 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.215941 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.215941 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.216901 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.216902 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.216903 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.216904 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.217976 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.217977 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.217978 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.217979 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.218955 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.218956 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.218957 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.218958 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.220025 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.220027 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.220028 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.220029 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.221110 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.221112 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.221112 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.221113 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.221236 [PHY0   ] [I] [ 3196] PUCCH: cc=0, tti_tx=3200, rnti=0x46, f=2, n_pucch=0, cqi=4 (cc=0)
+2026-11-07T03:52:27.222180 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.222182 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.222183 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.222184 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.223158 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.223159 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.223160 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.223161 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.224234 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.224236 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.224237 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.224238 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.225317 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.225319 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=1, rsrp=55.59 dBm, cfo=+2.5 Hz
+2026-11-07T03:52:27.225322 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.225323 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.225324 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.225325 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.226287 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.226289 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.226290 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.226291 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.227358 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.227359 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.227360 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.227361 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.228434 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.228436 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.228437 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.228438 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.229404 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.229405 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.229406 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.229406 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.230478 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.230480 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.230481 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.230482 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.231545 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.231546 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.231547 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.231547 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.232613 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.232614 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.232615 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.232616 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.233579 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.233580 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.233581 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.233582 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.234660 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.234661 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.234662 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.234663 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.235741 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.235742 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.235743 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.235744 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.236701 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.236703 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.236704 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.236705 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.237766 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.237767 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.237768 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.237769 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.238833 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.238834 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.238835 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.238836 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.239800 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.239801 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.239802 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.239803 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.240867 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.240869 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.240870 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.240871 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.241935 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.241936 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.241937 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.241938 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.243003 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.243005 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.243006 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.243007 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.243973 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.243975 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.243976 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.243977 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.245048 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.245050 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.245051 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.245052 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.246118 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.246120 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=1, rsrp=55.71 dBm, cfo=+1.5 Hz
+2026-11-07T03:52:27.246123 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.246124 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.246125 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.246126 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.247086 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.247088 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.247089 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.247089 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.248156 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.248158 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.248159 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.248160 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.249226 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.249227 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.249228 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.249229 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.250292 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.250294 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.250295 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.250295 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.251356 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.251358 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.251358 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.251359 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.252324 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.252325 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.252326 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.252327 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.253397 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.253398 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.253399 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.253400 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.254363 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.254364 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.254365 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.254365 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.255441 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.255443 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.255444 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.255445 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.256512 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.256513 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.256514 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.256515 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.257587 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.257589 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.257590 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.257591 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.258553 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.258555 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.258555 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.258556 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.259625 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.259626 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.259627 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.259628 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.260588 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.260590 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.260591 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.260591 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.261656 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.261658 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.261659 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.261660 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.262727 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.262729 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.262730 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.262730 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.262868 [PHY0   ] [I] [ 3236] PUCCH: cc=0, tti_tx=3240, rnti=0x46, f=2, n_pucch=0, cqi=4 (cc=0)
+2026-11-07T03:52:27.263792 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.263794 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.263795 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.263796 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.264760 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.264762 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.264762 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.264763 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.265835 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.265837 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.265838 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.67, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.265839 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.266905 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.266907 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=1, rsrp=55.58 dBm, cfo=+1.4 Hz
+2026-11-07T03:52:27.266911 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.266911 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.266913 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.266913 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.267881 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.267883 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.267884 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.267884 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.268960 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.268961 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.268962 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.268962 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.269942 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.269943 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.269944 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.269945 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.271011 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.271012 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.271014 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.271014 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.272085 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.272087 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.272088 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.272088 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.273056 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.273057 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.273058 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.273059 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.274132 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.274134 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.274135 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.274136 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.275205 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.275206 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.275207 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.275208 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.276181 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.276183 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.276184 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.276186 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.277259 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.277261 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.277262 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.277263 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.278335 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.278337 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.278339 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.278340 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.279307 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.279308 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.279310 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.279310 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.279316 [RRC    ] [I] MEAS:  Generate report MeasId=1, Pcell rsrp=55.625259 rsrq=-8.235362
+2026-11-07T03:52:27.279317 [RRC    ] [D] MEAS: Generate EUTRA report
+2026-11-07T03:52:27.279318 [RRC    ] [I] MEAS:  Adding to report neighbour=0, pci=2, earfcn=3350, rsrp=+57.3, rsrq=-3.2
+2026-11-07T03:52:27.279340 [RRC    ] [D] SRB1 - Tx measurementReport (8 B)
+    0000: 08 10 61 5c 00 09 e1 84
+2026-11-07T03:52:27.279340 [RRC    ] [D] Content:
+[
+  {
+    "UL-DCCH-Message": {
+      "message": {
+        "c1": {
+          "measurementReport": {
+            "criticalExtensions": {
+              "c1": {
+                "measurementReport-r8": {
+                  "measResults": {
+                    "measId": 1,
+                    "measResultPCell": {
+                      "rsrpResult": 97,
+                      "rsrqResult": 23
+                    },
+                    "measResultNeighCells": {
+                      "measResultListEUTRA": [
+                        {
+                          "physCellId": 2,
+                          "measResult": {
+                            "rsrpResult": 97,
+                            "rsrqResult": 33
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]
+2026-11-07T03:52:27.280326 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.280328 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.280329 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.280330 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.281396 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.281397 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.281398 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.281399 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.282469 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.282471 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.282472 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.282473 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.283436 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.283437 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.283438 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.283439 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.284507 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.284509 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.284510 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.284511 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.284657 [PHY1   ] [I] [ 3257] PUCCH: cc=0, tti_tx=3261, rnti=0x46, f=1, n_pucch=0, sr=yes
+2026-11-07T03:52:27.285574 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.285576 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.285577 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.285578 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.286545 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.286547 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.286548 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.63, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.286549 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.287612 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.287615 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=1, rsrp=55.57 dBm, cfo=+1.5 Hz
+2026-11-07T03:52:27.287618 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.287620 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.287621 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.287622 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.288701 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.288703 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.288704 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.288705 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.289687 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.289688 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.289689 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.289690 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.290774 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.290777 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.290779 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.290780 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.291769 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.291772 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.291774 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.291775 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.292862 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.292864 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.292866 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.292867 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.293069 [PHY1   ] [I] [ 3265] PDCCH: cc=0, f=0, cce= 8, L=0, riv=202, mcs=22, rv=0, ndi=0, f_h=n/a, cqi=no, tpc_pusch=1, dmrs_cs=0, snr=10.1 dB
+2026-11-07T03:52:27.293213 [PHY1   ] [I] [ 3265] PUSCH: cc=0, tti_tx=3269, rnti=0x46, rb=(2,10), nof_re=1296, tbs=517, mod=4, rv=0
+2026-11-07T03:52:27.293848 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.293850 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.293852 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.293853 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.294925 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.294927 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.294929 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.294931 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.296011 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.296014 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.296016 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.296017 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.297156 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.297161 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.297163 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.297165 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.298276 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.298282 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.298287 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.298289 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.299372 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.299374 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.299375 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.299376 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.300343 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.300345 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.300346 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.300347 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.301416 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.301418 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.301419 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.301420 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.301560 [PHY1   ] [I] [ 3273] PHICH: hi=1, corr=1.2, I_lowest=2, n_dmrs=0, I_phich=0
+2026-11-07T03:52:27.302546 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.302551 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.302554 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.302556 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.302793 [PHY0   ] [I] [ 3274] PDCCH: cc=0, f=1, cce= 0, L=1, rbg=0x1000, pid=0, mcs={1}, ndi={0}, tpc_pucch=1, snr=20.7 dB
+2026-11-07T03:52:27.302866 [PHY0   ] [I] [ 3274] PDSCH: cc=0, rnti=0x46, nof_prb=2, nof_re=276, tbs={7}, mod={2}, rv={0}, crc={OK}, it=1.0, snr=20.7 dB
+2026-11-07T03:52:27.303035 [PHY0   ] [I] [ 3274] PUCCH: cc=0, tti_tx=3278, rnti=0x46, f=1a, n_pucch=12, ack=1
+2026-11-07T03:52:27.303793 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.303802 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.303809 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.303815 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.304804 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.304806 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.304809 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.304811 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.305010 [PHY0   ] [I] [ 3276] PUCCH: cc=0, tti_tx=3280, rnti=0x46, f=2, n_pucch=0, cqi=4 (cc=0)
+2026-11-07T03:52:27.305937 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.305940 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.305943 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.305945 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.306921 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.306924 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.306925 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.306926 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.308002 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.308005 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.308007 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.60, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.308008 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.309118 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.309123 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=1, rsrp=55.23 dBm, cfo=+2.2 Hz
+2026-11-07T03:52:27.309133 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.309137 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.309140 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.41, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.309142 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.310146 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.310151 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, earfcn=3350
+2026-11-07T03:52:27.310153 [RRC    ] [D] MEAS:  eventId=eventA3, pci=2, Ms=55.41, hyst=0.00, Thresh=0.00, enter_condition=1, exit_condition=0
+2026-11-07T03:52:27.310156 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.310396 [PHY1   ] [I] [ 3281] PDCCH: cc=0, f=1, cce= 0, L=1, rbg=0x1c00, pid=1, mcs={5}, ndi={1}, tpc_pucch=1, snr=20.6 dB
+2026-11-07T03:52:27.310461 [PHY1   ] [I] [ 3281] PDSCH: cc=0, rnti=0x46, nof_prb=6, nof_re=828, tbs={63}, mod={2}, rv={0}, crc={OK}, it=1.0, snr=20.6 dB
+2026-11-07T03:52:27.310539 [RRC    ] [D] RX PDU, LCID: 1
+2026-11-07T03:52:27.310658 [PHY1   ] [I] [ 3281] PUCCH: cc=0, tti_tx=3285, rnti=0x46, f=1a, n_pucch=12, ack=1
+2026-11-07T03:52:27.310778 [RRC    ] [D] SRB1 - Rx rrcConnectionReconfiguration (49 B)
+    0000: 20 1b 10 00 00 04 06 8b 02 00 00 5e 00 16 00 46
+    0010: 6e 8c e1 bf 64 31 e0 01 00 00 08 01 82 99 45 ab
+2026-11-07T03:52:27.310787 [RRC    ] [D] Content:
+[
+  {
+    "DL-DCCH-Message": {
+      "message": {
+        "c1": {
+          "rrcConnectionReconfiguration": {
+            "rrc-TransactionIdentifier": 0,
+            "criticalExtensions": {
+              "c1": {
+                "rrcConnectionReconfiguration-r8": {
+                  "measConfig": {
+                    "measObjectToAddModList": [
+                      {
+                        "measObjectId": 1,
+                        "measObject": {
+                          "measObjectEUTRA": {
+                            "carrierFreq": 3350,
+                            "allowedMeasBandwidth": "mbw6",
+                            "presenceAntennaPort1": false,
+                            "neighCellConfig": "01",
+                            "cellsToAddModList": [
+                              {
+                                "cellIndex": 1,
+                                "physCellId": 1,
+                                "cellIndividualOffset": "dB0"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "mobilityControlInfo": {
+                    "targetPhysCellId": 2,
+                    "t304": "ms2000",
+                    "newUE-Identity": "0000000001000110",
+                    "radioResourceConfigCommon": {
+                      "rach-ConfigCommon": {
+                        "preambleInfo": {
+                          "numberOfRA-Preambles": "n52"
+                        },
+                        "powerRampingParameters": {
+                          "powerRampingStep": "dB6",
+                          "preambleInitialReceivedTargetPower": "dBm-104"
+                        },
+                        "ra-SupervisionInfo": {
+                          "preambleTransMax": "n10",
+                          "ra-ResponseWindowSize": "sf10",
+                          "mac-ContentionResolutionTimer": "sf64"
+                        },
+                        "maxHARQ-Msg3Tx": 4
+                      },
+                      "prach-Config": {
+                        "rootSequenceIndex": 268
+                      },
+                      "pdsch-ConfigCommon": {
+                        "referenceSignalPower": 0,
+                        "p-b": 0
+                      },
+                      "pusch-ConfigCommon": {
+                        "pusch-ConfigBasic": {
+                          "n-SB": 1,
+                          "hoppingMode": "interSubFrame",
+                          "pusch-HoppingOffset": 2,
+                          "enable64QAM": false
+                        },
+                        "ul-ReferenceSignalsPUSCH": {
+                          "groupHoppingEnabled": false,
+                          "groupAssignmentPUSCH": 0,
+                          "sequenceHoppingEnabled": false,
+                          "cyclicShift": 0
+                        }
+                      },
+                      "pucch-ConfigCommon": {
+                        "deltaPUCCH-Shift": "ds1",
+                        "nRB-CQI": 1,
+                        "nCS-AN": 0,
+                        "n1PUCCH-AN": 12
+                      },
+                      "soundingRS-UL-ConfigCommon": {
+                      },
+                      "uplinkPowerControlCommon": {
+                        "p0-NominalPUSCH": -85,
+                        "alpha": "al07",
+                        "p0-NominalPUCCH": -107,
+                        "deltaFList-PUCCH": {
+                          "deltaF-PUCCH-Format1": "deltaF0",
+                          "deltaF-PUCCH-Format1b": "deltaF3",
+                          "deltaF-PUCCH-Format2": "deltaF1",
+                          "deltaF-PUCCH-Format2a": "deltaF2",
+                          "deltaF-PUCCH-Format2b": "deltaF2"
+                        },
+                        "deltaPreambleMsg3": 6
+                      },
+                      "p-Max": -30,
+                      "ul-CyclicPrefixLength": "len1"
+                    }
+                  },
+                  "radioResourceConfigDedicated": {
+                    "physicalConfigDedicated": {
+                      "pdsch-ConfigDedicated": {
+                        "p-a": "dB0"
+                      },
+                      "pucch-ConfigDedicated": {
+                        "ackNackRepetition": {
+                        }
+                      },
+                      "pusch-ConfigDedicated": {
+                        "betaOffset-ACK-Index": 6,
+                        "betaOffset-RI-Index": 6,
+                        "betaOffset-CQI-Index": 6
+                      },
+                      "uplinkPowerControlDedicated": {
+                        "p0-UE-PUSCH": 0,
+                        "deltaMCS-Enabled": "en0",
+                        "accumulationEnabled": true,
+                        "p0-UE-PUCCH": 0,
+                        "pSRS-Offset": 3
+                      },
+                      "cqi-ReportConfig": {
+                        "nomPDSCH-RS-EPRE-Offset": 0,
+                        "cqi-ReportPeriodic": {
+                          "setup": {
+                            "cqi-PUCCH-ResourceIndex": 0,
+                            "cqi-pmi-ConfigIndex": 37,
+                            "cqi-FormatIndicatorPeriodic": {
+                            },
+                            "simultaneousAckNackAndCQI": true
+                          }
+                        }
+                      },
+                      "antennaInfo": {
+                        "explicitValue": {
+                          "transmissionMode": "tm1",
+                          "ue-TransmitAntennaSelection": {
+                          }
+                        }
+                      },
+                      "schedulingRequestConfig": {
+                        "setup": {
+                          "sr-PUCCH-ResourceIndex": 0,
+                          "sr-ConfigIndex": 16,
+                          "dsr-TransMax": "n64"
+                        }
+                      }
+                    }
+                  },
+                  "securityConfigHO": {
+                    "handoverType": {
+                      "intraLTE": {
+                        "securityAlgorithmConfig": {
+                          "cipheringAlgorithm": "eea0",
+                          "integrityProtAlgorithm": "eia2"
+                        },
+                        "keyChangeIndicator": false,
+                        "nextHopChainingCount": 2
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]
+2026-11-07T03:52:27.310852 [RRC    ] [I] Proc "Handover" - Starting...
+2026-11-07T03:52:27.310917 [RRC    ] [I] Proc "Handover" - Received HO command to target PCell=2
+2026-11-07T03:52:27.310997 [RRC    ] [I] Setting serving cell {cell_id: 0x0, pci: 2, dl_earfcn: 3350, rsrp=+57.3, cfo=-0.3}, nof_neighbours=0
+2026-11-07T03:52:27.311002 [RRC    ] [I] Adding neighbour cell {cell_id: 0x19b01, pci: 1, dl_earfcn: 3350, rsrp=+55.4, cfo=+2.2}, nof_neighbours=1
+2026-11-07T03:52:27.311008 [RRC    ] [D] Neighbours: [{cell_id: 0x19b01, pci: 1, dl_earfcn: 3350, rsrp=+55.4, cfo=+2.2}]
+2026-11-07T03:52:27.311009 [RRC    ] [I] Proc "Handover" - Starting cell selection of target cell PCI=2 EARFCN=3350
+2026-11-07T03:52:27.311013 [RRC    ] [I] FSM "phy_controller" - transition detected - in_sync_st -> selecting_cell (cause: cell_sel_cmd)
+2026-11-07T03:52:27.311014 [RRC    ] [I] FSM "selecting_cell" - Starting for pci=2, earfcn=3350
+2026-11-07T03:52:27.311018 [PHY    ] [I] [ 3281] Cell Select: Going to IDLE
+2026-11-07T03:52:27.311034 [RRC    ] [I] Setting default PHY config dedicated
+2026-11-07T03:52:27.311036 [PHY    ] [I] [ 3281] Setting configuration
+2026-11-07T03:52:27.311059 [PHY    ] [I] [ 3281] Setting new PHY configuration cc_idx=0...
+2026-11-07T03:52:27.311065 [PHY    ] [I] [ 3281] PRACH: cell.id=2, configIdx=3, rootSequence=204, zeroCorrelationConfig=5, freqOffset=4
+2026-11-07T03:52:27.311230 [PHY    ] [I] [ 3282] Finished setting new PRACH configuration.
+2026-11-07T03:52:27.311280 [RRC    ] [I] Applying MAC/PHY config common
+2026-11-07T03:52:27.311283 [RRC    ] [I] Set RACH ConfigCommon: NofPreambles=52, ResponseWindow=10, ContentionResolutionTimer=64 ms
+2026-11-07T03:52:27.311284 [RRC    ] [I] Set PUSCH ConfigCommon: P0_pusch=0.000000, DMRS cs=0, delta_ss=0, N_sb=1
+2026-11-07T03:52:27.311285 [RRC    ] [I] Set PUCCH ConfigCommon: DeltaShift=1, CyclicShift=0, N1=0, NRB=1
+2026-11-07T03:52:27.311286 [RRC    ] [I] Set PRACH ConfigCommon: SeqIdx=268, HS=no, FreqOffset=4, ZC=5, ConfigIndex=3
+2026-11-07T03:52:27.311287 [RRC    ] [I] Applying PHY config dedicated
+2026-11-07T03:52:27.311288 [RRC    ] [I] Setting PHY config for cc_idx=0
+2026-11-07T03:52:27.311289 [PHY    ] [I] [ 3282] Setting configuration
+2026-11-07T03:52:27.311291 [RRC    ] [I] Applying MAC config dedicated
+2026-11-07T03:52:27.311295 [RRC    ] [I] Proc "Handover" - Changed Ciphering to EEA0 and Integrity to 128-EIA2
+2026-11-07T03:52:27.311296 [PHY    ] [I] [ 3282] Setting new PHY configuration cc_idx=0...
+2026-11-07T03:52:27.311297 [PHY    ] [I] [ 3282] PRACH: cell.id=2, configIdx=3, rootSequence=268, zeroCorrelationConfig=5, freqOffset=4
+2026-11-07T03:52:27.311314 [PHY    ] [I] [ 3282] Finished setting new PRACH configuration.
+2026-11-07T03:52:27.311319 [RRC    ] [I] MEAS:  Actions upon handover and reestablishment, src_earfcn=3350, dst_earfcn=3350
+2026-11-07T03:52:27.311320 [RRC    ] [D] MEAS:  measId before HO
+2026-11-07T03:52:27.311320 [RRC    ] [D] MEAS:    measId=1, measObjectId=1
+2026-11-07T03:52:27.311320 [RRC    ] [D] MEAS:  measId after HO
+2026-11-07T03:52:27.311321 [RRC    ] [D] MEAS:    measId=1, measObjectId=1
+2026-11-07T03:52:27.311462 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.311466 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.311468 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.311469 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.311530 [PHY    ] [I] [ 3282] Resetting PHY...
+2026-11-07T03:52:27.311531 [PHY    ] [I] [ 3282] PHY:   Set TA base: n_ta: 0, ta_usec: 0.0
+2026-11-07T03:52:27.312494 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.312498 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.312501 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.312502 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.313482 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.313486 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.313488 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.313490 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.314392 [PHY    ] [I] [ 3284] SYNC:  Setting sampling rate 5.76 MHz
+2026-11-07T03:52:27.314462 [RRC    ] [D] Preparing RRC Connection Reconfig Complete
+2026-11-07T03:52:27.314488 [RRC    ] [D] SRB1 - Tx rrcConnectionReconfigurationComplete (2 B)
+    0000: 10 00
+2026-11-07T03:52:27.314491 [RRC    ] [D] Content:
+[
+  {
+    "UL-DCCH-Message": {
+      "message": {
+        "c1": {
+          "rrcConnectionReconfigurationComplete": {
+            "rrc-TransactionIdentifier": 0,
+            "criticalExtensions": {
+              "rrcConnectionReconfigurationComplete-r8": {
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]
+2026-11-07T03:52:27.314513 [RRC    ] [I] Proc "Handover" - Finished HO configuration. Waiting PHY to synchronize with target cell
+2026-11-07T03:52:27.314522 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.314524 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.314526 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.314527 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.315484 [PHY    ] [I] [ 3286] PHY:   Set TA base: n_ta: 0, ta_usec: 0.0
+2026-11-07T03:52:27.315496 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.315497 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.315499 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.315501 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.315665 [PHY    ] [I] [ 3286] SYNC:  Waiting for PSS while trying to decode MIB (0/100)
+2026-11-07T03:52:27.316809 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.316815 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.316819 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.316821 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.316960 [PHY    ] [I] [ 3287] SYNC:  Waiting for PSS while trying to decode MIB (1/100)
+2026-11-07T03:52:27.318174 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.318182 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.318185 [PHY    ] [I] [ 3288] SYNC:  Waiting for PSS while trying to decode MIB (2/100)
+2026-11-07T03:52:27.318188 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.318193 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.319278 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.319281 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.319282 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.319283 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.319333 [PHY    ] [I] [ 3289] SYNC:  Waiting for PSS while trying to decode MIB (3/100)
+2026-11-07T03:52:27.320449 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.320450 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.320451 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.320452 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.321445 [PHY    ] [I] [ 3290] SYNC:  Waiting for PSS while trying to decode MIB (4/100)
+2026-11-07T03:52:27.321509 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.321510 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.321510 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.321511 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.322573 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.322575 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.322576 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.322577 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.323537 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.323539 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.323540 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.323541 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.324598 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.324599 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.324600 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.324600 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.325653 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.325654 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.325655 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.325655 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.326708 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.326709 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.326709 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.326710 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.327769 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.327770 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.327771 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.327772 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.328725 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.328726 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.328727 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.328728 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.329785 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.329786 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.329787 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.329787 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.330848 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.330851 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.330852 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.330853 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.330950 [PHY    ] [I] [ 3299] SYNC:  DONE, SNR=15.4 dB, TTI=3300, sfn_offset=2
+2026-11-07T03:52:27.330986 [PHY    ] [I] [ 3299] Cell Select: SFN synchronized. CAMPING...
+2026-11-07T03:52:27.331071 [RRC    ] [I] FSM "selecting_cell" - transition detected - wait_csel_res -> wait_in_sync (cause: cell_sel_res)
+2026-11-07T03:52:27.331074 [RRC    ] [I] FSM "selecting_cell" - transition detected - wait_in_sync -> in_sync_st (cause: in_sync_ev)
+2026-11-07T03:52:27.331080 [RRC    ] [I] FSM "selecting_cell" - Cell {pci=2, dl_earfcn=3350} successfully selected
+2026-11-07T03:52:27.332029 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.332030 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.332031 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.332031 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.333084 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.333085 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.333086 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.333087 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.334166 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.334168 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.334169 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.334170 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.335229 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.335230 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.335231 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.335233 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.336297 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.336298 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.336299 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.336301 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.337358 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.337360 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.337360 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.337362 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.338570 [PHY    ] [I] [ 3307] PRACH: Transmitted preamble=48, tti_tx=3311, CFO=0.00 KHz, nof_sf=1, target_power=-104.0 dBm
+2026-11-07T03:52:27.338713 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.338717 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.338718 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.338720 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.339709 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.339713 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.339714 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.339717 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.340786 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.340789 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.340790 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.340791 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.341856 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.341857 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.341858 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.341859 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.342919 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.342920 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.342921 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.342922 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.343990 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.343994 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.343995 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.343997 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.345063 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.345065 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.345065 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.345066 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.346147 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.346151 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.346153 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.346154 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.347224 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.347226 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.347227 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.347228 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.348315 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.348318 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.348319 [PHY1   ] [I] [ 3316] PDCCH: cc=0, f=1A, cce= 0, L=2, riv=25, pid=0, mcs={1}, ndi={0}, tpc_pucch=0, snr=29.1 dB
+2026-11-07T03:52:27.348320 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.348321 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.348404 [PHY1   ] [I] [ 3316] PDSCH: cc=0, rnti=0x2, nof_prb=2, nof_re=252, tbs={11}, mod={2}, rv={0}, crc={OK}, it=1.0, snr=29.1 dB
+2026-11-07T03:52:27.348409 [PHY    ] [I] [ 3316] PHY:   Set TA RAR: ta_cmd: 0, n_ta: 0, ta_usec: 0.0
+2026-11-07T03:52:27.349292 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.349294 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.349296 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.349296 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.350372 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.350375 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.350376 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.350377 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.350544 [PHY1   ] [I] [ 3318] PUSCH: cc=0, tti_tx=3322, rnti=0x47, rb=(2,4), nof_re=432, tbs=7, mod=2, rv=0
+2026-11-07T03:52:27.351446 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.351448 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.351450 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=57.32, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.351451 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.352517 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.352521 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=2, rsrp=59.22 dBm, cfo=+0.7 Hz
+2026-11-07T03:52:27.352526 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.352528 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.352529 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.352530 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.353507 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.353510 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.353511 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.353512 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.354614 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.354620 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.354622 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.354626 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.355711 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.355715 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.355716 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.355718 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.356789 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.356791 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.356793 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.356794 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.357855 [PHY    ] [I] [ 3325] INTRA-LTE-3350: Found neighbour cell: PCI=001, RSRP= 54.6 dBm, RSRQ= -6.3, peak_idx=28800, CFO=+1.0Hz
+2026-11-07T03:52:27.357859 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.357861 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.357862 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.357864 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.358932 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.358934 [RRC    ] [I] MEAS:  New measurement neighbour cell: earfcn=3350, pci=1, rsrp=54.55 dBm, cfo=+1.0 Hz
+2026-11-07T03:52:27.358938 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.358939 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.358939 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.358940 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.358956 [PHY1   ] [I] [ 3326] PHICH: hi=1, corr=1.1, I_lowest=2, n_dmrs=0, I_phich=0
+2026-11-07T03:52:27.359896 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.359897 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.359898 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.359899 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.360045 [PHY0   ] [I] [ 3327] PDCCH: cc=0, f=0, cce= 0, L=0, riv=135, mcs=0, rv=0, ndi=1, f_h=n/a, cqi=no, tpc_pusch=1, dmrs_cs=0, snr=29.1 dB
+2026-11-07T03:52:27.360217 [PHY0   ] [I] [ 3327] PUSCH: cc=0, tti_tx=3331, rnti=0x46, rb=(10,15), nof_re=864, tbs=19, mod=2, rv=0
+2026-11-07T03:52:27.361024 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.361026 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.361027 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.361028 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.361030 [RRC    ] [I] Proc "Handover" - Random Access completed. Applying final configuration and finishing procedure
+2026-11-07T03:52:27.361034 [RRC    ] [I] MEAS:  Modified objectId=1, carrier_freq=3350, 1 cells, 0 excluded-listed cells
+2026-11-07T03:52:27.361035 [RRC    ] [D] MEAS:       cell idx=1, pci=1, q_offset=0
+2026-11-07T03:52:27.361036 [RRC    ] [D] MEAS:  Returning 1 active objects
+2026-11-07T03:52:27.361036 [RRC    ] [D] MEAS:      carrier_freq=3350, 1 cells
+2026-11-07T03:52:27.361041 [PHY    ] [I] [ 3328] INTRA-LTE-3350: Disabled neighbour cell search
+2026-11-07T03:52:27.361042 [RRC-NR ] [D] Stopping simulated measurements
+2026-11-07T03:52:27.361045 [RRC    ] [I] Applying MAC/PHY config dedicated on HO complete
+2026-11-07T03:52:27.361046 [RRC    ] [I] Applying PHY config dedicated
+2026-11-07T03:52:27.361049 [RRC    ] [I] Set cqi-PUCCH-ResourceIndex=0, cqi-pmi-ConfigIndex=37, cqi-FormatIndicatorPeriodic=0
+2026-11-07T03:52:27.361050 [RRC    ] [I] Set PHY config ded: SR-n_pucch=0, SR-ConfigIndex=16
+2026-11-07T03:52:27.361051 [RRC    ] [I] Setting PHY config for cc_idx=0
+2026-11-07T03:52:27.361052 [PHY    ] [I] [ 3328] Setting configuration
+2026-11-07T03:52:27.361062 [PHY    ] [I] [ 3328] INTRA-LTE-3350: Received list of 1 neighbour cells to measure
+2026-11-07T03:52:27.361063 [PHY    ] [I] [ 3328] Setting new PHY configuration cc_idx=0...
+2026-11-07T03:52:27.361063 [RRC    ] [I] Set MAC main config: harq-MaxReTX=4, bsr-TimerReTX=320, bsr-TimerPeriodic=20, SR enabled (dsr-TransMax=64)
+2026-11-07T03:52:27.361064 [RRC    ] [I] Set MAC PHR config: periodicPHR-Timer=50, prohibitPHR-Timer=0, dl-PathlossChange=3
+2026-11-07T03:52:27.361066 [RRC    ] [I] Proc "Handover" - HO to PCI=2, EARFCN=3350 successful
+2026-11-07T03:52:27.361089 [RRC    ] [D] MEAS:  Returning 1 active objects
+2026-11-07T03:52:27.361089 [RRC    ] [D] MEAS:      carrier_freq=3350, 1 cells
+2026-11-07T03:52:27.361091 [PHY    ] [I] [ 3328] INTRA-LTE-3350: Disabled neighbour cell search
+2026-11-07T03:52:27.361091 [RRC-NR ] [D] Stopping simulated measurements
+2026-11-07T03:52:27.361119 [PHY    ] [I] [ 3328] INTRA-LTE-3350: Received list of 1 neighbour cells to measure
+2026-11-07T03:52:27.362064 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.362065 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.362067 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.362068 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.363130 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.363132 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.363133 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.363134 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.364116 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.364118 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.364119 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.364120 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.365184 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.365187 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.365188 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.365189 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.366244 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.366245 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.366246 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.366246 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.367306 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.367307 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.367308 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.367309 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.368380 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.368381 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.368382 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.368383 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.368507 [PHY0   ] [I] [ 3335] PDCCH: cc=0, f=0, cce= 0, L=0, riv=2, mcs=8, rv=0, ndi=0, f_h=n/a, cqi=no, tpc_pusch=1, dmrs_cs=0, snr=29.2 dB
+2026-11-07T03:52:27.368513 [PHY0   ] [I] [ 3335] PHICH: hi=1, corr=0.9, I_lowest=10, n_dmrs=0, I_phich=0
+2026-11-07T03:52:27.368657 [PHY0   ] [I] [ 3335] PUSCH: cc=0, tti_tx=3339, rnti=0x46, rb=(2,2), nof_re=144, tbs=15, mod=2, rv=0
+2026-11-07T03:52:27.369358 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.369362 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.369364 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.369366 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.370446 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.370450 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.370451 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.370453 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.371524 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.371527 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.371529 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.27, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.371530 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.371662 [PHY1   ] [I] [ 3338] PDCCH: cc=0, f=1, cce= 0, L=1, rbg=0x1000, pid=0, mcs={4}, ndi={1}, tpc_pucch=1, snr=29.1 dB
+2026-11-07T03:52:27.371699 [PHY1   ] [I] [ 3338] PDSCH: cc=0, rnti=0x46, nof_prb=2, nof_re=276, tbs={15}, mod={2}, rv={0}, crc={OK}, it=1.0, snr=29.1 dB
+2026-11-07T03:52:27.371781 [PHY1   ] [I] [ 3338] PUCCH: cc=0, tti_tx=3342, rnti=0x46, f=1a, n_pucch=12, ack=1
+2026-11-07T03:52:27.372620 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.372623 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=2, rsrp=59.26 dBm, cfo=+0.5 Hz
+2026-11-07T03:52:27.372626 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.372628 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.372629 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.372631 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.373724 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.373728 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.373730 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.373732 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.374693 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.374694 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.374695 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.374696 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.375766 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.375768 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.375770 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.375771 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.376855 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.376857 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.376858 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.376858 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.376907 [PHY0   ] [I] [ 3343] PDCCH: cc=0, f=0, cce= 0, L=0, riv=2, mcs=8, rv=0, ndi=1, f_h=n/a, cqi=no, tpc_pusch=1, dmrs_cs=0, snr=29.2 dB
+2026-11-07T03:52:27.376911 [PHY0   ] [I] [ 3343] PHICH: hi=1, corr=1.0, I_lowest=2, n_dmrs=0, I_phich=0
+2026-11-07T03:52:27.377016 [PHY0   ] [I] [ 3343] PUSCH: cc=0, tti_tx=3347, rnti=0x46, rb=(2,2), nof_re=144, tbs=15, mod=2, rv=0
+2026-11-07T03:52:27.377820 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.377822 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.377823 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.377824 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.378890 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.378892 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.378892 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.378893 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.379957 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.379959 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.379961 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.379962 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.381025 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.381026 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.381027 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.381028 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.382138 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.382142 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.382147 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.382150 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.383132 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.383134 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.383135 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.383136 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.384125 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.384127 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.384129 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.384131 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.385200 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.385202 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.385203 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.385204 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.385250 [PHY0   ] [I] [ 3351] PHICH: hi=1, corr=1.0, I_lowest=2, n_dmrs=0, I_phich=0
+2026-11-07T03:52:27.386286 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.386288 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.386290 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.386291 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.387356 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.387358 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.387359 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.387360 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.388328 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.388330 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.388332 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.388333 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.389410 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.389412 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.389414 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.389415 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.390478 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.390480 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.390481 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.390482 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.390631 [PHY1   ] [I] [ 3356] PUCCH: cc=0, tti_tx=3360, rnti=0x46, f=2, n_pucch=0, cqi=8 (cc=0)
+2026-11-07T03:52:27.391550 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.391552 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.391553 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.391554 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.392630 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.392632 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.392634 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.392636 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.392677 [PHY    ] [I] [ 3358] INTRA-LTE-3350: Found neighbour cell: PCI=001, RSRP= 54.6 dBm, RSRQ= -6.7, peak_idx= 5760, CFO=+4.4Hz
+2026-11-07T03:52:27.393599 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.393604 [RRC    ] [I] MEAS:  New measurement neighbour cell: earfcn=3350, pci=1, rsrp=54.59 dBm, cfo=+4.4 Hz
+2026-11-07T03:52:27.393611 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.393613 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.393615 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=58.77, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.393616 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.394681 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.394684 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=2, rsrp=59.28 dBm, cfo=-0.2 Hz
+2026-11-07T03:52:27.394689 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.394691 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.394693 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.394703 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.395784 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.395787 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.395788 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.395789 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.396775 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.396778 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.396780 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.396781 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.397857 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.397858 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.397860 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.397861 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.398939 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.398941 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.398942 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.398943 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.399921 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.399923 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.399924 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.399925 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.400992 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.400995 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.400998 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.400999 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.401994 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.401995 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.401997 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.401997 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.403074 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.403077 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.403079 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.403080 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.404152 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.404154 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.404154 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.404155 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.405124 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.405126 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.405127 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.405129 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.406185 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.406186 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.406187 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.406188 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.407253 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.407255 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.407256 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.407257 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.408324 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.408326 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.408328 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.408329 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.409285 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.409286 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.409287 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.409288 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.410351 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.410353 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.410355 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.410356 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.411427 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.411430 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.411432 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.411433 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.412402 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.412403 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.412404 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.412405 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.413472 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.413473 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.413475 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.413475 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.414551 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.414553 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.414554 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.02, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.414555 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.415627 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.415630 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=2, rsrp=59.28 dBm, cfo=-0.6 Hz
+2026-11-07T03:52:27.415635 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.415637 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.415639 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.415640 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.416716 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.416720 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.416722 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.416724 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.417704 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.417705 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.417708 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.417708 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.418809 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.418813 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.418817 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.418818 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.419911 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.419915 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.419918 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.419920 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.420994 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.420995 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.420997 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.420998 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.421955 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.421956 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.421958 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.421958 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.423031 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.423033 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.423035 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.423036 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.424111 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.424113 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.424115 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.424116 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.425179 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.425180 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.425182 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.425182 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.426250 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.426254 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.426254 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.426255 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.427219 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.427220 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.427222 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.427222 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.428287 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.428289 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.428291 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.428292 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.429372 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.429375 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.429377 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.429377 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.430333 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.430335 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.430336 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.430336 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.431403 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.431405 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.431407 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.431408 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.432465 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.432467 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.432468 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.432469 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.432625 [PHY1   ] [I] [ 3396] PUCCH: cc=0, tti_tx=3400, rnti=0x46, f=2, n_pucch=0, cqi=8 (cc=0)
+2026-11-07T03:52:27.433562 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.433564 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.433567 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.433568 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.434567 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.434568 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.434569 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.15, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.434570 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.435654 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.435657 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=2, rsrp=59.31 dBm, cfo=+1.0 Hz
+2026-11-07T03:52:27.435664 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.435667 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.435670 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.435671 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.436659 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.436663 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.436665 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.436667 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.437774 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.437777 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.437780 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.437781 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.438883 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.438886 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.438889 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.438891 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.439864 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.439866 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.439867 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.439868 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.440928 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.440930 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.440931 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.440932 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.441988 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.441989 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.441990 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.441990 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.443051 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.443052 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.443054 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.443055 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.444012 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.444013 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.444015 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.444016 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.445075 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.445077 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.445079 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.445080 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.446144 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.446145 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.446146 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.446147 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.447211 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.447213 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.447214 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.447215 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.448277 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.448279 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.448281 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.448282 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.449240 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.449241 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.449243 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.449244 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.450302 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.450304 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.450305 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.450306 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.451364 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.451365 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.451367 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.451368 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.452430 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.452433 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.452434 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.452435 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.453494 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.453495 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.453496 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.453498 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.454448 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.454450 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.454451 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.454452 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.455505 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.455507 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.455508 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.455508 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.456569 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.456571 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.456572 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.23, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.456573 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.457644 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.457648 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=2, rsrp=59.60 dBm, cfo=+1.2 Hz
+2026-11-07T03:52:27.457656 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.457658 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.457660 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.457661 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.458620 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.458622 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.458624 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.458625 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.459687 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.459689 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.459691 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.459693 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.460751 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.460753 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.460754 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.460755 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.461702 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.461703 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.461704 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.461704 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.462758 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.462759 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.462761 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.462761 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.463829 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.463831 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.463832 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.463833 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.464887 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.464888 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.464889 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.464889 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.465848 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.465849 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.465849 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.465850 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.466908 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.466909 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.466910 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.466910 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.467972 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.467974 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.467974 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.467975 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.469042 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.469044 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.469046 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.469047 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.470123 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.470126 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.470127 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.470128 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.471081 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.471082 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.471083 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.471083 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.472164 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.472167 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.472169 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.472170 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.473243 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.473245 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.473246 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.473247 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.474319 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.474322 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.474324 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.474325 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.474396 [PHY1   ] [I] [ 3436] PUCCH: cc=0, tti_tx=3440, rnti=0x46, f=2, n_pucch=0, cqi=8 (cc=0)
+2026-11-07T03:52:27.475283 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.475284 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.475286 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.475286 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.476369 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.476370 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.476371 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.476372 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.477440 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.477442 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.477444 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.42, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.477445 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.478530 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.478533 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=2, rsrp=59.75 dBm, cfo=+0.4 Hz
+2026-11-07T03:52:27.478540 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.478543 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.478546 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.478547 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.479502 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.479504 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.479505 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.479505 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.480569 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.480571 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.480572 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.480573 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.481636 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.481638 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.481639 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.481640 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.482592 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.482593 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.482594 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.482595 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.483653 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.483654 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.483656 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.483656 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.484719 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.484720 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.484721 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.484722 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.485777 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.485779 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.485780 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.485781 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.486842 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.486844 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.486846 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.486847 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.487911 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.487912 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.487913 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.487913 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.488977 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.488979 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.488981 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.488982 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.489940 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.489942 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.489943 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.489944 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.491004 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.491006 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.491007 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.491008 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.492066 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.492067 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.492068 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.492069 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.493143 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.493145 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.493146 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.493147 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.494110 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.494111 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.494112 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.494113 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.495171 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.495173 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.495174 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.495175 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.496228 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.496230 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.496231 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.496232 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.497297 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.497299 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.497301 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.497302 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.498254 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.498255 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.498256 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.58, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.498257 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.499316 [RRC    ] [D] MEAS:  Processing measurement of 1 cells
+2026-11-07T03:52:27.499318 [RRC    ] [I] MEAS:  New measurement serving cell: earfcn=0, pci=2, rsrp=59.75 dBm, cfo=+0.4 Hz
+2026-11-07T03:52:27.499322 [RRC    ] [D] MEAS:  Calculating trigger for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)
+2026-11-07T03:52:27.499324 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, earfcn=3350
+2026-11-07T03:52:27.499325 [RRC    ] [D] MEAS:  eventId=eventA3, pci=1, Ms=59.66, hyst=0.00, Thresh=0.00, enter_condition=0, exit_condition=1
+2026-11-07T03:52:27.499327 [RRC    ] [D] MEAS:  Calculating reports for MeasId=1, ObjectId=1 (Type reportConfigEUTRA), ReportId=1 (Type measObjectEUTRA)

@@ -1,0 +1,295 @@
+2026-11-07T03:52:26.515193 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.556735 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.557686 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.566305 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.566306 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.566308 [RRC    ] [D] Activity registered for rnti=0x46 (timeout_value=30000ms)
+2026-11-07T03:52:26.567361 [RRC    ] [D] Activity registered for rnti=0x46 (timeout_value=30000ms)
+2026-11-07T03:52:26.567362 [RRC    ] [D] Activity registered for rnti=0x46 (timeout_value=30000ms)
+2026-11-07T03:52:26.575686 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.575688 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.578740 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.587195 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.587198 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.587201 [RRC    ] [D] Activity registered for rnti=0x46 (timeout_value=30000ms)
+2026-11-07T03:52:26.598440 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.640118 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.681669 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.723685 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.765063 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.806562 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.848317 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.889967 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.931887 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:26.973474 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.015257 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.056816 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.098375 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.140457 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.181998 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.223544 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.265157 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.286937 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.295598 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.295600 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.295617 [RRC    ] [I] Rx SRB1 PDU, rnti=0x46 - measurementReport (8 B)
+    0000: 08 10 61 5c 00 09 e1 84
+2026-11-07T03:52:27.295636 [RRC    ] [D] Content:
+[
+  {
+    "UL-DCCH-Message": {
+      "message": {
+        "c1": {
+          "measurementReport": {
+            "criticalExtensions": {
+              "c1": {
+                "measurementReport-r8": {
+                  "measResults": {
+                    "measId": 1,
+                    "measResultPCell": {
+                      "rsrpResult": 97,
+                      "rsrqResult": 23
+                    },
+                    "measResultNeighCells": {
+                      "measResultListEUTRA": [
+                        {
+                          "physCellId": 2,
+                          "measResult": {
+                            "rsrpResult": 97,
+                            "rsrqResult": 33
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]
+2026-11-07T03:52:27.295661 [RRC    ] [I] FSM "rrc_mobility" - transition detected - idle_st -> s1_source_ho_st (cause: ho_meas_report_ev)
+2026-11-07T03:52:27.295695 [RRC    ] [I] Starting S1 Handover of rnti=0x46 to cellid=0x19c01.
+2026-11-07T03:52:27.295761 [RRC    ] [I] Encoded varShortMAC: cellId=0x19b01, PCI=1, rnti=0x46 (7 bytes)
+2026-11-07T03:52:27.295794 [S1AP   ] [I] Proc "HandoverPreparation" - Sending HandoverRequired to MME id=2
+2026-11-07T03:52:27.295831 [S1AP   ] [I] Tx S1AP SDU, Handover Required, rnti=0x46
+    0000: 00 00 00 80 c0 00 00 06 00 00 00 02 00 02 00 08
+    0010: 00 02 00 01 00 01 00 01 00 00 02 40 02 02 00 00
+2026-11-07T03:52:27.302699 [S1AP   ] [I] Rx S1AP SDU - HandoverCommand
+    0000: 20 00 00 62 00 00 05 00 00 00 02 00 02 00 08 00
+    0010: 02 00 01 00 01 00 01 00 00 0c 40 10 00 00 0e 40
+2026-11-07T03:52:27.302703 [S1AP   ] [I] Checking UE S1 logical connection. eNB UE S1AP ID=1, MME UE S1AP ID=2
+2026-11-07T03:52:27.302791 [RRC    ] [I] Tx SRB1 PDU, rnti=0x46 - rrcConnectionReconfiguration (49 B)
+    0000: 20 1b 10 00 00 04 06 8b 02 00 00 5e 00 16 00 46
+    0010: 6e 8c e1 bf 64 31 e0 01 00 00 08 01 82 99 45 ab
+2026-11-07T03:52:27.302951 [RRC    ] [D] Content:
+[
+  {
+    "DL-DCCH-Message": {
+      "message": {
+        "c1": {
+          "rrcConnectionReconfiguration": {
+            "rrc-TransactionIdentifier": 0,
+            "criticalExtensions": {
+              "c1": {
+                "rrcConnectionReconfiguration-r8": {
+                  "measConfig": {
+                    "measObjectToAddModList": [
+                      {
+                        "measObjectId": 1,
+                        "measObject": {
+                          "measObjectEUTRA": {
+                            "carrierFreq": 3350,
+                            "allowedMeasBandwidth": "mbw6",
+                            "presenceAntennaPort1": false,
+                            "neighCellConfig": "01",
+                            "cellsToAddModList": [
+                              {
+                                "cellIndex": 1,
+                                "physCellId": 1,
+                                "cellIndividualOffset": "dB0"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "mobilityControlInfo": {
+                    "targetPhysCellId": 2,
+                    "t304": "ms2000",
+                    "newUE-Identity": "0000000001000110",
+                    "radioResourceConfigCommon": {
+                      "rach-ConfigCommon": {
+                        "preambleInfo": {
+                          "numberOfRA-Preambles": "n52"
+                        },
+                        "powerRampingParameters": {
+                          "powerRampingStep": "dB6",
+                          "preambleInitialReceivedTargetPower": "dBm-104"
+                        },
+                        "ra-SupervisionInfo": {
+                          "preambleTransMax": "n10",
+                          "ra-ResponseWindowSize": "sf10",
+                          "mac-ContentionResolutionTimer": "sf64"
+                        },
+                        "maxHARQ-Msg3Tx": 4
+                      },
+                      "prach-Config": {
+                        "rootSequenceIndex": 268
+                      },
+                      "pdsch-ConfigCommon": {
+                        "referenceSignalPower": 0,
+                        "p-b": 0
+                      },
+                      "pusch-ConfigCommon": {
+                        "pusch-ConfigBasic": {
+                          "n-SB": 1,
+                          "hoppingMode": "interSubFrame",
+                          "pusch-HoppingOffset": 2,
+                          "enable64QAM": false
+                        },
+                        "ul-ReferenceSignalsPUSCH": {
+                          "groupHoppingEnabled": false,
+                          "groupAssignmentPUSCH": 0,
+                          "sequenceHoppingEnabled": false,
+                          "cyclicShift": 0
+                        }
+                      },
+                      "pucch-ConfigCommon": {
+                        "deltaPUCCH-Shift": "ds1",
+                        "nRB-CQI": 1,
+                        "nCS-AN": 0,
+                        "n1PUCCH-AN": 12
+                      },
+                      "soundingRS-UL-ConfigCommon": {
+                      },
+                      "uplinkPowerControlCommon": {
+                        "p0-NominalPUSCH": -85,
+                        "alpha": "al07",
+                        "p0-NominalPUCCH": -107,
+                        "deltaFList-PUCCH": {
+                          "deltaF-PUCCH-Format1": "deltaF0",
+                          "deltaF-PUCCH-Format1b": "deltaF3",
+                          "deltaF-PUCCH-Format2": "deltaF1",
+                          "deltaF-PUCCH-Format2a": "deltaF2",
+                          "deltaF-PUCCH-Format2b": "deltaF2"
+                        },
+                        "deltaPreambleMsg3": 6
+                      },
+                      "p-Max": -30,
+                      "ul-CyclicPrefixLength": "len1"
+                    }
+                  },
+                  "radioResourceConfigDedicated": {
+                    "physicalConfigDedicated": {
+                      "pdsch-ConfigDedicated": {
+                        "p-a": "dB0"
+                      },
+                      "pucch-ConfigDedicated": {
+                        "ackNackRepetition": {
+                        }
+                      },
+                      "pusch-ConfigDedicated": {
+                        "betaOffset-ACK-Index": 6,
+                        "betaOffset-RI-Index": 6,
+                        "betaOffset-CQI-Index": 6
+                      },
+                      "uplinkPowerControlDedicated": {
+                        "p0-UE-PUSCH": 0,
+                        "deltaMCS-Enabled": "en0",
+                        "accumulationEnabled": true,
+                        "p0-UE-PUCCH": 0,
+                        "pSRS-Offset": 3
+                      },
+                      "cqi-ReportConfig": {
+                        "nomPDSCH-RS-EPRE-Offset": 0,
+                        "cqi-ReportPeriodic": {
+                          "setup": {
+                            "cqi-PUCCH-ResourceIndex": 0,
+                            "cqi-pmi-ConfigIndex": 37,
+                            "cqi-FormatIndicatorPeriodic": {
+                            },
+                            "simultaneousAckNackAndCQI": true
+                          }
+                        }
+                      },
+                      "antennaInfo": {
+                        "explicitValue": {
+                          "transmissionMode": "tm1",
+                          "ue-TransmitAntennaSelection": {
+                          }
+                        }
+                      },
+                      "schedulingRequestConfig": {
+                        "setup": {
+                          "sr-PUCCH-ResourceIndex": 0,
+                          "sr-ConfigIndex": 16,
+                          "dsr-TransMax": "n64"
+                        }
+                      }
+                    }
+                  },
+                  "securityConfigHO": {
+                    "handoverType": {
+                      "intraLTE": {
+                        "securityAlgorithmConfig": {
+                          "cipheringAlgorithm": "eea0",
+                          "integrityProtAlgorithm": "eia2"
+                        },
+                        "keyChangeIndicator": false,
+                        "nextHopChainingCount": 2
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]
+2026-11-07T03:52:27.303029 [RRC    ] [I] Mobility: PDCP Bearer list sent to S1AP to initiate the eNB Status Transfer
+2026-11-07T03:52:27.303142 [S1AP   ] [I] Tx S1AP SDU, ENBStatusTransfer, rnti=0x46
+    0000: 00 18 40 24 00 00 03 00 00 00 02 00 02 00 08 00
+    0010: 02 00 01 00 5a 00 11 00 00 00 59 40 0b 05 00 00
+2026-11-07T03:52:27.303320 [RRC    ] [I] FSM "s1_source_ho_st" - transition detected - wait_ho_cmd -> status_transfer_st (cause: ho_cmd_msg)
+2026-11-07T03:52:27.303323 [S1AP   ] [I] Proc "HandoverPreparation" - Completed with success
+2026-11-07T03:52:27.305987 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.305990 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.308725 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.317294 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.317296 [RRC    ] [D] Radio-Link uplink state for rnti=0x46: crc_res=1, consecutive_ko=0
+2026-11-07T03:52:27.363632 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=0, consecutive_ko=0
+2026-11-07T03:52:27.372846 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=0, consecutive_ko=1
+2026-11-07T03:52:27.380080 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=0, consecutive_ko=2
+2026-11-07T03:52:27.389403 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=0, consecutive_ko=3
+2026-11-07T03:52:27.411888 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=0, consecutive_ko=4
+2026-11-07T03:52:27.420114 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=0, consecutive_ko=5
+2026-11-07T03:52:27.428359 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=0, consecutive_ko=6
+2026-11-07T03:52:27.435555 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=0, consecutive_ko=7
+2026-11-07T03:52:27.457974 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=0, consecutive_ko=8
+2026-11-07T03:52:27.466167 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=0, consecutive_ko=9
+2026-11-07T03:52:27.474395 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=0, consecutive_ko=10
+2026-11-07T03:52:27.482605 [RRC    ] [D] Radio-Link downlink state for rnti=0x46: crc_res=0, consecutive_ko=11
+2026-11-07T03:52:27.494894 [RLC    ] [W] SRB1: Signaling max number of reTx=4 for SN=6
+2026-11-07T03:52:27.494907 [RRC    ] [I] Max RLC retx reached for rnti=0x46
+2026-11-07T03:52:27.668683 [S1AP   ] [I] Rx S1AP SDU - UEContextReleaseCommand
+    0000: 00 17 00 11 00 00 02 00 63 00 04 00 02 00 01 00
+    0010: 02 40 02 00 40
+2026-11-07T03:52:27.668687 [S1AP   ] [I] Checking UE S1 logical connection. eNB UE S1AP ID=1, MME UE S1AP ID=2
+2026-11-07T03:52:27.668689 [RRC    ] [I] Releasing E-RABs for 0x46
+2026-11-07T03:52:27.668719 [S1AP   ] [I] Tx S1AP SDU, UEContextReleaseComplete, rnti=0x46
+    0000: 20 17 00 0f 00 00 02 00 00 40 02 00 02 00 08 40
+    0010: 02 00 01
+2026-11-07T03:52:27.668772 [S1AP   ] [I] UE context for RNTI:0x46 released
+2026-11-07T03:52:27.668882 [RRC    ] [I] Received Release Complete rnti=0x46
+2026-11-07T03:52:27.670324 [RRC    ] [I] Deallocated CQI resources for time-frequency slot (0, 0)
+2026-11-07T03:52:27.670326 [RRC    ] [I] Deallocated SR resources for time-frequency slot (0, 0)
+2026-11-07T03:52:27.670326 [RRC    ] [D] Remaining SR allocations for slot (0, 0): 0
+2026-11-07T03:52:27.670362 [RRC    ] [I] Removed user rnti=0x46
