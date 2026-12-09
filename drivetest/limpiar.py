@@ -5,6 +5,9 @@ Uso (desde la carpeta drivetest/):
     python3 limpiar.py                # lee crudos/, escribe curados/
     python3 limpiar.py --crudos X --salida Y
 
+En el repositorio público no están crudos/ y los curados no traen lat/lon/gps_acc_m
+(ver README.md): este script documenta cómo se generaron.
+
 Requiere: pandas, numpy (las mismas versiones del proyecto: numpy 1.26.4).
 
 Notas del formato G-NetTrack (verificadas en los 7 archivos):

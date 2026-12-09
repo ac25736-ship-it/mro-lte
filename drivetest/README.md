@@ -1,4 +1,10 @@
-# Drive test G11 · datos crudos, curados y hallazgos
+# Drive test G11 · datos curados y hallazgos
+
+> **Privacidad (versión del repositorio):** los logs crudos de G-NetTrack (`crudos/`) **no se publican**,
+> y en los curados se quitaron las columnas `lat`, `lon` y `gps_acc_m`. Son recorridos reales de los
+> integrantes con fecha y hora. Las cifras de este README (distancias, % de GPS, cambios por km) se calcularon
+> con las coordenadas y se mantienen tal cual. `limpiar.py` se deja como documentación del curado y necesita
+> los crudos, que están en poder del grupo. Nada del gemelo ni del ML usa las coordenadas.
 
 Agregado al paquete de traspaso el 21/11/2026. Todo lo de `curados/` se regenera desde `crudos/` con:
 
@@ -35,8 +41,8 @@ curados/
   caminando_bitel_distancia_enb.csv  caminata Bitel con distancia a su eNB y residuo
 ```
 
-Columnas de `recorridos/*.csv` (cumple el formato propuesto en `docs/SIGUIENTES_PASOS.md §1`):
-`recorrido, operador, modo, timestamp, t_s, lat, lon, gps_acc_m, tech, band, earfcn, tac, enb, cid,
+Columnas de `recorridos/*.csv` (formato estándar acordado por el grupo):
+`recorrido, operador, modo, timestamp, t_s, ~~lat, lon, gps_acc_m~~ (quitadas), tech, band, earfcn, tac, enb, cid,
 pci_serv, rsrp_serv_dbm, rsrq_serv_db, sinr_db, rsrp_vec_dbm, pci_vec, n_vecinas_lte, datos_activos,
 margen_db, vel_kmh, ecgi, evento_cambio, interfrec`.
 
