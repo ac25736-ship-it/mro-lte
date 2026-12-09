@@ -1,0 +1,6 @@
+,pred_correcto,pred_ping-pong,pred_incompleto,pred_tardío,pred_fallido
+real_correcto,857,0,68,25,0
+real_ping-pong,0,195,0,0,0
+real_incompleto,20,0,165,0,0
+real_tardío,58,40,66,491,0
+real_fallido,0,0,0,0,70

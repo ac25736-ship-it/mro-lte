@@ -1,0 +1,53 @@
+{
+ "fecha": "2026-11-21",
+ "features": [
+  "umbral_db",
+  "log2_ttt",
+  "periodo_rrc_ms",
+  "ttt_ef_s",
+  "margen_max_db",
+  "margen_std_db",
+  "t_sobre_umbral_s",
+  "racha_sobre_umbral_s",
+  "cruces_umbral"
+ ],
+ "alfa_gemelo": 0.25,
+ "n_real": 411,
+ "n_gemelo": 32200,
+ "rango_rrc_ms": [
+  1.0,
+  83.02
+ ],
+ "clases_mro": [
+  "correcto",
+  "fallido",
+  "incompleto",
+  "ping-pong",
+  "tardío"
+ ],
+ "importancia_hubo": {
+  "ttt_ef_s": 0.3816,
+  "periodo_rrc_ms": 0.2503,
+  "racha_sobre_umbral_s": 0.1113,
+  "t_sobre_umbral_s": 0.0831,
+  "log2_ttt": 0.0563,
+  "cruces_umbral": 0.0478,
+  "umbral_db": 0.0453,
+  "margen_std_db": 0.0149,
+  "margen_max_db": 0.0093
+ },
+ "cv_por_grupos_real": {
+  "hubo_acc": 0.911,
+  "hubo_auc": 0.954,
+  "fuera_fuente_vm_media": 0.905,
+  "mro_acc": 0.862,
+  "mro_bal_acc": 0.903
+ },
+ "sklearn": "1.7.2",
+ "numpy": "1.26.4",
+ "deja_fuente_fuera_media": {
+  "mro_acc": 0.852,
+  "mro_bal_acc": 0.886
+ },
+ "regla_clase_mro": "gemelo/generar.py:clase_general (J = 3 dB); reales por perfil (entrenar_ml2.clase)"
+}

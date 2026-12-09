@@ -1,9 +1,22 @@
+# Python
 __pycache__/
 *.pyc
 .venv/
-# corridas nuevas de la demo (logs del banco de ~70 MB); las de referencia están en datos/demo_runs/
-codigo/demo_vivo/runs/
+venv/
+
+# Modelos grandes que se regeneran (ml/ml2/final_ml2.py, ~2 min); el RF de la web sí se versiona
+ml/ml2/*.joblib
+
+# Logs y capturas de red (los crudos del banco no se suben; ver data/README.md)
 *.log
 *.log.gz
 *.pcap
 *.pcapng
+!data/ejemplos/**/*.log
+
+# Salidas locales de la web y del banco
+web/runs/
+web/servidor.log
+web/historial_corridas.csv
+controlador/validacion_banco/*/runs/
+controlador/validacion_banco/*/piloto/

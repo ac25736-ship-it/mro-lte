@@ -1,0 +1,14 @@
+experimento,features,test,accuracy,acc_sd,auc,bal_acc,folds
+E0 real VM318 · base (protocolo por grupos),base,vm318,0.8876,0.0499,0.9673,0.864,25
+E1 real VM318 · fisica,fisica,vm318,0.8882,0.0403,0.9647,0.8605,25
+E2 solo gemelo(banco) → VM318 · base,base,vm318,0.8868,0.0,0.8877,0.8308,1
+E2 solo gemelo(todo) → VM318 · fisica,fisica,vm318,0.8836,0.0,0.8842,0.8258,1
+E3 real+gemelo(todo) · fisica,fisica,vm318,0.8846,0.039,0.9219,0.8301,25
+E4 real 411 · base,base,real411,0.898,0.0324,0.9682,0.8765,25
+E4 real 411 · fisica,fisica,real411,0.9085,0.0311,0.9719,0.8847,25
+E4 real 411 + gemelo · fisica,fisica,real411,0.9046,0.0237,0.9378,0.865,25
+E5 nativo (fuera de rango VM) · real · base,base,nativo57,0.9867,0.0653,1.0,0.9914,25
+E5 nativo · real+gemelo · fisica,fisica,nativo57,1.0,0.0,1.0,1.0,25
+E6 clase MRO · real 411 · fisica,fisica,real411,0.8936,0.036,,0.8821,25
+E6 clase MRO · real+gemelo · fisica,fisica,real411,0.7985,0.0436,,0.8748,25
+E6 clase MRO · solo gemelo · fisica,fisica,real411,0.7956,0.0,,0.8785,1

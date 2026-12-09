@@ -1,0 +1,11 @@
+fuera,alfa,acc,bal
+nat_demo,0.0,1.0,1.0
+nat_demo,0.25,1.0,1.0
+nat_intra,0.0,1.0,1.0
+nat_intra,0.25,1.0,1.0
+vm_rampa_limpia,0.0,0.875,0.5
+vm_rampa_limpia,0.25,0.646,0.798
+vm_tanda1,0.0,0.604,0.607
+vm_tanda1,0.25,0.75,0.732
+vm_tanda2,0.0,0.642,0.428
+vm_tanda2,0.25,0.864,0.9
