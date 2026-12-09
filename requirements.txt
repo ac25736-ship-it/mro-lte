@@ -1,0 +1,10 @@
+# Python 3.10 (Ubuntu 22.04). Versiones con las que se obtuvieron los resultados del README.
+# Instalar: python3 -m pip install --user -r requirements.txt
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.3.3
+scikit-learn==1.7.2
+joblib==1.6.0
+matplotlib==3.5.1        # solo ml/graficos_resumen.py
+# Del sistema (apt), no de pip: GNU Radio 3.10 (gnuradio, PyQt5, packaging) para el broker
+# y python3-gi para usrp/scripts/portal_shot.py. Los scripts del banco y la web usan solo la stdlib.
