@@ -13,6 +13,7 @@ ml/ml2/*.joblib
 *.pcap
 *.pcapng
 !data/ejemplos/**/*.log
+!usrp/**/*.log
 
 # Salidas locales de la web y del banco
 web/runs/

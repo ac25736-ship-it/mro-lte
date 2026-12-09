@@ -1,0 +1,16 @@
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+[INFO] [UHD] linux; GNU C++ version 11.2.0; Boost_107400; UHD_4.1.0.5-3
+[INFO] [B200] Detected Device: B200
+[INFO] [B200] Operating over USB 3.
+[INFO] [B200] Initialize CODEC control...
+[INFO] [B200] Initialize Radio control...
+[INFO] [B200] Performing register loopback test... 
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Setting master clock rate selection to 'automatic'.
+[INFO] [B200] Asking for clock rate 16.000000 MHz... 
+[INFO] [B200] Actually got clock rate 16.000000 MHz.
+[INFO] [B200] Asking for clock rate 20.000000 MHz... 
+[INFO] [B200] Actually got clock rate 20.000000 MHz.
+vmcircbuf_prefs::get :error: /home/alex/.gnuradio/prefs/vmcircbuf_default_factory: No existe el archivo o el directorio
+gr::vmcircbuf :error: vmcircbuf_createfilemapping: createfilemapping is not available
+Warning: failed to XInitThreads()
