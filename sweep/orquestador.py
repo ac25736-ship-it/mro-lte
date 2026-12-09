@@ -16,6 +16,26 @@ Opciones útiles:
     --desde 37        retoma el barrido en el escenario 37
     --listar          imprime los escenarios y sale, sin tocar nada
     --modo s1         handover S1: Open5GS (servicio) + dos srsENB de una celda
+    --perfil P        movimiento del usuario: rampa | escalones | oscilante | traza
+    --velocidad V     lento | medio | rapido (con --cfgs)
+    --traza CSV       perfil traza: margen de un drive test convertido a t_s,g0,g1
+    --cfgs a:h:t,...  configuraciones a correr, en unidades de rr.conf
+                      (a3_offset y hysteresis en pasos de 0,5 dB, TTT en ms)
+
+Rejilla por defecto: a3_offset {1,2,3,4} dB × histéresis {0,2} dB ×
+TTT {128,256,480,1024} ms × velocidad {lento,medio,rapido} = 96 escenarios.
+
+Ejemplo (un escenario S1 con escalones):
+
+    sudo python3 orquestador.py --modo s1 --perfil escalones --solo 2 --salida ~/prueba
+
+Salidas, en --salida:
+    NNN_<escenario>/      logs de la corrida (enb*.log, ue.log, broker.out,
+                          ganancias.csv) y dataset.csv del escenario
+    bitacora.csv          una fila por escenario (estado, nº de HO, tiempos)
+    dataset_completo.csv  todos los handovers del barrido
+Al final hace chown de la carpeta al usuario que lanzó sudo. Las rutas de
+plantillas y broker se toman del repo (ver el bloque de configuración).
 
 Modo S1 (31/10): no lanza srsepc; usa el MME de Open5GS (127.0.0.2), que
 corre como servicio. Lanza dos srsENB (0x19B y 0x19C), cada uno con una celda
@@ -44,13 +64,25 @@ from pathlib import Path
 # Configuración — ajustar sólo este bloque
 # ===========================================================================
 
-USUARIO = "daniel"
-HOME = Path(f"/home/{USUARIO}")
+# Rutas: por defecto todo se toma del propio repositorio (sweep/ y banco/), y
+# los logs quedan a nombre del usuario que lanzó sudo. Cada ruta se puede
+# sobrescribir con una variable de entorno (`sudo VAR=valor python3 …`).
+#   G11_USUARIO       dueño de los resultados (por defecto $SUDO_USER, luego $USER)
+#   G11_HOME          HOME de ese usuario (de ahí sale ~/.config/srsran)
+#   G11_RR_PLANTILLA  plantilla de rr.conf del modo intra
+#   G11_BROKER        flowgraph del broker compilado con grcc
+USUARIO = (os.environ.get("G11_USUARIO") or os.environ.get("SUDO_USER")
+           or os.environ.get("USER") or "root")
+HOME = Path(os.environ.get("G11_HOME") or os.path.expanduser(f"~{USUARIO}"))
+SWEEP_DIR = Path(__file__).resolve().parent
+REPO = SWEEP_DIR.parent
 
-RR_PLANTILLA = HOME / "sweep" / "rr_template.conf"
-RR_DESTINO = HOME / ".config" / "srsran" / "rr.conf"
-BROKER_PY = HOME / "intra_enb.py"      # compilado con grcc
-PARSER = HOME / "sweep" / "parse_ho.py"
+RR_PLANTILLA = Path(os.environ.get("G11_RR_PLANTILLA")
+                    or REPO / "banco" / "srsran" / "rr_template.conf")
+RR_DESTINO = HOME / ".config" / "srsran" / "rr.conf"   # donde srsENB lee su rr.conf
+BROKER_PY = Path(os.environ.get("G11_BROKER")
+                 or REPO / "banco" / "gnuradio" / "intra_enb.py")   # compilado con grcc
+PARSER = SWEEP_DIR / "parse_ho.py"
 
 XMLRPC_URL = "http://localhost:8080"
 NETNS = "ue1"
@@ -129,11 +161,25 @@ MESETA = {"lento": 15.0, "medio": 10.0, "rapido": 5.0}   # s quieto en cada extr
 ESCALONES_S = 80.0                 # duración total del vaivén en escalones
 
 PERFIL = "rampa"                   # lo fija la línea de comandos
+
+# Perfil traza (fase 4 nativa, 21/11/2026): reproduce ganancias (t, g0, g1) de un CSV, p. ej. el margen de
+# una ventana del drive test ya pasado a ganancias. t = 0 es el fin del calentamiento. Con --cfgs se eligen
+# las configuraciones (a3:hys:ttt en unidades de rr.conf) en lugar del producto de la rejilla.
+TRAZA = None                       # lista de (t, g0, g1)
+TRAZA_NOMBRE = ""
+TRAZA_CFGS = None                  # lista de (a3, hys, ttt)
+VEL_SOLO = None                    # --velocidad: limita las velocidades con --cfgs
 ESPERA_ATTACH = 180                # s máximos esperando el attach del UE
 ESPERA_ARRANQUE = 60               # s máximos esperando eNB / broker
 REPOSO_TRAS_BROKER = 5             # s de respiro antes de lanzar el UE
 REPOSO_ENTRE_RAMPAS = 10.0         # s en el extremo antes de volver
 MARGEN_FINAL = 10.0                # s de cola para que cierre el último HO
+
+# --ganancias-vivo (demo en vivo, 18/11): además de ganancias.csv al final,
+# escribe ganancias_vivo.csv línea a línea (con flush) y marca las fases.
+# Sin la opción, el comportamiento es idéntico al de siempre.
+GANANCIAS_VIVO = False
+_vivo = None                       # archivo abierto durante la corrida
 
 # ===========================================================================
 
@@ -219,7 +265,17 @@ def esperar_en_log(rutas, aguja, limite, proceso=None):
 # --------------------------------------------------------------------------
 
 def construir_escenarios():
+    if PERFIL == "traza":
+        cfgs = TRAZA_CFGS or list(itertools.product(A3_OFFSET, HYSTERESIS, TTT_MS))
+        return [
+            {"id": i, "a3_offset": a3, "hysteresis": hys, "ttt": ttt,
+             "velocidad": "traza", "rampa_s": 0.0, "perfil": PERFIL,
+             "nombre": f"a3-{a3}_hys-{hys}_ttt-{ttt}_tra-{TRAZA_NOMBRE}"}
+            for i, (a3, hys, ttt) in enumerate(cfgs, 1)
+        ]
     combos = itertools.product(A3_OFFSET, HYSTERESIS, TTT_MS, VELOCIDADES)
+    if TRAZA_CFGS:                 # --cfgs también en rampa/escalones/oscilante (fase 4 B, 21/11/2026)
+        combos = [(a3, hys, ttt, vel) for a3, hys, ttt in TRAZA_CFGS for vel in (VEL_SOLO or VELOCIDADES)]
     return [
         {"id": i, "a3_offset": a3, "hysteresis": hys, "ttt": ttt,
          "velocidad": vel, "rampa_s": VELOCIDADES[vel],
@@ -293,6 +349,17 @@ def aplicar(srv, g0, g1, registro):
     srv.set_cell_gain0(float(g0))
     srv.set_cell_gain1(float(g1))
     registro.append((ahora(), round(g0, 4), round(g1, 4)))
+    if _vivo is not None:
+        t, a, b = registro[-1]
+        _vivo.write(f"{t},ganancia,{a},{b}\n")
+        _vivo.flush()
+
+
+def marcar(evento):
+    """Marca de fase en ganancias_vivo.csv (solo con --ganancias-vivo)."""
+    if _vivo is not None:
+        _vivo.write(f"{ahora()},{evento},,\n")
+        _vivo.flush()
 
 
 def rampa(srv, g0_ini, g1_ini, g0_fin, g1_fin, duracion, registro, paso=None):
@@ -319,6 +386,12 @@ def correr(esc, dir_salida):
     procesos = {}
     registro = []
     limpiar_residuos()
+
+    global _vivo
+    if GANANCIAS_VIVO:
+        _vivo = open(carpeta / "ganancias_vivo.csv", "w")
+        _vivo.write("t,evento,cell_gain0,cell_gain1\n")
+        _vivo.flush()
 
     try:
         if MODO == "s1":
@@ -428,8 +501,10 @@ def correr(esc, dir_salida):
         time.sleep(2)
 
         # 6 · Calentamiento: que el UE descubra la vecina con calma
+        marcar("calentamiento")
         aplicar(srv, G_CERCA, G_LEJOS, registro)
         time.sleep(CALENTAMIENTO)
+        marcar("movimiento")
 
         # 7 · Ida y vuelta. El margen recorre −6 dB → +9 dB y vuelve, así que
         #     cruza todos los umbrales del barrido en los dos sentidos.
@@ -460,6 +535,15 @@ def correr(esc, dir_salida):
                 rampa(srv, a0, a1, b0, b1, t, registro, paso=PASO_OSC)
                 rampa(srv, b0, b1, a0, a1, t, registro, paso=PASO_OSC)
             time.sleep(MARGEN_FINAL)
+        elif PERFIL == "traza":
+            rampa(srv, G_CERCA, G_LEJOS, TRAZA[0][1], TRAZA[0][2], 2.0, registro)
+            t0 = time.time()
+            for t, g0, g1 in TRAZA:
+                espera = t0 + t - time.time()
+                if espera > 0:
+                    time.sleep(espera)
+                aplicar(srv, g0, g1, registro)
+            time.sleep(MARGEN_FINAL)
         else:
             d = esc["rampa_s"]
             for _ in range(CICLOS):
@@ -471,8 +555,13 @@ def correr(esc, dir_salida):
         return "ok"
 
     finally:
+        marcar("cierre")
         for nombre in ("ping", "ue", "broker", "enb", "enb2", "enb1", "epc"):
             parar(procesos.get(nombre), nombre)
+        if _vivo is not None:
+            marcar("detenido")
+            _vivo.close()
+            _vivo = None
         with open(carpeta / "ganancias.csv", "w", newline="") as f:
             w = csv.writer(f)
             w.writerow(["t", "cell_gain0", "cell_gain1"])
@@ -714,14 +803,36 @@ def main():
     ap.add_argument("--modo", choices=["intra", "s1"], default="intra",
                     help="intra: srsEPC + un eNB de dos celdas (tandas 1 y 2); "
                          "s1: Open5GS + dos eNB de una celda (handover por el MME)")
-    ap.add_argument("--perfil", choices=["rampa", "oscilante", "escalones"], default="rampa",
+    ap.add_argument("--perfil", choices=["rampa", "oscilante", "escalones", "traza"], default="rampa",
                     help="movimiento del usuario: rampa de ida y vuelta, "
                          "u oscilación rápida sobre el umbral (ping-pong)")
+    ap.add_argument("--ganancias-vivo", action="store_true",
+                    help="escribe ganancias_vivo.csv en tiempo real con las fases (demo en vivo)")
+    ap.add_argument("--traza", default=None,
+                    help="perfil traza: CSV con columnas t_s,g0,g1 (t desde el fin del calentamiento)")
+    ap.add_argument("--cfgs", default=None,
+                    help="perfil traza: configuraciones a3:hys:ttt en unidades de rr.conf, p. ej. 6:0:480,2:4:128")
+    ap.add_argument("--velocidad", choices=list(VELOCIDADES), default=None,
+                    help="con --cfgs en rampa/escalones/oscilante: solo esa velocidad")
     args = ap.parse_args()
 
-    global PERFIL, CICLOS, REPOSO_ENTRE_RAMPAS, MARGEN_FINAL, MODO
+    global PERFIL, CICLOS, REPOSO_ENTRE_RAMPAS, MARGEN_FINAL, MODO, GANANCIAS_VIVO
     PERFIL = args.perfil
+    global TRAZA_CFGS, VEL_SOLO
+    if args.cfgs and PERFIL != "traza":
+        TRAZA_CFGS = [tuple(int(x) for x in c.split(":")) for c in args.cfgs.split(",")]
+        VEL_SOLO = [args.velocidad] if args.velocidad else None
+    if PERFIL == "traza":
+        global TRAZA, TRAZA_NOMBRE
+        if not args.traza:
+            sys.exit("--perfil traza necesita --traza CSV")
+        with open(args.traza, newline="") as f:
+            TRAZA = [(float(r["t_s"]), float(r["g0"]), float(r["g1"])) for r in csv.DictReader(f)]
+        TRAZA_NOMBRE = Path(args.traza).stem
+        if args.cfgs:
+            TRAZA_CFGS = [tuple(int(x) for x in c.split(":")) for c in args.cfgs.split(",")]
     MODO = args.modo
+    GANANCIAS_VIVO = args.ganancias_vivo
     if args.como_tanda1:
         CICLOS, REPOSO_ENTRE_RAMPAS, MARGEN_FINAL = 1, 12.0, 12.0
     escenarios = construir_escenarios()
