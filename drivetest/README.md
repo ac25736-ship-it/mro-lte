@@ -88,7 +88,7 @@ Taxi a las 3 a. m.: SINR mediano 11 dB (el resto 1–6 dB).
 - Hata subestima el RSRP en las paradas: error medio +7,4 dB (σ 7,2). Usar el log-distancia ajustado.
 - n ≈ 2 es bajo para urbano: rango corto (50–670 m) y sin patrón de antena por sector (queda dentro de σ).
 
-## 5. Cómo encaja con el resto (ver `docs/SIGUIENTES_PASOS.md`)
+## 5. Cómo encaja con el resto (ver [`../gemelo/README.md`](../gemelo/README.md))
 
 - **No entra directo al RF actual** (sus features son A3/hys/TTT/RRC del banco). Sirve para:
   1. Perfil `traza` del orquestador o del gemelo: `trazas_margen_ventanas.csv` (margen real alrededor de cada cambio).
